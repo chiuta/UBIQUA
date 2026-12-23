@@ -10,10 +10,11 @@ async function cams() {
   const d = await json('https://raw.githubusercontent.com/jaydenbarnescs-tech/open-webcam-atlas/main/data/cameras.json'), out = [];
   for (const c of Array.isArray(d) ? d : d.cameras) {
     if (c.src === 'Windy Webcams') continue;
+    for (const f of ['url', 'embed', 'stream', 'video', 'img']) if (typeof c[f] === 'string') c[f] = c[f].replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
     let k = '', m = '';
     if (c.stream) [k, m] = ['h', okUrl(c.stream)];
     else if (c.video) [k, m] = ['v', okUrl(c.video)];
-    else if (c.embed?.includes('youtube')) [k, m] = ['y', okUrl(c.embed)];
+    else if (/^https:\/\/(www\.)?youtube(-nocookie)?\.com\/embed\//.test(c.embed || '')) [k, m] = ['y', okUrl(c.embed)];
     else if (c.img && /\.(jpe?g|png)(\?|$)|\/map\/Cctv\//i.test(c.img)) [k, m] = ['i', okUrl(c.img)];
     const page = okUrl(c.url) || okUrl(c.embed);
     if ((page || m) && r4(c.lat) != null && r4(c.lon) != null) out.push([clean(c.name), r4(c.lat), r4(c.lon), c.country || '', c.cat, c.src, page, m ? k : '', m]);
