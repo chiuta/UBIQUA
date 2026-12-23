@@ -1,0 +1,124 @@
+// Construiește catalogul zilnic în public/catalog/ și arhiva în archive/.
+import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
+const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
+const LIMIT = +(process.env.CHECK_LIMIT || 12000);
+const today = new Date().toISOString().slice(0, 10);
+
+async function cams() {
+  const d = await json('https://raw.githubusercontent.com/jaydenbarnescs-tech/open-webcam-atlas/main/data/cameras.json'), out = [];
+  for (const c of Array.isArray(d) ? d : d.cameras) {
+    if (c.src === 'Windy Webcams') continue;
+    let k = '', m = '';
+    if (c.stream) [k, m] = ['h', okUrl(c.stream)];
+    else if (c.video) [k, m] = ['v', okUrl(c.video)];
+    else if (c.embed?.includes('youtube')) [k, m] = ['y', okUrl(c.embed)];
+    else if (c.img && /\.(jpe?g|png)(\?|$)|\/map\/Cctv\//i.test(c.img)) [k, m] = ['i', okUrl(c.img)];
+    const page = okUrl(c.url) || okUrl(c.embed);
+    if ((page || m) && r4(c.lat) != null && r4(c.lon) != null) out.push([clean(c.name), r4(c.lat), r4(c.lon), c.country || '', c.cat, c.src, page, m ? k : '', m]);
+  }
+  return out.concat(community(read('community/cameras.json', [])).out);
+}
+async function tv() {
+  const [ch, st, bl] = await Promise.all(['channels', 'streams', 'blocklist'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
+  const blocked = new Set(bl.map(x => x.channel)), urls = {};
+  for (const s of st) if (s.channel && okUrl(s.url) && !s.referrer && !s.user_agent) (urls[s.channel] ??= []).push(s.url);
+  return ch.filter(c => !c.is_nsfw && !c.closed && !blocked.has(c.id) && !c.categories.includes('xxx') && urls[c.id])
+    .map(c => [c.name, c.country === 'UK' ? 'GB' : c.country, c.categories, urls[c.id].slice(0, 4)]).sort((a, b) => a[0].localeCompare(b[0]));
+}
+async function radio() {
+  let d;
+  for (const h of ['all', 'de1', 'de2', 'fi1']) try { d = await json(`https://${h}.api.radio-browser.info/json/stations?hidebroken=true&limit=200000&order=clickcount&reverse=true`); break; } catch {}
+  if (!d) throw new Error('radio indisponibil');
+  const seen = new Set(), out = [];
+  for (const s of d) {
+    const u = okUrl(s.url_resolved);
+    if (!u || seen.has(u) || !clean(s.name)) continue;
+    seen.add(u);
+    out.push([clean(s.name), u, s.countrycode, r4(s.geo_lat), r4(s.geo_long), String(s.tags || '').split(',').slice(0, 3).join(',').slice(0, 50), s.hls, String(s.language || '').split(',')[0].trim().toLowerCase().slice(0, 30)]);
+  }
+  return out;
+}
+const urlOf = {cams: r => r[8], tv: r => r[3][0], radio: r => r[1]};
+
+async function alive(url) {
+  try {
+    const r = await safeFetch(url, {headers: {'user-agent': UA, range: 'bytes=0-1023'}, signal: AbortSignal.timeout(10000)});
+    await r.body?.cancel();
+    // 401/403/429 pot însemna blocarea robotului, nu un flux mort
+    return r.ok || [401, 403, 429].includes(r.status);
+  } catch { return false; }
+}
+async function health(data) {
+  const h = read('state/health.json', {cursor: 0, fails: {}});
+  const all = Object.keys(urlOf).flatMap(k => data[k].map(urlOf[k]).filter(Boolean));
+  const n = Math.min(LIMIT, all.length);
+  const slice = Array.from({length: n}, (_, i) => all[(h.cursor + i) % all.length]);
+  const retry = Object.keys(h.fails);
+  const queue = [...new Set([...retry, ...slice])], total = queue.length;
+  let dead = 0;
+  const before = {...h.fails};
+  await Promise.all(Array.from({length: 40}, async () => {
+    for (let u; (u = queue.pop());) {
+      if (!okUrl(u) || await alive(u)) delete h.fails[u];
+      else { h.fails[u] = (h.fails[u] || 0) + 1; dead++; }
+    }
+  }));
+  // dacă aproape tot „moare” deodată, problema e rețeaua robotului, nu camerele
+  if (total > 100 && dead > total * .7) { console.warn('prea multe eșecuri: rezultatul verificării este ignorat'); h.fails = before; }
+  const current = new Set(all);
+  for (const u of Object.keys(h.fails)) if (!current.has(u)) delete h.fails[u];
+  h.cursor = all.length ? (h.cursor + n) % all.length : 0;
+  console.log(`verificate ${n} + ${retry.length} reluări; ${dead} fără răspuns`);
+  return h;
+}
+
+const data = {};
+for (const [k, f] of Object.entries({cams, tv, radio})) data[k] = await f();
+const h = await health(data);
+mkdirSync('public/catalog', {recursive: true}); mkdirSync('state', {recursive: true}); mkdirSync('archive', {recursive: true});
+const prev = read('state/seen.json', null), seen = {}, manifest = {date: today, counts: {}, hidden: {}, added: {}};
+for (const [k, rows] of Object.entries(data)) {
+  if (rows.length < (prev?.[k]?.length || 0) * .5) throw new Error(`${k}: sursa a întors sub jumătate din intrări; nu public`);
+  const live = rows.filter(r => !(h.fails[urlOf[k](r)] >= 3));
+  manifest.counts[k] = live.length;
+  manifest.hidden[k] = rows.length - live.length;
+  seen[k] = rows.map(r => r[0]).sort();
+  const old = new Set(prev?.[k] || seen[k]);
+  manifest.added[k] = [...new Set(seen[k].filter(n => !old.has(n)))].slice(0, 200);
+  writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
+}
+writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
+writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));
+writeFileSync('state/health.json', JSON.stringify(h, null, 1));
+writeFileSync('state/seen.json', JSON.stringify(seen, null, 1));
+
+// arhiva planetei: cutremure + culoarea cerului
+const day = {date: today, time: new Date().toISOString(), quakes: [], sky: []};
+try {
+  const q = await json('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson');
+  day.quakes = q.features.filter(f => Number.isFinite(f?.properties?.mag) && f.geometry?.coordinates).map(f => [r4(f.geometry.coordinates[1]), r4(f.geometry.coordinates[0]), f.properties.mag]);
+} catch (e) { console.warn(e.message); }
+try {
+  const {default: sharp} = await import('sharp');
+  const cells = new Map();
+  for (const c of data.cams) if (c[7] === 'i') cells.set(`${Math.floor(c[2] / 10)},${Math.floor(c[1] / 10)}`, c);
+  await Promise.all([...cells.values()].slice(0, 200).map(async c => {
+    try {
+      const r = await safeFetch(c[8], {headers: {'user-agent': UA}, signal: AbortSignal.timeout(15000)});
+      if (!r.ok) return;
+      const img = sharp(await limited(r, 5e6), {limitInputPixels: 25e6});
+      const {width, height} = await img.metadata();
+      const px = await img.extract({left: 0, top: 0, width, height: Math.max(1, Math.round(height * .35))}).resize(1, 1, {fit: 'fill'}).removeAlpha().toColourspace('srgb').raw().toBuffer();
+      day.sky.push([c[1], c[2], px[0], px[1], px[2]]);
+    } catch {}
+  }));
+} catch (e) { console.warn('culoarea cerului indisponibilă:', e.message); }
+writeFileSync(`archive/${today}.json`, JSON.stringify(day));
+const idx = read('archive/index.json', []);
+if (!idx.includes(today)) idx.push(today);
+writeFileSync('archive/index.json', JSON.stringify(idx.sort()));
+cpSync('archive', 'public/catalog/archive', {recursive: true});
+if (existsSync('app')) cpSync('app', 'public', {recursive: true});
+console.log(manifest.counts, manifest.hidden, `cer: ${day.sky.length}, cutremure: ${day.quakes.length}`);

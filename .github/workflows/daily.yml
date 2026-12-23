@@ -1,0 +1,30 @@
+name: catalog zilnic
+on:
+  schedule: [{cron: '17 3 * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['community/**', 'scripts/**', 'app/**']}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: catalog, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: latest}
+      - run: npm install --no-audit --no-fund
+      - run: npm run validate
+      - run: npm run build
+      - run: |
+          git config user.name "Alexio"
+          git config user.email "alexio@trom.tf"
+          git add archive state
+          git diff --cached --quiet || git commit -m "arhiva $(date -u +%F)"
+          git pull --rebase
+          git push
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: public}
+      - uses: actions/deploy-pages@v5
