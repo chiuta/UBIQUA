@@ -27,12 +27,13 @@ public class MainActivity extends Activity {
     web = new WebView(this);
     root.addView(web);
     setContentView(root);
+    web.requestFocus();
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setAllowFileAccess(false);
-    s.setUserAgentString(s.getUserAgentString() + " UbiquaApp/1");
+    s.setUserAgentString(s.getUserAgentString() + " UbiquaApp/1" + (getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK) ? " UbiquaTV" : ""));
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();

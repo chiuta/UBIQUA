@@ -1,0 +1,26 @@
+name: aplicații TV
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: ['tv/**', '.github/workflows/tv.yml']}
+permissions: {contents: read}
+jobs:
+  webos-tizen:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: {node-version: latest}
+      - run: npx --yes -p @webos-tools/cli@3 ares-package tv/webos -o dist
+      - run: cd tv/tizen && zip -r ../../dist/ubiqua-tizen-nesemnat.zip .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: {name: ubiqua-tv, path: dist, if-no-files-found: error}
+  appletv:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: brew install xcodegen
+      - run: cd tv/appletv && xcodegen && xcodebuild -project UbiquaTV.xcodeproj -scheme UbiquaTV -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' CODE_SIGNING_ALLOWED=NO build

@@ -1,0 +1,14 @@
+name: UbiquaTV
+options: {bundleIdPrefix: ro.fediverse, deploymentTarget: {tvOS: "17.0"}}
+targets:
+  UbiquaTV:
+    type: application
+    platform: tvOS
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: UBIQUA
+        UILaunchScreen: {}
+        NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: ro.fediverse.ubiqua.tv}}
