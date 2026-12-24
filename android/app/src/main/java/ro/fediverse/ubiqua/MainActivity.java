@@ -2,6 +2,7 @@ package ro.fediverse.ubiqua;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,9 @@ public class MainActivity extends Activity {
   private FrameLayout root;
   private View full;
   private ValueCallback<Uri[]> chooser;
+
+  private GeolocationPermissions.Callback geo;
+  private String geoOrigin;
 
   @Override protected void onCreate(Bundle state) {
     super.onCreate(state);
@@ -51,6 +55,11 @@ public class MainActivity extends Activity {
       }
     });
     web.setWebChromeClient(new WebChromeClient() {
+      @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+        if (!HOST.equals(Uri.parse(origin).getHost())) { cb.invoke(origin, false, false); return; }
+        geo = cb; geoOrigin = origin;
+        requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"}, 2);
+      }
       @Override public void onShowCustomView(View v, CustomViewCallback cb) {
         full = v; root.addView(v); web.setVisibility(View.GONE);
       }
@@ -82,7 +91,20 @@ public class MainActivity extends Activity {
     chooser = null;
   }
 
+  @Override public void onRequestPermissionsResult(int req, String[] names, int[] results) {
+    if (req != 2 || geo == null) return;
+    boolean ok = false;
+    for (int r : results) ok |= r == PackageManager.PERMISSION_GRANTED;
+    geo.invoke(geoOrigin, ok, false);
+    geo = null;
+  }
+
+  @Override protected void onPause() { web.onPause(); super.onPause(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onDestroy() { root.removeAllViews(); web.destroy(); super.onDestroy(); }
+
   @Override public void onBackPressed() {
+    if (full != null) { web.evaluateJavascript("document.exitFullscreen&&document.exitFullscreen()", null); return; }
     if (web.canGoBack()) web.goBack(); else super.onBackPressed();
   }
 }
