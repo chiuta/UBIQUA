@@ -26,8 +26,14 @@ async function tv() {
   const blocked = new Set(bl.map(x => x.channel)), urls = {}, lg = {};
   for (const f of feeds) if (f.languages?.length && (f.is_main || !lg[f.channel])) lg[f.channel] = f.languages.slice(0, 3).join(',');
   for (const s of st) if (s.channel && okUrl(s.url) && !s.referrer && !s.user_agent) (urls[s.channel] ??= []).push(s.url);
-  return ch.filter(c => !c.is_nsfw && !c.closed && !blocked.has(c.id) && !c.categories.includes('xxx') && urls[c.id])
+  const rows = ch.filter(c => !c.is_nsfw && !c.closed && !blocked.has(c.id) && !c.categories.includes('xxx') && urls[c.id])
     .map(c => [c.name, c.country === 'UK' ? 'GB' : c.country, c.categories, urls[c.id].slice(0, 4), lg[c.id] || '']).sort((a, b) => a[0].localeCompare(b[0]));
+  // fluxuri oficiale verificate manual, puse primele; restul rămân ca rezervă
+  for (const x of read('community/tv.json', [])) {
+    const row = rows.find(r => r[0] === x.name && r[1] === x.country);
+    if (row && okUrl(x.url)) row[3] = [x.url, ...row[3].filter(u => u !== x.url)].slice(0, 4);
+  }
+  return rows;
 }
 async function radio() {
   let d;

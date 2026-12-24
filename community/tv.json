@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Antena 3 CNN",
+  "country": "RO",
+  "url": "https://live3vox.antenaplay.ro/a3free/a3free.m3u8"
+ },
+ {
+  "name": "Kanal D",
+  "country": "RO",
+  "url": "https://stream2.kanald.ro/kanald/master.m3u8"
+ }
+]
