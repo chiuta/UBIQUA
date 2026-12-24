@@ -131,3 +131,5 @@ writeFileSync('archive/index.json', JSON.stringify(idx.sort()));
 cpSync('archive', 'public/catalog/archive', {recursive: true});
 if (existsSync('app')) cpSync('app', 'public', {recursive: true});
 console.log(manifest.counts, manifest.hidden, `cer: ${day.sky.length}, cutremure: ${day.quakes.length}`);
+// toate fișierele sunt scrise sincron; conexiunile rămase deschise de la fluxuri nu trebuie să țină procesul în viață
+process.exit(0);
