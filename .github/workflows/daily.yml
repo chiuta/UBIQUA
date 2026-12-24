@@ -37,6 +37,7 @@ jobs:
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {ref: main, fetch-depth: 0}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with: {name: arhiva}
       - run: |
@@ -45,8 +46,9 @@ jobs:
           git add archive state
           git diff --cached --quiet && exit 0
           git commit -m "arhiva $(date -u +%F)"
-          git pull --rebase
-          git push
+          # la conflict pe aceeași zi câștigă arhiva nouă (în rebase, „theirs” e commitul nostru)
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 20; done
+          exit 1
   deploy:
     needs: build
     runs-on: ubuntu-26.04
