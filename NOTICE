@@ -3,6 +3,7 @@ UBIQUA – cod: Apache-2.0, © 2026 Alexio (vezi LICENSE).
 Datele incluse sau citite de aplicație NU sunt acoperite de această licență:
 - Camere: Open Webcam Atlas (cod MIT, date ODbL) https://github.com/jaydenbarnescs-tech/open-webcam-atlas
 - Canale TV: iptv-org https://github.com/iptv-org
+- Grila de programe: XMLTV public de la https://epgshare01.online (titluri preluate de acolo din ghiduri TV terțe, pentru RO programetv.ro)
 - Radio: Radio Browser https://www.radio-browser.info
 - Hărți: OpenStreetMap (ODbL), Esri, NASA GIBS
 - Vreme: Open-Meteo (CC BY 4.0; serviciul gratuit este doar pentru uz necomercial)

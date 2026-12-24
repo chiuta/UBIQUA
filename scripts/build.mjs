@@ -1,6 +1,7 @@
 // Construiește catalogul zilnic în public/catalog/ și arhiva în archive/.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
+import {epg} from './epg.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 12000);
@@ -105,6 +106,7 @@ for (const [k, rows] of Object.entries(data)) {
   manifest.added[k] = [...new Set(seen[k].filter(n => !old.has(n)))].slice(0, 200);
   writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
 }
+try { await epg(data.tv, 'public/catalog/epg'); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));
 writeFileSync('state/health.json', JSON.stringify(h, null, 1));
