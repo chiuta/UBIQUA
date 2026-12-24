@@ -106,7 +106,7 @@ for (const [k, rows] of Object.entries(data)) {
   manifest.added[k] = [...new Set(seen[k].filter(n => !old.has(n)))].slice(0, 200);
   writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
 }
-try { await epg(data.tv, 'public/catalog/epg'); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
+try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));
 writeFileSync('state/health.json', JSON.stringify(h, null, 1));
