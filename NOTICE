@@ -13,3 +13,4 @@ Imaginile și fluxurile aparțin operatorilor lor.
 - Filme pe țări: fișiere de pe Wikimedia Commons (licența fiecăruia e afișată în aplicație), listă din Wikidata (CC0)
 - Imnuri: înregistrări de pe Wikimedia; licența și pagina fiecăreia sunt afișate în aplicație
 - Redare: hls.js (Apache-2.0), dash.js (BSD-3), mpegts.js (Apache-2.0), de pe jsDelivr
+- Aplicația Android: libVLC (VideoLAN, LGPL-2.1) https://code.videolan.org/videolan/vlc-android
