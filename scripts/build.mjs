@@ -45,7 +45,7 @@ const urlOf = {cams: r => r[8], tv: r => r[3][0], radio: r => r[1]};
 
 async function alive(url) {
   try {
-    const r = await safeFetch(url, {headers: {'user-agent': UA, range: 'bytes=0-1023'}, signal: AbortSignal.timeout(10000)});
+    const r = await safeFetch(url, {headers: {'user-agent': UA, range: 'bytes=0-1023'}, timeout: 10000});
     await r.body?.cancel();
     // 401/403/429 pot însemna blocarea robotului, nu un flux mort
     return r.ok || [401, 403, 429].includes(r.status);
@@ -57,20 +57,28 @@ async function health(data) {
   const n = Math.min(LIMIT, all.length);
   const slice = Array.from({length: n}, (_, i) => all[(h.cursor + i) % all.length]);
   const retry = Object.keys(h.fails);
-  const queue = [...new Set([...retry, ...slice])], total = queue.length;
+  // pop() ia de la coadă: întâi reluările, apoi felia de azi, în ordine
+  const again = new Set(retry), fresh = [...new Set(slice)].filter(u => !again.has(u)), queue = [...fresh.slice().reverse(), ...retry];
+  let freshDone = 0, freshDead = 0;
   let dead = 0;
+  const deadline = Date.now() + 60000 * +(process.env.CHECK_MINUTES || 25);
   const before = {...h.fails};
   await Promise.all(Array.from({length: 40}, async () => {
-    for (let u; (u = queue.pop());) {
-      if (!okUrl(u) || await alive(u)) delete h.fails[u];
+    for (let u; Date.now() < deadline && (u = queue.pop());) {
+      const ok = !okUrl(u) || await alive(u);
+      if (!again.has(u)) { freshDone++; if (!ok) freshDead++; }
+      if (ok) delete h.fails[u];
       else { h.fails[u] = (h.fails[u] || 0) + 1; dead++; }
     }
   }));
   // dacă aproape tot „moare” deodată, problema e rețeaua robotului, nu camerele
-  if (total > 100 && dead > total * .7) { console.warn('prea multe eșecuri: rezultatul verificării este ignorat'); h.fails = before; }
+  const left = queue.length, freshLeft = fresh.length - freshDone;
+  if (left) console.warn(`buget de timp atins: ${left} rămân pentru data viitoare`);
+  if (freshDone > 100 && freshDead > freshDone * .7) { console.warn('prea multe eșecuri: rezultatul verificării este ignorat'); h.fails = before; }
   const current = new Set(all);
   for (const u of Object.keys(h.fails)) if (!current.has(u)) delete h.fails[u];
-  h.cursor = all.length ? (h.cursor + n) % all.length : 0;
+  // ce nu a încăput în buget se reia data viitoare
+  h.cursor = all.length ? (h.cursor + n - Math.max(0, freshLeft)) % all.length : 0;
   console.log(`verificate ${n} + ${retry.length} reluări; ${dead} fără răspuns`);
   return h;
 }
@@ -107,7 +115,7 @@ try {
   for (const c of data.cams) if (c[7] === 'i') cells.set(`${Math.floor(c[2] / 10)},${Math.floor(c[1] / 10)}`, c);
   await Promise.all([...cells.values()].slice(0, 200).map(async c => {
     try {
-      const r = await safeFetch(c[8], {headers: {'user-agent': UA}, signal: AbortSignal.timeout(15000)});
+      const r = await safeFetch(c[8], {headers: {'user-agent': UA}, timeout: 15000});
       if (!r.ok) return;
       const img = sharp(await limited(r, 5e6), {limitInputPixels: 25e6});
       const {width, height} = await img.metadata();

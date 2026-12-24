@@ -16,12 +16,14 @@ export const okUrl = u => {
   } catch { return ''; }
 };
 // fiecare salt de redirecționare este verificat, inclusiv adresele la care se rezolvă numele
-export async function safeFetch(url, opts = {}) {
+// termenul pentru răspuns începe după rezolvarea numelui, ca așteptarea în coadă să nu pară „flux mort”
+const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('DNS prea lent')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+export async function safeFetch(url, {timeout = 15000, ...opts} = {}) {
   for (let hop = 0; hop < 5; hop++) {
     if (!okUrl(url)) throw new Error('adresă refuzată');
     const h = new URL(url).hostname.replace(/^\[|\]$/g, '');
-    if (!isIP(h) && (await lookup(h, {all: true})).some(a => isPrivate(a.address))) throw new Error('adresă internă refuzată');
-    const r = await fetch(url, {...opts, redirect: 'manual'});
+    if (!isIP(h) && (await within(lookup(h, {all: true}), 20000)).some(a => isPrivate(a.address))) throw new Error('adresă internă refuzată');
+    const r = await fetch(url, {...opts, redirect: 'manual', signal: AbortSignal.timeout(timeout)});
     if (r.status < 300 || r.status >= 400 || !r.headers.get('location')) return r;
     await r.body?.cancel();
     url = new URL(r.headers.get('location'), url).href;
