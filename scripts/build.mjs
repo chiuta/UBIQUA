@@ -22,11 +22,12 @@ async function cams() {
   return out.concat(community(read('community/cameras.json', [])).out);
 }
 async function tv() {
-  const [ch, st, bl] = await Promise.all(['channels', 'streams', 'blocklist'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
-  const blocked = new Set(bl.map(x => x.channel)), urls = {};
+  const [ch, st, bl, feeds] = await Promise.all(['channels', 'streams', 'blocklist', 'feeds'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
+  const blocked = new Set(bl.map(x => x.channel)), urls = {}, lg = {};
+  for (const f of feeds) if (f.languages?.length && (f.is_main || !lg[f.channel])) lg[f.channel] = f.languages.slice(0, 3).join(',');
   for (const s of st) if (s.channel && okUrl(s.url) && !s.referrer && !s.user_agent) (urls[s.channel] ??= []).push(s.url);
   return ch.filter(c => !c.is_nsfw && !c.closed && !blocked.has(c.id) && !c.categories.includes('xxx') && urls[c.id])
-    .map(c => [c.name, c.country === 'UK' ? 'GB' : c.country, c.categories, urls[c.id].slice(0, 4)]).sort((a, b) => a[0].localeCompare(b[0]));
+    .map(c => [c.name, c.country === 'UK' ? 'GB' : c.country, c.categories, urls[c.id].slice(0, 4), lg[c.id] || '']).sort((a, b) => a[0].localeCompare(b[0]));
 }
 async function radio() {
   let d;
@@ -129,6 +130,8 @@ const idx = read('archive/index.json', []);
 if (!idx.includes(today)) idx.push(today);
 writeFileSync('archive/index.json', JSON.stringify(idx.sort()));
 cpSync('archive', 'public/catalog/archive', {recursive: true});
+// adresa veche /app/ trimite la pagina principală
+mkdirSync('public/app', {recursive: true}); writeFileSync('public/app/index.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><a href="../">UBIQUA</a>');
 if (existsSync('app')) cpSync('app', 'public', {recursive: true});
 console.log(manifest.counts, manifest.hidden, `cer: ${day.sky.length}, cutremure: ${day.quakes.length}`);
 // toate fișierele sunt scrise sincron; conexiunile rămase deschise de la fluxuri nu trebuie să țină procesul în viață
