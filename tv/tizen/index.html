@@ -1,1 +1,14 @@
-<!doctype html><meta charset="utf-8"><title>UBIQUA</title><body style="background:#101828;color:#fff;font:32px sans-serif;text-align:center;padding-top:40vh">UBIQUA…<script>location.replace("https://ubiqua.fediverse.ro/?tv=1")</script>
+<!doctype html><meta charset="utf-8"><title>UBIQUA</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#101828}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="f" src="https://ubiqua.fediverse.ro/?tv=1" allow="autoplay; fullscreen; geolocation; encrypted-media" allowfullscreen></iframe>
+<script>
+// Tastele CH+/CH− și media se pot înregistra doar din pagina aplicației; evenimentele ajung apoi în cadrul cu focus.
+['MediaPlayPause','MediaPlay','MediaPause','MediaStop','ChannelUp','ChannelDown','0','1','2','3','4','5','6','7','8','9'].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} });
+var f = document.getElementById('f');
+f.onload = function () { f.focus(); };
+window.onfocus = function () { f.focus(); };
+window.addEventListener('message', function (e) {
+  if (e.origin === 'https://ubiqua.fediverse.ro' && e.data === 'ubiqua-exit') { try { tizen.application.getCurrentApplication().exit(); } catch (x) {} }
+});
+window.addEventListener('keydown', function (e) { if (e.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (x) {} } });
+</script>

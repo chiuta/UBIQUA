@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.*;
 import android.widget.FrameLayout;
@@ -104,8 +105,21 @@ public class MainActivity extends Activity {
   @Override protected void onResume() { super.onResume(); web.onResume(); }
   @Override protected void onDestroy() { root.removeAllViews(); web.destroy(); super.onDestroy(); }
 
+  /* CH+/CH− nu ajung singure în pagină */
+  @Override public boolean dispatchKeyEvent(KeyEvent e) {
+    int k = e.getKeyCode() == KeyEvent.KEYCODE_CHANNEL_UP ? 427 : e.getKeyCode() == KeyEvent.KEYCODE_CHANNEL_DOWN ? 428 : 0;
+    if (k == 0) return super.dispatchKeyEvent(e);
+    if (e.getAction() == KeyEvent.ACTION_DOWN) web.evaluateJavascript("window.ubqKey&&ubqKey(" + k + ")", null);
+    return true;
+  }
+
   @Override public void onBackPressed() {
-    if (full != null) { web.evaluateJavascript("document.exitFullscreen&&document.exitFullscreen()", null); return; }
-    if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    // întâi închide lista sau modul de zapping din pagină
+    web.evaluateJavascript("!!(window.ubqBack&&ubqBack())", used -> {
+      if ("true".equals(used)) return;
+      if (full != null) web.evaluateJavascript("document.exitFullscreen&&document.exitFullscreen()", null);
+      else if (web.canGoBack()) web.goBack();
+      else finish();
+    });
   }
 }
