@@ -24,3 +24,17 @@ jobs:
         with: {persist-credentials: false}
       - run: brew install xcodegen
       - run: cd tv/appletv && xcodegen && xcodebuild -project UbiquaTV.xcodeproj -scheme UbiquaTV -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' CODE_SIGNING_ALLOWED=NO build
+
+  publicare:
+    needs: webos-tizen
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions: {contents: write, actions: read}
+    steps:
+      - name: pune fișierele în lansarea „aplicatii” (adrese de descărcare stabile)
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n ubiqua-tv -D d
+          mkdir out; cp d/*.ipk out/ubiqua-webos.ipk; cp d/ubiqua-tizen-nesemnat.zip out/
+          gh release view aplicatii >/dev/null 2>&1 || gh release create aplicatii --title "Aplicații UBIQUA" --notes "Ultimele versiuni. APK semnat de test; Tizen nesemnat." || gh release view aplicatii >/dev/null
+          gh release upload aplicatii out/* --clobber
