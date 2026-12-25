@@ -3,7 +3,7 @@
 <iframe id="f" src="https://ubiqua.fediverse.ro/?tv=1" allow="autoplay; fullscreen; geolocation; encrypted-media" allowfullscreen></iframe>
 <script>
 // Tastele CH+/CH− și media se pot înregistra doar din pagina aplicației; evenimentele ajung apoi în cadrul cu focus.
-['MediaPlayPause','MediaPlay','MediaPause','MediaStop','ChannelUp','ChannelDown','0','1','2','3','4','5','6','7','8','9'].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} });
+['MediaPlayPause','MediaPlay','MediaPause','MediaStop','ChannelUp','ChannelDown','ColorF1Green','0','1','2','3','4','5','6','7','8','9'].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} });
 var f = document.getElementById('f');
 f.onload = function () { f.focus(); };
 window.onfocus = function () { f.focus(); };
