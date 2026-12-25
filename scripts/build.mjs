@@ -23,23 +23,27 @@ async function cams() {
   return out.concat(community(read('community/cameras.json', [])).out);
 }
 async function tv() {
-  const [ch, st, bl, feeds] = await Promise.all(['channels', 'streams', 'blocklist', 'feeds'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
+  const [ch, st, bl, feeds, cities] = await Promise.all(['channels', 'streams', 'blocklist', 'feeds', 'cities'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
   const blocked = new Set(bl.map(x => x.channel)), urls = {}, lg = {};
   for (const f of feeds) if (f.languages?.length && (f.is_main || !lg[f.channel])) lg[f.channel] = f.languages.slice(0, 3).join(',');
   for (const s of st) if (s.channel && okUrl(s.url) && !s.referrer && !s.user_agent) (urls[s.channel] ??= []).push(s.url);
   // SUA: fiecare post local (feed) apare separat, nu doar patru adrese pentru toată rețeaua
   const HOU = /Houston|\b(KTRK|KRIV|KHOU|KPRC|KIAH|KUHT|KTXH|KXLN|KTMD)\b/, area = new Map(feeds.map(f => [f.channel + '@' + f.id, f]));
+  // orașul declarat al fiecărui post local, ca etichetă „@Oraș”
+  const cn = new Map(cities.map(x => [x.code, x.name])), byFeed = new Map();
+  for (const s of st) (byFeed.get(s.channel) || byFeed.set(s.channel, new Set()).get(s.channel)).add(s.feed || '');
+  const tags = (id, fids) => [...new Set([...fids].flatMap(f => { const a = area.get(id + '@' + f)?.broadcast_area || []; return a.length <= 3 ? a.filter(x => x.startsWith('ct/')).map(x => cn.get(x.slice(3))).filter(Boolean).map(x => '@' + x) : []; }))].sort().slice(0, 3);
   const rows = [];
   for (const c of ch) {
     if (c.is_nsfw || c.closed || blocked.has(c.id) || c.categories.includes('xxx') || !urls[c.id]) continue;
     const cc = c.country === 'UK' ? 'GB' : c.country;
-    if (cc !== 'US') { rows.push([c.name, cc, c.categories, urls[c.id].slice(0, 4), lg[c.id] || '']); continue; }
+    if (cc !== 'US') { rows.push([c.name, cc, [...c.categories, ...tags(c.id, byFeed.get(c.id) || [])], urls[c.id].slice(0, 4), lg[c.id] || '']); continue; }
     const g = new Map();
     for (const s of st) if (s.channel === c.id && okUrl(s.url) && !s.referrer && !s.user_agent) (g.get(s.feed || '') || g.set(s.feed || '', []).get(s.feed || '')).push(s);
     for (const [id, l] of g) {
       const f = area.get(c.id + '@' + id); let name = !f || f.is_main || g.size === 1 ? c.name : clean(l[0].title) || c.name, cats = c.categories;
       if (HOU.test(name + ' ' + l[0].title) || String(f?.broadcast_area) === 'ct/USHOU') { cats = [...cats, 'Houston']; if (!name.includes('Houston')) name += ' · Houston'; }
-      rows.push([name, cc, cats, l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
+      rows.push([name, cc, [...cats, ...tags(c.id, [id])], l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
     }
   }
   rows.sort((a, b) => a[0].localeCompare(b[0]));
