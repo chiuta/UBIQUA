@@ -27,8 +27,22 @@ async function tv() {
   const blocked = new Set(bl.map(x => x.channel)), urls = {}, lg = {};
   for (const f of feeds) if (f.languages?.length && (f.is_main || !lg[f.channel])) lg[f.channel] = f.languages.slice(0, 3).join(',');
   for (const s of st) if (s.channel && okUrl(s.url) && !s.referrer && !s.user_agent) (urls[s.channel] ??= []).push(s.url);
-  const rows = ch.filter(c => !c.is_nsfw && !c.closed && !blocked.has(c.id) && !c.categories.includes('xxx') && urls[c.id])
-    .map(c => [c.name, c.country === 'UK' ? 'GB' : c.country, c.categories, urls[c.id].slice(0, 4), lg[c.id] || '']).sort((a, b) => a[0].localeCompare(b[0]));
+  // SUA: fiecare post local (feed) apare separat, nu doar patru adrese pentru toată rețeaua
+  const HOU = /Houston|\b(KTRK|KRIV|KHOU|KPRC|KIAH|KUHT|KTXH|KXLN|KTMD)\b/, area = new Map(feeds.map(f => [f.channel + '@' + f.id, f]));
+  const rows = [];
+  for (const c of ch) {
+    if (c.is_nsfw || c.closed || blocked.has(c.id) || c.categories.includes('xxx') || !urls[c.id]) continue;
+    const cc = c.country === 'UK' ? 'GB' : c.country;
+    if (cc !== 'US') { rows.push([c.name, cc, c.categories, urls[c.id].slice(0, 4), lg[c.id] || '']); continue; }
+    const g = new Map();
+    for (const s of st) if (s.channel === c.id && okUrl(s.url) && !s.referrer && !s.user_agent) (g.get(s.feed || '') || g.set(s.feed || '', []).get(s.feed || '')).push(s);
+    for (const [id, l] of g) {
+      const f = area.get(c.id + '@' + id); let name = !f || f.is_main || g.size === 1 ? c.name : clean(l[0].title) || c.name, cats = c.categories;
+      if (HOU.test(name + ' ' + l[0].title) || String(f?.broadcast_area) === 'ct/USHOU') { cats = [...cats, 'Houston']; if (!name.includes('Houston')) name += ' · Houston'; }
+      rows.push([name, cc, cats, l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
+    }
+  }
+  rows.sort((a, b) => a[0].localeCompare(b[0]));
   // fluxuri oficiale verificate manual, puse primele; restul rămân ca rezervă
   for (const x of read('community/tv.json', [])) {
     const row = rows.find(r => r[0] === x.name && r[1] === x.country);
