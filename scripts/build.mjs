@@ -6,11 +6,12 @@ import {arhive} from './arhive.mjs';
 import * as freetv from './freetv.mjs';
 import {camCountries, stationCountry} from './tari.mjs';
 import {interzis} from './interzise.mjs';
-import {curata, curataRadio} from './surse.mjs';
+import {curata, curataRadio, curataCams, verifica, retras} from './surse.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
 const today = new Date().toISOString().slice(0, 10);
+const RETRASE = read('community/retrase.json', {});
 
 async function cams() {
   const d = await json('https://raw.githubusercontent.com/jaydenbarnescs-tech/open-webcam-atlas/main/data/cameras.json'), out = [];
@@ -26,7 +27,7 @@ async function cams() {
     if ((page || m) && r4(c.lat) != null && r4(c.lon) != null) out.push([clean(c.name), r4(c.lat), r4(c.lon), c.country || '', c.cat, c.src, page, m ? k : '', m]);
   }
   camCountries(out); // țara lipsă se deduce din coordonate
-  return out.concat(community(read('community/cameras.json', [])).out);
+  return curataCams(out.concat(community(read('community/cameras.json', [])).out)).filter(r => !retras([r[6], r[8]].filter(Boolean), r[3] + '|' + r[0], RETRASE));
 }
 async function tv() {
   const [ch, st, bl, feeds, cities] = await Promise.all(['channels', 'streams', 'blocklist', 'feeds', 'cities'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
@@ -43,13 +44,13 @@ async function tv() {
   for (const c of ch) {
     if (c.is_nsfw || c.closed || blocked.has(c.id) || c.categories.includes('xxx') || !urls[c.id]) continue;
     const cc = c.country === 'UK' ? 'GB' : c.country;
-    if (cc !== 'US') { rows.push([c.name, cc, [...c.categories, ...tags(c.id, byFeed.get(c.id) || [])], urls[c.id].slice(0, 4), lg[c.id] || '']); continue; }
+    if (cc !== 'US') { rows.push([c.name, cc, [...c.categories, ...tags(c.id, byFeed.get(c.id) || [])], urls[c.id].slice(0, 12), lg[c.id] || '']); continue; }
     const g = new Map();
     for (const s of st) if (s.channel === c.id && okUrl(s.url) && !s.referrer && !s.user_agent) (g.get(s.feed || '') || g.set(s.feed || '', []).get(s.feed || '')).push(s);
     for (const [id, l] of g) {
       const f = area.get(c.id + '@' + id); let name = !f || f.is_main || g.size === 1 ? c.name : clean(l[0].title) || c.name, cats = c.categories;
       if (HOU.test(name + ' ' + l[0].title) || String(f?.broadcast_area) === 'ct/USHOU') { cats = [...cats, 'Houston']; if (!name.includes('Houston')) name += ' · Houston'; }
-      rows.push([name, cc, [...cats, ...tags(c.id, [id])], l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
+      rows.push([name, cc, [...cats, ...tags(c.id, [id])], l.map(s => s.url).slice(0, 12), lg[c.id] || '']);
     }
   }
   let lista = '';
@@ -64,12 +65,15 @@ async function tv() {
   // fluxuri oficiale verificate manual, puse primele; restul rămân ca rezervă
   for (const x of read('community/tv.json', [])) {
     const row = rows.find(r => r[0] === x.name && r[1] === x.country);
-    if (row && okUrl(x.url)) row[3] = [x.url, ...row[3].filter(u => u !== x.url)].slice(0, 4);
+    if (row && okUrl(x.url)) row[3] = [x.url, ...row[3].filter(u => u !== x.url)].slice(0, 12);
   }
   // a șasea coloană: pagina oficială (live pe YouTube/Twitch/Dailymotion, altfel site-ul postului)
   const live = freetv.oficial(lista), site = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
   for (const r of rows) { const k = freetv.key(r[0], r[1]), w = live.get(k) || site.get(k) || ''; r[5] = w.length <= 200 ? w : ''; }
-  return curata(rows.filter(r => !interzis(r[0], r[1], r[3]))); // interdicția UE, apoi sursele neautorizate
+  // interdicția UE, apoi numai fluxurile dovedit oficiale (restul posturilor rămân doar cu pagina), apoi retragerile
+  const lista2 = new Set(freetv.parse(lista).map(e => e.url).concat(read('community/tv.json', []).map(x => x.url)));
+  const pagini = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
+  return curata(verifica(rows.filter(r => !interzis(r[0], r[1], r[3])), r => pagini.get(freetv.key(r[0], r[1])), lista2)).filter(r => !retras(r[3].concat(r[5] || []), r[1] + '|' + r[0], RETRASE));
 }
 async function radio() {
   let d;
@@ -82,7 +86,7 @@ async function radio() {
     seen.add(u);
     out.push([clean(s.name), u, stationCountry(s), r4(s.geo_lat), r4(s.geo_long), String(s.tags || '').split(',').slice(0, 3).join(',').slice(0, 50), s.hls, String(s.language || '').split(',')[0].trim().toLowerCase().slice(0, 30)]);
   }
-  return curataRadio(out.filter(r => !interzis(r[0], r[2], [r[1]]))); // interdicția UE
+  return curataRadio(out.filter(r => !interzis(r[0], r[2], [r[1]]))).filter(r => !retras([r[1]], r[2] + '|' + r[0], RETRASE)); // interdicția UE și retragerile
 }
 const urlOf = {cams: r => r[8], tv: r => r[3][0], radio: r => r[1]};
 
@@ -133,7 +137,13 @@ mkdirSync('public/catalog', {recursive: true}); mkdirSync('state', {recursive: t
 const prev = read('state/seen.json', null), seen = {}, manifest = {date: today, counts: {}, hidden: {}, added: {}};
 for (const [k, rows] of Object.entries(data)) {
   if (rows.length < (prev?.[k]?.length || 0) * .5) throw new Error(`${k}: sursa a întors sub jumătate din intrări; nu public`);
-  const live = rows.filter(r => !(h.fails[urlOf[k](r)] >= 3));
+  const live = rows.flatMap(r => {
+    if (!(h.fails[urlOf[k](r)] >= 3)) return [r];
+    // un post TV cu altă adresă sau cu pagină oficială rămâne în listă
+    if (k !== 'tv') return [];
+    const rest = r[3].slice(1).filter(u => !(h.fails[u] >= 3));
+    return rest.length || r[5] ? [[r[0], r[1], r[2], rest, ...r.slice(4)]] : [];
+  });
   manifest.counts[k] = live.length;
   manifest.hidden[k] = rows.length - live.length;
   seen[k] = rows.map(r => r[0]).sort();
@@ -141,7 +151,8 @@ for (const [k, rows] of Object.entries(data)) {
   manifest.added[k] = [...new Set(seen[k].filter(n => !old.has(n)))].slice(0, 200);
   writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
 }
-try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
+// grila de programe din ghiduri TV terțe nu se mai republică implicit (drepturile asupra bazelor de date ale acelor ghiduri)
+if (process.env.EPG === '1') try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
 try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));

@@ -16,6 +16,12 @@ export const decode = s => String(s ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*
 const uncdata = s => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
 // titlurile pot veni dublu codate (&amp;#8217;) și cu etichete HTML
 export const text = (s, n = 200) => decode(decode(uncdata(s)).replace(/<[^>]*>/g, ' ')).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+// Legea 69/2022: din publicațiile de presă se pot reda fără licență doar fragmente foarte scurte (cel mult 120 de caractere)
+export const scurt = (s, n = 120) => {
+  if (s.length <= n) return s;
+  const t = s.slice(0, n - 1).replace(/[\uD800-\uDBFF]$/, ''), k = t.lastIndexOf(' ');
+  return (k > n / 2 ? t.slice(0, k) : t).replace(/[\s,;:–—-]+$/, '') + '…';
+};
 // un text gol nu trebuie să devină adresa fluxului
 const link = (u, base) => { const v = decode(uncdata(u)).trim(); if (!v) return ''; try { return okUrl(new URL(v, base).href); } catch { return ''; } };
 const tag = (s, name) => new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i').exec(s)?.[1];
@@ -33,7 +39,7 @@ export function parseFeed(xml, base, max = 10) {
   const items = [];
   for (const b of blocks) {
     if (items.length >= max) break;
-    const title = text(tag(b, 'title'));
+    const title = scurt(text(tag(b, 'title')));
     const atom = tags(b, 'link').filter(a => a.href);
     const guid = tag(b, 'guid');
     const enc = [...tags(b, 'enclosure'), ...atom.filter(a => a.rel === 'enclosure').map(a => ({url: a.href, type: a.type}))];

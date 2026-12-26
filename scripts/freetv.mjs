@@ -53,7 +53,7 @@ export function merge(rows, entries, blocked = new Set()) {
     if (row) {
       if (row[3].includes(e.url)) continue;
       // adresa din lista întreținută trece prima, în afară de cele limitate geografic
-      row[3] = (e.geo ? [...row[3], e.url] : [e.url, ...row[3]]).slice(0, 4);
+      row[3] = (e.geo ? [...row[3], e.url] : [e.url, ...row[3]]).slice(0, 12);
       extended++;
     } else {
       const n = [e.name, e.cc, [], [e.url], ''];

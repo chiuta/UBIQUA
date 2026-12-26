@@ -1,25 +1,51 @@
 UBIQUA – cod: Apache-2.0, © 2026 Alexio (vezi LICENSE).
+UBIQUA nu găzduiește și nu retransmite conținut: aplicația redă fluxurile direct de la operatori sau deschide pagina lor.
 
-Datele incluse sau citite de aplicație NU sunt acoperite de această licență:
-- Camere: Open Webcam Atlas (cod MIT, date ODbL) https://github.com/jaydenbarnescs-tech/open-webcam-atlas
-- Canale TV: iptv-org https://github.com/iptv-org
+Cereri de retragere: dacă ai drepturi asupra unui post, unei camere sau imagini și vrei să fie scos,
+scrie la https://github.com/chiuta/UBIQUA/issues sau alexio@trom.tf. Se trece în community/retrase.json
+și dispare din catalog la următoarea actualizare.
+
+Datele incluse sau citite de aplicație NU sunt acoperite de licența codului:
+- Camere: Open Webcam Atlas https://github.com/jaydenbarnescs-tech/open-webcam-atlas (cod MIT; indexul: ODbL,
+  © contribuitorii OpenStreetMap, plus date deschise NYC DOT și Caltrans). Catalogul de camere UBIQUA
+  (public/catalog/cams.json.gz și lista inclusă în aplicație) este o bază de date derivată, pusă la dispoziție
+  tot sub ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+  Imaginea se arată în aplicație numai de la agenții publice, din surse cu licență deschisă sau prin YouTube;
+  pentru restul rămâne linkul spre pagina operatorului.
+- Canale TV: iptv-org https://github.com/iptv-org (domeniu public, Unlicense)
 - Canale TV suplimentare: Free-TV/IPTV https://github.com/Free-TV/IPTV (după proiect, numai posturi oferite oficial gratuit)
-- Datele modulelor (știri, știință, transport, radar, parcare și altele) aparțin surselor lor, cu licențele acestora
-- Grila de programe: XMLTV public de la https://epgshare01.online și https://iptv-epg.org (titluri preluate de acolo din ghiduri TV terțe, pentru RO programetv.ro)
-- Radio: Radio Browser https://www.radio-browser.info
-- Hărți: OpenStreetMap (ODbL), Esri, NASA GIBS
+  În aplicație se redau numai fluxurile dovedit oferite de post; celelalte posturi au doar link spre pagina lor.
+- Radio: Radio Browser https://www.radio-browser.info (date în domeniul public / libere)
+- Hărți: OpenStreetMap (© contribuitorii, ODbL); satelit: Sentinel-2 cloudless 2016 https://cloudless.eox.at de
+  EOX IT Services GmbH (CC BY 4.0; conține date Copernicus Sentinel modificate 2016 și 2017); etichete: EOX Maps
+  (date OpenStreetMap, randare MapServer și EOX); relief: OpenTopoMap (CC BY-SA); NASA GIBS
 - Vreme: Open-Meteo (CC BY 4.0; serviciul gratuit este doar pentru uz necomercial)
-- Satelit: NASA GIBS / SDO / EONET, EUMETSAT
+- Radar: RainViewer (uz personal și educativ, cu link)
+- Satelit meteo: NASA GIBS / SDO / EONET, EUMETSAT
 - Cutremure: USGS; meteorologie spațială: NOAA SWPC
+- Cursuri valutare: Rates By Exchange Rate API https://www.exchangerate-api.com
+- Radiosonde: SondeHub (CC BY-SA 2.0); avioane: cadre și linkuri ADS-B Exchange, adsb.fi; nave: VesselFinder
+- Locuri din apropiere: Overpass (date © OpenStreetMap, ODbL); transport: Transitous (vezi transitous.org/sources)
+- Știri: GDELT, Pressenza, netzpolitik.org, Agência Pública, Global Voices; din presă se afișează numai titlul
+  (cel mult 120 de caractere) și linkul; articole întregi numai din surse cu licență liberă
+- Observații din natură: iNaturalist (numai fotografii și sunete Creative Commons, cu autorul)
+- Celelalte date ale modulelor aparțin surselor lor, cu licențele acestora
 Imaginile și fluxurile aparțin operatorilor lor.
 - Filme: documentarele TROM (tromsite.com), redate din videos.trom.tf
 - Filme pe țări: fișiere de pe Wikimedia Commons (licența fiecăruia e afișată în aplicație), listă din Wikidata (CC0)
 - Imnuri: înregistrări de pe Wikimedia; licența și pagina fiecăreia sunt afișate în aplicație
-- Redare: hls.js (Apache-2.0), dash.js (BSD-3), mpegts.js (Apache-2.0), de pe jsDelivr
-- Aplicația Android: libVLC (VideoLAN, LGPL-2.1) https://code.videolan.org/videolan/vlc-android
-- Redare torrent: WebTorrent (MIT), de pe jsDelivr, încărcat numai la nevoie
-- Playerul universal și lista de redare: ideile de funcționare din Powder Player / Powder Web (Alexandru Brânză, „jaruba”), citite din documentația publică; codul este scris de la zero
-- Subtitrare automată: modelul Whisper (OpenAI, MIT), conversia onnx-community, cu Transformers.js (Apache-2.0) și ONNX Runtime (MIT); se descarcă numai cu acordul utilizatorului
-- Lista implicită de fluxuri RSS/Atom: Pétrolette https://framagit.org/yphil/petrolette (GPL-3.0-only); titlurile aparțin publicațiilor. Fișierul scripts/fluxuri.json este o selecție din acea listă și rămâne sub GPL-3.0
+- Cărți: LibriVox și Project Gutenberg (domeniu public în SUA; în UE pot fi protejate operele autorilor morți
+  de mai puțin de 70 de ani – lista Gutenberg le ascunde)
 - Arhive TV publice: Wikimedia Commons, MediathekViewWeb, Open Beelden, NASA, ESO, media.ccc.de (licența fiecărei lucrări aparține sursei)
 - Domeniu public: Wikisource, Project Gutenberg (oglinda Internet Archive), Internet Archive, Wikimedia Commons, NASA, Wellcome Collection, Library of Congress, Openverse
+- Grila de programe din ghiduri TV terțe (epgshare01.online, iptv-epg.org) este oprită implicit; se pornește
+  numai cu EPG=1 la construirea catalogului.
+
+Biblioteci (încărcate de pe jsDelivr sau din aplicație):
+- Leaflet (BSD-2-Clause), fflate (MIT), hls.js (Apache-2.0), dash.js (BSD-3-Clause), mpegts.js (Apache-2.0),
+  satellite.js (MIT), WebTorrent (MIT), Transformers.js (Apache-2.0), ONNX Runtime (MIT)
+- Aplicația Android: libVLC (VideoLAN, LGPL-2.1, vezi LICENSES/LGPL-2.1.txt), bibliotecă legată dinamic, sursele la
+  https://code.videolan.org/videolan/vlc-android
+- Playerul universal și lista de redare: ideile de funcționare din Powder Player / Powder Web (Alexandru Brânză, „jaruba”), citite din documentația publică; codul este scris de la zero
+- Subtitrare automată: modelul Whisper (OpenAI, MIT), conversia onnx-community; se descarcă numai cu acordul utilizatorului
+- Lista implicită de fluxuri RSS/Atom: Pétrolette https://framagit.org/yphil/petrolette (GPL-3.0-only); titlurile aparțin publicațiilor. Fișierul scripts/fluxuri.json este o selecție din acea listă și rămâne sub GPL-3.0 (LICENSES/GPL-3.0.txt)
