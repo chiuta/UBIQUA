@@ -4,7 +4,7 @@ import {gzipSync} from 'node:zlib';
 import {epg} from './epg.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
-const LIMIT = +(process.env.CHECK_LIMIT || 12000);
+const LIMIT = +(process.env.CHECK_LIMIT || 45000);
 const today = new Date().toISOString().slice(0, 10);
 
 async function cams() {
@@ -87,9 +87,9 @@ async function health(data) {
   const again = new Set(retry), fresh = [...new Set(slice)].filter(u => !again.has(u)), queue = [...fresh.slice().reverse(), ...retry];
   let freshDone = 0, freshDead = 0;
   let dead = 0;
-  const deadline = Date.now() + 60000 * +(process.env.CHECK_MINUTES || 25);
+  const deadline = Date.now() + 60000 * +(process.env.CHECK_MINUTES || 33);
   const before = {...h.fails};
-  await Promise.all(Array.from({length: 40}, async () => {
+  await Promise.all(Array.from({length: 80}, async () => {
     for (let u; Date.now() < deadline && (u = queue.pop());) {
       const ok = !okUrl(u) || await alive(u);
       if (!again.has(u)) { freshDone++; if (!ok) freshDead++; }
