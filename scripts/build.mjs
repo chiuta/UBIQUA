@@ -2,6 +2,7 @@
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {epg} from './epg.mjs';
+import * as freetv from './freetv.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
@@ -46,6 +47,12 @@ async function tv() {
       rows.push([name, cc, [...cats, ...tags(c.id, [id])], l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
     }
   }
+  try {
+    const r = await safeFetch(freetv.FREETV, {headers: {'user-agent': UA}, timeout: 60000});
+    if (!r.ok) throw new Error(r.status);
+    const gone = new Set(ch.filter(c => blocked.has(c.id)).map(c => freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country)));
+    freetv.merge(rows, freetv.parse((await limited(r, 2e7)).toString('utf8')), gone);
+  } catch (e) { console.warn('lista Free-TV indisponibilă:', e.message); }
   rows.sort((a, b) => a[0].localeCompare(b[0]));
   // fluxuri oficiale verificate manual, puse primele; restul rămân ca rezervă
   for (const x of read('community/tv.json', [])) {
