@@ -1,0 +1,40 @@
+name: fluxuri
+# titlurile din lista Pétrolette, adunate la 3 ore pe ramura „fluxuri” (un singur commit, rescris)
+on:
+  schedule: [{cron: '43 */3 * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['scripts/fluxuri.*', 'scripts/lib.mjs', '.github/workflows/fluxuri.yml']}
+permissions: {}
+concurrency: {group: fluxuri, cancel-in-progress: false}
+jobs:
+  # citește pagini străine: fără drept de scriere în depozit
+  adunare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: {node-version: latest}
+      - run: node scripts/fluxuri.mjs out/fluxuri.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: {name: fluxuri, path: out/fluxuri.json, retention-days: 1}
+  publicare:
+    needs: adunare
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: {name: fluxuri, path: out}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cd out
+          git init -q -b fluxuri
+          git config user.name "Alexio"
+          git config user.email "alexio@trom.tf"
+          git add fluxuri.json
+          git commit -qm "fluxuri $(date -u +%FT%H:%M)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" fluxuri

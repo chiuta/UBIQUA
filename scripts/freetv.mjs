@@ -27,6 +27,22 @@ export function parse(text) {
   }
   return out;
 }
+// paginile oficiale în direct (YouTube, Twitch, Dailymotion), pentru posturile al căror flux nu pornește în browser
+export function oficial(text) {
+  const out = new Map();
+  let k = '';
+  for (const line of text.split('\n').map(l => l.trim())) {
+    if (line.startsWith('#EXTINF')) {
+      const at = a => (line.match(new RegExp(`${a}="([^"]*)"`)) || [])[1] || '';
+      const cc = at('tvg-country').toUpperCase().replace(/^UK$/, 'GB'), name = clean(at('tvg-name') || line.split(',').pop());
+      k = /^[A-Z]{2}$/.test(cc) && name ? key(name, cc) : '';
+    } else if (line && !line.startsWith('#')) {
+      if (k && !out.has(k) && /^https:\/\/(www\.)?(youtube\.com|youtu\.be|twitch\.tv|dailymotion\.com)\//i.test(line) && okUrl(line)) out.set(k, line);
+      k = '';
+    }
+  }
+  return out;
+}
 // rows: [nume, țară, categorii, adrese, limbi]; blocked: chei ale posturilor retrase la cererea deținătorilor
 export function merge(rows, entries, blocked = new Set()) {
   const byKey = new Map(rows.map(r => [key(r[0], r[1]), r]));

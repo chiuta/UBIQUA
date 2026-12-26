@@ -2,7 +2,11 @@
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {epg} from './epg.mjs';
+import {arhive} from './arhive.mjs';
 import * as freetv from './freetv.mjs';
+import {camCountries, stationCountry} from './tari.mjs';
+import {interzis} from './interzise.mjs';
+import {curata, curataRadio} from './surse.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
@@ -21,6 +25,7 @@ async function cams() {
     const page = okUrl(c.url) || okUrl(c.embed);
     if ((page || m) && r4(c.lat) != null && r4(c.lon) != null) out.push([clean(c.name), r4(c.lat), r4(c.lon), c.country || '', c.cat, c.src, page, m ? k : '', m]);
   }
+  camCountries(out); // țara lipsă se deduce din coordonate
   return out.concat(community(read('community/cameras.json', [])).out);
 }
 async function tv() {
@@ -47,11 +52,13 @@ async function tv() {
       rows.push([name, cc, [...cats, ...tags(c.id, [id])], l.map(s => s.url).slice(0, 4), lg[c.id] || '']);
     }
   }
+  let lista = '';
   try {
     const r = await safeFetch(freetv.FREETV, {headers: {'user-agent': UA}, timeout: 60000});
     if (!r.ok) throw new Error(r.status);
     const gone = new Set(ch.filter(c => blocked.has(c.id)).map(c => freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country)));
-    freetv.merge(rows, freetv.parse((await limited(r, 2e7)).toString('utf8')), gone);
+    lista = (await limited(r, 2e7)).toString('utf8');
+    freetv.merge(rows, freetv.parse(lista), gone);
   } catch (e) { console.warn('lista Free-TV indisponibilă:', e.message); }
   rows.sort((a, b) => a[0].localeCompare(b[0]));
   // fluxuri oficiale verificate manual, puse primele; restul rămân ca rezervă
@@ -59,7 +66,10 @@ async function tv() {
     const row = rows.find(r => r[0] === x.name && r[1] === x.country);
     if (row && okUrl(x.url)) row[3] = [x.url, ...row[3].filter(u => u !== x.url)].slice(0, 4);
   }
-  return rows;
+  // a șasea coloană: pagina oficială (live pe YouTube/Twitch/Dailymotion, altfel site-ul postului)
+  const live = freetv.oficial(lista), site = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
+  for (const r of rows) { const k = freetv.key(r[0], r[1]), w = live.get(k) || site.get(k) || ''; r[5] = w.length <= 200 ? w : ''; }
+  return curata(rows.filter(r => !interzis(r[0], r[1], r[3]))); // interdicția UE, apoi sursele neautorizate
 }
 async function radio() {
   let d;
@@ -70,9 +80,9 @@ async function radio() {
     const u = okUrl(s.url_resolved);
     if (!u || seen.has(u) || !clean(s.name)) continue;
     seen.add(u);
-    out.push([clean(s.name), u, s.countrycode, r4(s.geo_lat), r4(s.geo_long), String(s.tags || '').split(',').slice(0, 3).join(',').slice(0, 50), s.hls, String(s.language || '').split(',')[0].trim().toLowerCase().slice(0, 30)]);
+    out.push([clean(s.name), u, stationCountry(s), r4(s.geo_lat), r4(s.geo_long), String(s.tags || '').split(',').slice(0, 3).join(',').slice(0, 50), s.hls, String(s.language || '').split(',')[0].trim().toLowerCase().slice(0, 30)]);
   }
-  return out;
+  return curataRadio(out.filter(r => !interzis(r[0], r[2], [r[1]]))); // interdicția UE
 }
 const urlOf = {cams: r => r[8], tv: r => r[3][0], radio: r => r[1]};
 
@@ -132,6 +142,7 @@ for (const [k, rows] of Object.entries(data)) {
   writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
 }
 try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
+try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));
 writeFileSync('state/health.json', JSON.stringify(h, null, 1));

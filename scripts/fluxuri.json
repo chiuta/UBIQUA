@@ -1,0 +1,670 @@
+{
+ "sursa": "https://framagit.org/yphil/petrolette (public/js/default-feeds.json, GPL-3.0)",
+ "fluxuri": [
+  [
+   "Diverse",
+   "Changelog",
+   "https://feeds.feedburner.com/thechangelog"
+  ],
+  [
+   "Diverse",
+   "NASA Image of the Day",
+   "https://www.nasa.gov/rss/dyn/lg_image_of_the_day.rss"
+  ],
+  [
+   "Diverse",
+   "Ars Technica",
+   "https://feeds.arstechnica.com/arstechnica/index"
+  ],
+  [
+   "Diverse",
+   "xkcd.com",
+   "https://xkcd.com/rss.xml"
+  ],
+  [
+   "Diverse",
+   "Explain xkcd",
+   "https://explainxkcd.com/rss.xml"
+  ],
+  [
+   "Diverse",
+   "Hackaday",
+   "https://feeds.feedburner.com/hackaday/LgoM/"
+  ],
+  [
+   "Diverse",
+   "Future House Radio",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCE7gceSq79z8uW7cTe86UaA"
+  ],
+  [
+   "Diverse",
+   "Tame Impala",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCdI8MAC5HoPJSJ4zrgDDI-Q"
+  ],
+  [
+   "Diverse",
+   "Bailey Sarian",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCtNdVINwfYFTQEEZgMiQ8FA"
+  ],
+  [
+   "Știri",
+   "The Guardian",
+   "https://www.theguardian.com/rss"
+  ],
+  [
+   "Știri",
+   "Mirror - World news",
+   "https://www.mirror.co.uk/news/world-news/rss.xml"
+  ],
+  [
+   "Știri",
+   "Al Jazeera",
+   "https://www.aljazeera.com/xml/rss/all.xml"
+  ],
+  [
+   "Știri",
+   "BBC News - Home",
+   "https://feeds.bbci.co.uk/news/rss.xml"
+  ],
+  [
+   "Știri",
+   "WaPo - World",
+   "https://feeds.washingtonpost.com/rss/world"
+  ],
+  [
+   "Știri",
+   "NYT > World News",
+   "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+  ],
+  [
+   "Știri",
+   "LA. Times World & Nation",
+   "https://www.latimes.com/world/rss2.0.xml"
+  ],
+  [
+   "Știri",
+   "Africa Intelligence",
+   "https://feeds.feedburner.com/AfricaIntelligence-fr"
+  ],
+  [
+   "Știri",
+   "BuzzFeed News",
+   "https://www.buzzfeed.com/world.xml"
+  ],
+  [
+   "Știri",
+   "Global Issues",
+   "https://www.globalissues.org/news/feed"
+  ],
+  [
+   "Știri",
+   "BBC News - World",
+   "https://feeds.bbci.co.uk/news/world/rss.xml"
+  ],
+  [
+   "Știri",
+   "ABC News: International",
+   "https://abcnews.go.com/abcnews/internationalheadlines"
+  ],
+  [
+   "Știri",
+   "CBS News (lume)",
+   "https://www.cbsnews.com/latest/rss/world"
+  ],
+  [
+   "Știri",
+   "World News - breaking international headlines and exclusives | The Sun",
+   "https://www.thesun.co.uk/news/worldnews/feed/"
+  ],
+  [
+   "Știri",
+   "NPR",
+   "https://www.npr.org/rss/rss.php?id=1001"
+  ],
+  [
+   "Știri",
+   "The Independent",
+   "https://www.independent.co.uk/news/world/rss"
+  ],
+  [
+   "Știri",
+   "The Guardian (lume)",
+   "https://www.theguardian.com/world/rss"
+  ],
+  [
+   "Știri",
+   "Euronews",
+   "https://www.euronews.com/rss?level=theme&name=news"
+  ],
+  [
+   "Știri",
+   "NDTV (lume)",
+   "https://feeds.feedburner.com/ndtvnews-world-news"
+  ],
+  [
+   "Știri",
+   "TIME (lume)",
+   "https://feeds.feedburner.com/time/world"
+  ],
+  [
+   "Știri",
+   "Hotair",
+   "https://hotair.com/feed"
+  ],
+  [
+   "Știri",
+   "NewsBusters",
+   "https://www.newsbusters.org/blog/feed"
+  ],
+  [
+   "Știri",
+   "CBC | World News",
+   "https://www.cbc.ca/cmlink/rss-world"
+  ],
+  [
+   "Știri",
+   "Vox (lume)",
+   "https://www.vox.com/rss/world/index.xml"
+  ],
+  [
+   "Știri",
+   "TheHill - The Hill News",
+   "https://thehill.com/rss/syndicator/19109"
+  ],
+  [
+   "Tehnologie",
+   "Planet GNU",
+   "https://planet.gnu.org/rss20.xml"
+  ],
+  [
+   "Tehnologie",
+   "GamingOnLinux",
+   "https://www.gamingonlinux.com/article_rss.php"
+  ],
+  [
+   "Tehnologie",
+   "Unixmen",
+   "https://www.unixmen.com/feed/"
+  ],
+  [
+   "Tehnologie",
+   "Linux Hint",
+   "https://linuxhint.com/feed/"
+  ],
+  [
+   "Tehnologie",
+   "It's FOSS",
+   "https://itsfoss.com/feed/"
+  ],
+  [
+   "Tehnologie",
+   "Slashdot: Linux",
+   "https://rss.slashdot.org/Slashdot/slashdotLinux"
+  ],
+  [
+   "Tehnologie",
+   "Linux Action Show",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCHugE6eRhqB9_AZQh4DDbIw"
+  ],
+  [
+   "Tehnologie",
+   "Phoronix",
+   "https://www.phoronix.com/rss.php"
+  ],
+  [
+   "Tehnologie",
+   "SLaks.Blog",
+   "https://blog.slaks.net/feeds/posts/default.xml"
+  ],
+  [
+   "Tehnologie",
+   "The Verge",
+   "https://www.theverge.com/rss/index.xml"
+  ],
+  [
+   "Tehnologie",
+   "Vox Recode",
+   "https://www.vox.com/rss/recode/index.xml"
+  ],
+  [
+   "Tehnologie",
+   "TechRepublic",
+   "https://www.techrepublic.com/rssfeeds/articles/"
+  ],
+  [
+   "Tehnologie",
+   "English Amiga Board",
+   "https://eab.abime.net/external.php?type=rss2"
+  ],
+  [
+   "Tehnologie",
+   "ComputerWeekly.com",
+   "https://www.computerweekly.com/rss/All-Computer-Weekly-content.xml"
+  ],
+  [
+   "Tehnologie",
+   "ReadWrite",
+   "https://readwrite.com/feed/?x=1"
+  ],
+  [
+   "Tehnologie",
+   "VentureBeat",
+   "https://feeds.feedburner.com/venturebeat/SZYF"
+  ],
+  [
+   "Tehnologie",
+   "Techrights",
+   "https://techrights.org/feed/"
+  ],
+  [
+   "Tehnologie",
+   "The Register - Software",
+   "https://www.theregister.co.uk/software/headlines.atom"
+  ],
+  [
+   "Tehnologie",
+   "LOW←TECH MAGAZINE",
+   "https://solar.lowtechmagazine.com/feeds/all.rss.xml"
+  ],
+  [
+   "Tehnologie",
+   "Hacker Noon",
+   "https://hackernoon.com/feed"
+  ],
+  [
+   "Tehnologie",
+   "Los Techies",
+   "https://feeds.feedburner.com/LosTechies"
+  ],
+  [
+   "Tehnologie",
+   "Web Upd8",
+   "https://feeds2.feedburner.com/webupd8"
+  ],
+  [
+   "Foto",
+   "AstroBackyard",
+   "https://astrobackyard.com/feed"
+  ],
+  [
+   "Foto",
+   "AstroBin, imaginea zilei",
+   "https://astrobin.com/iotd/rss/iotd"
+  ],
+  [
+   "Foto",
+   "Visual Wilderness",
+   "https://visualwilderness.com/feed"
+  ],
+  [
+   "Foto",
+   "Loaded Landscapes",
+   "https://loadedlandscapes.com/feed"
+  ],
+  [
+   "Foto",
+   "BlenderNation",
+   "https://www.blendernation.com/feed/"
+  ],
+  [
+   "Foto",
+   "Motionographer",
+   "https://motionographer.com/feed/"
+  ],
+  [
+   "Muzică",
+   "KEXP",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UC3I2GFN_F8WudD_2jUZbojA"
+  ],
+  [
+   "Muzică",
+   "Metal Injection",
+   "https://feeds.feedburner.com/metalinjection"
+  ],
+  [
+   "Muzică",
+   "Music – Rolling Stone",
+   "https://www.rollingstone.com/music/rss"
+  ],
+  [
+   "Muzică",
+   "Dangerous Minds",
+   "https://feeds.feedburner.com/dangerousminds/dot/net"
+  ],
+  [
+   "Muzică",
+   "theneedledrop",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw"
+  ],
+  [
+   "Muzică",
+   "Pitchfork: News",
+   "https://pitchfork.com/rss/news/"
+  ],
+  [
+   "Muzică",
+   "Consequence of Sound",
+   "https://consequenceofsound.net/feed/"
+  ],
+  [
+   "Muzică",
+   "All Songs Considered (NPR)",
+   "https://feeds.npr.org/15709577/rss.xml"
+  ],
+  [
+   "Muzică",
+   "planet.linuxaudio.org",
+   "https://planet.linuxaudio.org/rss20.xml"
+  ],
+  [
+   "Muzică",
+   "Attack Magazine",
+   "https://www.attackmagazine.com/feed"
+  ],
+  [
+   "Muzică",
+   "Black Ghost Audio",
+   "https://www.blackghostaudio.com/blog/rss.xml"
+  ],
+  [
+   "Muzică",
+   "NME",
+   "https://www.nme.com/feed"
+  ],
+  [
+   "Muzică",
+   "Pro Audio Files",
+   "https://theproaudiofiles.com/feed/"
+  ],
+  [
+   "Muzică",
+   "LinuxMusicians",
+   "https://linuxmusicians.com/feed.php"
+  ],
+  [
+   "Muzică",
+   "KR home-studio",
+   "https://www.kr-homestudio.fr/feed/"
+  ],
+  [
+   "Muzică",
+   "audioXpress",
+   "https://audioxpress.com/rss"
+  ],
+  [
+   "Știință",
+   "BBC Earth",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCwmZiChSryoWQCZMIQezgTg"
+  ],
+  [
+   "Știință",
+   "Independent Science News",
+   "https://www.independentsciencenews.org/feed/"
+  ],
+  [
+   "Știință",
+   "Advanced Science News",
+   "https://www.advancedsciencenews.com/feed/"
+  ],
+  [
+   "Știință",
+   "Nature",
+   "https://feeds.nature.com/nature/rss/current"
+  ],
+  [
+   "Știință",
+   "BBC News - Science & Environment",
+   "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml?edition=uk"
+  ],
+  [
+   "Știință",
+   "NASA Breaking News",
+   "https://www.nasa.gov/rss/dyn/breaking_news.rss"
+  ],
+  [
+   "Știință",
+   "Eos",
+   "https://eos.org/feed"
+  ],
+  [
+   "Știință",
+   "Astro News",
+   "https://www.astronomy.com/rss/news"
+  ],
+  [
+   "Știință",
+   "Spaceflight Now",
+   "https://spaceflightnow.com/feed/"
+  ],
+  [
+   "Știință",
+   "Astronomy Now",
+   "https://astronomynow.com/feed/"
+  ],
+  [
+   "Știință",
+   "SpaceQ",
+   "https://spaceq.ca/feed/"
+  ],
+  [
+   "Știință",
+   "Universe Today",
+   "https://www.universetoday.com/feed"
+  ],
+  [
+   "Știință",
+   "EarthSky",
+   "https://earthsky.org/feed"
+  ],
+  [
+   "Știință",
+   "NASASpaceFlight.com",
+   "https://www.nasaspaceflight.com/feed"
+  ],
+  [
+   "Știință",
+   "SpaceRef",
+   "https://feeds.feedburner.com/spaceref/jext"
+  ],
+  [
+   "Știință",
+   "Sci-News",
+   "https://feeds.feedburner.com/BreakingScienceNews?format=xml"
+  ],
+  [
+   "Știință",
+   "Science current issue",
+   "https://www.sciencemag.org/rss/current.xml"
+  ],
+  [
+   "Știință",
+   "CNRS News",
+   "https://news.cnrs.fr/rss"
+  ],
+  [
+   "Știință",
+   "Undark Magazine",
+   "https://undark.org/feed/"
+  ],
+  [
+   "Știință",
+   "SciTechDaily",
+   "https://feeds.feedburner.com/scitechdaily"
+  ],
+  [
+   "Hardware",
+   "Troy and Jerry Think Dank",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCgigsJ3nP2jRoI8Ci-N6Lmw"
+  ],
+  [
+   "Hardware",
+   "Techmoan",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UC5I2hjZYiW9gZPVkvzM8_Cw"
+  ],
+  [
+   "Hardware",
+   "Mr Carlson's Lab",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCU9SoQxJewrWb_3GxeteQPA"
+  ],
+  [
+   "Hardware",
+   "HackSpace magazine",
+   "https://hackspace.raspberrypi.org/feed"
+  ],
+  [
+   "Hardware",
+   "The MagPi",
+   "https://magpi.raspberrypi.org/feed"
+  ],
+  [
+   "Hardware",
+   "Chyrosran22",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCD0y51PJfvkZNe3y3FR5riw"
+  ],
+  [
+   "Hardware",
+   "Actually Hardcore Overclocking",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCrwObTfqv8u1KO7Fgk-FXHQ"
+  ],
+  [
+   "Hardware",
+   "Hardware Canucks",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCTzLRZUgelatKZ4nyIKcAbg"
+  ],
+  [
+   "Hardware",
+   "Icebike.org",
+   "https://www.icebike.org/feed/"
+  ],
+  [
+   "Hardware",
+   "Driving – The Official NVIDIA Blog",
+   "https://blogs.nvidia.com/blog/category/auto/feed/"
+  ],
+  [
+   "Hardware",
+   "Synthtopia",
+   "https://www.synthtopia.com/feed/"
+  ],
+  [
+   "Hardware",
+   "sonicstate",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCW64y2tidRL5njv0JrQdvbA"
+  ],
+  [
+   "Hardware",
+   "BoBeats",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCFTK8Oiiny_vt4tzZkM4X0A"
+  ],
+  [
+   "Securitate",
+   "The Cipher Brief",
+   "https://www.thecipherbrief.com/feed"
+  ],
+  [
+   "Securitate",
+   "IEEE Security & Privacy",
+   "https://csdl-api.computer.org/api/rss/periodicals/mags/sp/rss.xml"
+  ],
+  [
+   "Securitate",
+   "TechRepublic (securitate)",
+   "https://www.techrepublic.com/rssfeeds/topic/security/?feedType=rssfeeds"
+  ],
+  [
+   "Securitate",
+   "LockPickingLawyer",
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCm9K6rby98W8JigLoZOh6FQ"
+  ],
+  [
+   "Cod",
+   "lkml.org",
+   "https://lkml.org/rss.php"
+  ],
+  [
+   "Cod",
+   "LWN.net",
+   "https://lwn.net/headlines/rss"
+  ],
+  [
+   "Cod",
+   "Recent Commits to systemd:main",
+   "https://github.com/systemd/systemd/commits/main.atom"
+  ],
+  [
+   "Cod",
+   "Recent Commits to PeerTube:develop",
+   "https://github.com/Chocobozzz/PeerTube/commits/develop.atom"
+  ],
+  [
+   "Podcasturi",
+   "the memory palace",
+   "https://feeds.feedburner.com/thememorypalace"
+  ],
+  [
+   "Podcasturi",
+   "Heavyweight",
+   "https://feeds.megaphone.fm/heavyweight"
+  ],
+  [
+   "Podcasturi",
+   "Switched on Pop",
+   "https://feeds.megaphone.fm/switchedonpop"
+  ],
+  [
+   "Podcasturi",
+   "The Broken Meeple",
+   "https://feeds.soundcloud.com/users/soundcloud:users:52492923/sounds.rss"
+  ],
+  [
+   "Podcasturi",
+   "This is Love",
+   "https://feeds.megaphone.fm/VMP8871377602"
+  ],
+  [
+   "Podcasturi",
+   "Lexicon Valley",
+   "https://feeds.megaphone.fm/slatelexiconvalley"
+  ],
+  [
+   "Podcasturi",
+   "Last Seen",
+   "https://rss.wbur.org/lastseen/podcast"
+  ],
+  [
+   "Podcasturi",
+   "99% Invisible",
+   "https://feeds.99percentinvisible.org/99percentinvisible"
+  ],
+  [
+   "Podcasturi",
+   "The World and Everything In It",
+   "https://feeds.blubrry.com/feeds/the_world_and_everything_in_it.xml"
+  ],
+  [
+   "Podcasturi",
+   "PIFFFcast - Le podcast du cinéma de genre",
+   "https://feeds.soundcloud.com/users/soundcloud:users:19672772/sounds.rss"
+  ],
+  [
+   "Podcasturi",
+   "The History of Byzantium",
+   "https://rss.acast.com/thehistoryofbyzantium"
+  ],
+  [
+   "Podcasturi",
+   "Pretty Much Pop: A Culture Podcast",
+   "https://prettymuchpop.com/feed/podcast/"
+  ],
+  [
+   "Podcasturi",
+   "HumaNature",
+   "https://feeds.podtrac.com/0HsQUhE5lGnQ"
+  ],
+  [
+   "Podcasturi",
+   "Crimetown",
+   "https://feeds.megaphone.fm/crimetown"
+  ]
+ ]
+}

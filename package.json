@@ -1,1 +1,1 @@
-{"name":"ubiqua","private":true,"type":"module","license":"Apache-2.0","engines":{"node":">=24"},"scripts":{"build":"node scripts/build.mjs","validate":"node scripts/validate.mjs"},"dependencies":{"sharp":"^0.35.5"}}
+{"name":"ubiqua","private":true,"type":"module","license":"Apache-2.0","engines":{"node":">=24"},"scripts":{"build":"node scripts/build.mjs","validate":"node scripts/validate.mjs"},"dependencies":{"@rapideditor/country-coder":"6.0.0","sharp":"^0.35.5"}}

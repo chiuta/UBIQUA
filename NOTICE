@@ -17,3 +17,9 @@ Imaginile și fluxurile aparțin operatorilor lor.
 - Imnuri: înregistrări de pe Wikimedia; licența și pagina fiecăreia sunt afișate în aplicație
 - Redare: hls.js (Apache-2.0), dash.js (BSD-3), mpegts.js (Apache-2.0), de pe jsDelivr
 - Aplicația Android: libVLC (VideoLAN, LGPL-2.1) https://code.videolan.org/videolan/vlc-android
+- Redare torrent: WebTorrent (MIT), de pe jsDelivr, încărcat numai la nevoie
+- Playerul universal și lista de redare: ideile de funcționare din Powder Player / Powder Web (Alexandru Brânză, „jaruba”), citite din documentația publică; codul este scris de la zero
+- Subtitrare automată: modelul Whisper (OpenAI, MIT), conversia onnx-community, cu Transformers.js (Apache-2.0) și ONNX Runtime (MIT); se descarcă numai cu acordul utilizatorului
+- Lista implicită de fluxuri RSS/Atom: Pétrolette https://framagit.org/yphil/petrolette (GPL-3.0-only); titlurile aparțin publicațiilor. Fișierul scripts/fluxuri.json este o selecție din acea listă și rămâne sub GPL-3.0
+- Arhive TV publice: Wikimedia Commons, MediathekViewWeb, Open Beelden, NASA, ESO, media.ccc.de (licența fiecărei lucrări aparține sursei)
+- Domeniu public: Wikisource, Project Gutenberg (oglinda Internet Archive), Internet Archive, Wikimedia Commons, NASA, Wellcome Collection, Library of Congress, Openverse
