@@ -13,3 +13,16 @@ async function osmNear(la,lo,radius,filters){
  return j.el.map(e=>{const y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return y==null?null:{la:y,lo:x,t:e.tags||{},km:km([+la,+lo],[y,x])}}).filter(Boolean).sort((m,n)=>m.km-n.km)}
 const kmText=d=>d<1?`${Math.round(d*1000)} m`:`${d.toFixed(1)} km`;
 const dirURL=(from,to)=>`https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${(+from.la).toFixed(5)}%2C${(+from.lo).toFixed(5)}%3B${(+to.la).toFixed(5)}%2C${(+to.lo).toFixed(5)}`;
+
+/* Sărbători legale. România: calculate local (Codul muncii, art. 139; Paștele ortodox după algoritmul Meeus).
+   Alte țări: OpenHolidays (date ODbL); țările pe care nu le acoperă rămân fără listă. */
+function ubqRoHol(y){const d=(y%19*19+15)%30,e=(2*(y%4)+4*(y%7)-d+34)%7,m=Math.floor((d+e+114)/31),z=(d+e+114)%31+1,paste=Date.UTC(y,m-1,z+13);
+ const iso=t=>new Date(t).toISOString().slice(0,10),zi=(mm,dd)=>iso(Date.UTC(y,mm-1,dd)),rel=n=>iso(paste+n*864e5);
+ return[[zi(1,1),'Anul Nou'],[zi(1,2),'A doua zi de Anul Nou'],[zi(1,6),'Boboteaza'],[zi(1,7),'Sfântul Ioan Botezătorul'],[zi(1,24),'Ziua Unirii Principatelor Române'],
+  [rel(-2),'Vinerea Mare'],[rel(0),'Paștele'],[rel(1),'A doua zi de Paște'],[zi(5,1),'Ziua Muncii'],[zi(6,1),'Ziua Copilului'],[rel(49),'Rusaliile'],[rel(50),'A doua zi de Rusalii'],
+  [zi(8,15),'Adormirea Maicii Domnului'],[zi(11,30),'Sfântul Andrei'],[zi(12,1),'Ziua Națională a României'],[zi(12,25),'Crăciunul'],[zi(12,26),'A doua zi de Crăciun']]
+  .map(([d,n])=>({cc:'RO',d,n,src:'Codul muncii, art. 139 (calculat în aplicație)',u:'https://legislatie.just.ro/'})).sort((a,b)=>a.d<b.d?-1:1)}
+async function ubqHol(cc,y){if(cc==='RO')return ubqRoHol(y);
+ const r=await fetch(`https://openholidaysapi.org/PublicHolidays?countryIsoCode=${encodeURIComponent(cc)}&languageIsoCode=${cc==='MD'?'RO':'EN'}&validFrom=${y}-01-01&validTo=${y}-12-31`,{signal:AbortSignal.timeout(25000)});
+ if(r.status===400||r.status===404)return[];if(!r.ok)throw Error(r.status);
+ return(await r.json()).map(h=>({cc,d:h.startDate,e:h.endDate>h.startDate?h.endDate:'',n:h.name&&h.name[0]?h.name[0].text:'Sărbătoare',r:h.nationwide===false?(h.subdivisions||[]).map(x=>x.shortName||x.code).join(', '):'',src:'OpenHolidays API (ODbL)',u:'https://www.openholidaysapi.org/'})).sort((a,b)=>a.d<b.d?-1:1)}

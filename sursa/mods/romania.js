@@ -1,7 +1,7 @@
 /* ===== 🇷🇴 România deschisă: date deschise pe categorii și județe =====
    Wikidata (CC0), prin query-next.wikidata.org (QLever), rezervă query.wikidata.org; fotografii Wikimedia Commons numai cu
    licență liberă (autor și licență pe fișă); Wikipedia în română (CC BY-SA 4.0); OpenStreetMap (ODbL, Overpass); Eurostat și
-   Banca Mondială (CC BY 4.0); curs BCE prin Frankfurter; sărbători legale prin Nager.Date.
+   Banca Mondială (CC BY 4.0); curs BCE prin Frankfurter; sărbători legale calculate local.
    Interogările sunt SPARQL standard (merg pe ambele servere); „în apropiere” are câte o variantă pentru fiecare server. */
 const romania_SPARQL=['https://query-next.wikidata.org/sparql','https://query.wikidata.org/sparql'];
 const romania_PFX='PREFIX wd:<http://www.wikidata.org/entity/> PREFIX wdt:<http://www.wikidata.org/prop/direct/> PREFIX wikibase:<http://wikiba.se/ontology#> PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX schema:<http://schema.org/> PREFIX p:<http://www.wikidata.org/prop/> PREFIX psn:<http://www.wikidata.org/prop/statement/value-normalized/> PREFIX geo:<http://www.opengis.net/ont/geosparql#> PREFIX geof:<http://www.opengis.net/def/function/geosparql/> PREFIX bd:<http://www.bigdata.com/rdf#> ';
@@ -167,9 +167,9 @@ const romania_date=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
 const romania_zi=d=>d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 async function romania_holidays({page}){
  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),years=page?[now.getFullYear()+1+page]:[now.getFullYear(),now.getFullYear()+1];
- const all=await Promise.all(years.map(y=>hub_json('https://date.nager.at/api/v3/PublicHolidays/'+y+'/RO')));
- const seen=new Set(),items=[].concat(...all).map(h=>{const d=romania_date(h.date),n=Math.round((d-today)/864e5),key=h.date+h.localName;if(n<0||seen.has(key))return null;seen.add(key);
-  const wk=d.getDay()%6===0;return{t:h.localName,s:romania_zi(d),d:[romania_cap(romania_zi(d))+'.',n===0?'Este astăzi.':n===1?'Este mâine.':`Peste ${n} ${n%100>=20||n%100===0?'de ':''}zile.`,wk?'Cade în weekend.':''].filter(Boolean).join('\n'),ic:wk?'🗓':'🎉',lic:'Nager.Date'}}).filter(Boolean);
+ const all=await Promise.all(years.map(y=>ubqRoHol(y)));
+ const seen=new Set(),items=[].concat(...all).map(h=>{const d=romania_date(h.d),n=Math.round((d-today)/864e5),key=h.d+h.n;if(n<0||seen.has(key))return null;seen.add(key);
+  const wk=d.getDay()%6===0;return{t:h.n,s:romania_zi(d),d:[romania_cap(romania_zi(d))+'.',n===0?'Este astăzi.':n===1?'Este mâine.':`Peste ${n} ${n%100>=20||n%100===0?'de ':''}zile.`,wk?'Cade în weekend.':''].filter(Boolean).join('\n'),ic:wk?'🗓':'🎉',lic:'Codul muncii, art. 139'}}).filter(Boolean);
  return{items,more:page<2,note:page?'':'Zile libere legale în România. Punțile stabilite de Guvern nu sunt incluse.'}}
 const romania_CUR={EUR:'euro',USD:'dolar american',GBP:'liră sterlină',CHF:'franc elvețian',MDL:'leu moldovenesc',HUF:'forint',BGN:'leva',PLN:'zlot',CZK:'coroană cehească',RSD:'dinar sârbesc',TRY:'liră turcească',UAH:'grivnă',XAU:'aur',RUB:'rublă',JPY:'yen',CNY:'yuan',CAD:'dolar canadian',AUD:'dolar australian',NZD:'dolar neozeelandez',SEK:'coroană suedeză',NOK:'coroană norvegiană',DKK:'coroană daneză',ISK:'coroană islandeză',AED:'dirham (EAU)',BRL:'real brazilian',EGP:'liră egipteană',HKD:'dolar din Hong Kong',IDR:'rupie indoneziană',ILS:'shekel',INR:'rupie indiană',KRW:'won',MXN:'peso mexican',MYR:'ringgit',PHP:'peso filipinez',SGD:'dolar singaporez',THB:'baht',ZAR:'rand',XDR:'drept special de tragere (FMI)',RON:'leu românesc'};
 function romania_rates(prov,src,href){
@@ -295,7 +295,7 @@ function romania_hub(){
   romania_osm('cabane','🏕️','Cabane și refugii',['nwr["tourism"="alpine_hut"]','nwr["tourism"="wilderness_hut"]','nwr["amenity"="mountain_rescue"]','nwr["emergency"="mountain_rescue"]'],25000,romania_hut)]}],
  foot:[hub_link('Wikidata (CC0)','https://www.wikidata.org/wiki/Wikidata:Licensing',''),hub_link('Wikimedia Commons','https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia',''),hub_link('Wikipedia (CC BY-SA 4.0)','https://ro.wikipedia.org',''),
   hub_link('© OpenStreetMap (ODbL)','https://www.openstreetmap.org/copyright',''),hub_link('Eurostat (CC BY 4.0)','https://ec.europa.eu/eurostat/web/main/help/copyright-notice',''),hub_link('Banca Mondială (CC BY 4.0)','https://data.worldbank.org/country/romania',''),
-  hub_link('BCE','https://www.ecb.europa.eu',''),hub_link('Frankfurter','https://frankfurter.dev',''),hub_link('Nager.Date','https://nagerholidays.com',''),hub_link('data.gov.ro','https://data.gov.ro','')]})}
+  hub_link('BCE','https://www.ecb.europa.eu',''),hub_link('Frankfurter','https://frankfurter.dev',''),hub_link('data.gov.ro','https://data.gov.ro','')]})}
 function mod_romania(){start();
  const box=el('div');
  romania_sel=el('select',{},el('option',{value:'',textContent:'Toată România'}),...romania_JUD.slice().sort((a,b)=>a[1].localeCompare(b[1],'ro')).map(j=>el('option',{value:j[0],textContent:j[1]})));

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YAp+MujrjT+FK0qGCrOAiiJ1W1WnroxEkpYVPpLFhMc=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="76"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vLfT/2sR41M+FnyXxfaKklhNeZGil6c3LVYTUMQROhw=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="77"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -3493,6 +3493,137 @@ html.ubok #ubold {
 #tvg:not(.full) .gv > .tcard {
   opacity: .45;
 }
+.grp {
+  display: flex;
+  align-items: center;
+  grid-gap: 8px; gap: 8px;
+  margin: 6px 2px -2px;
+  font-weight: 700;
+  font-size: .95rem;
+}
+.grp::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--g);
+}
+.grp::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--g);
+  opacity: .45;
+}
+body.simple .grp,
+body.calm .grp {
+  display: none;
+}
+.sec[data-g] {
+  --g:#8b8d98;
+  --gb:rgba(139,141,152,.2);
+  border-left: 5px solid var(--g);
+}
+.sec[data-g=av] {
+  --g:#e5484d;
+  --gb:rgba(229,72,77,.2);
+}
+.sec[data-g=loc] {
+  --g:#30a46c;
+  --gb:rgba(48,164,108,.2);
+}
+.sec[data-g=nat] {
+  --g:#3b82f6;
+  --gb:rgba(59,130,246,.2);
+}
+.sec[data-g=cit] {
+  --g:#9a5cd0;
+  --gb:rgba(154,92,208,.2);
+}
+.sec[data-g=tar] {
+  --g:#d9a406;
+  --gb:rgba(217,164,6,.22);
+}
+.sec[data-g=dru] {
+  --g:#0d9488;
+  --gb:rgba(13,148,136,.22);
+}
+.sec[data-g=joc] {
+  --g:#f76b15;
+  --gb:rgba(247,107,21,.2);
+}
+.sec[data-g] .ic {
+  background: var(--gb);
+}
+@supports (display:grid) {
+  @media (max-width: 1099px) {
+    .acc {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      align-items: stretch;
+    }
+    .acc > * {
+      grid-column: 1/-1;
+      min-width: 0;
+    }
+    .acc > .sec[data-g]:not([open]) {
+      grid-column: auto;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1099px) {
+    .acc {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .acc {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) var(--side);
+      grid-column-gap: 10px; column-gap: 10px;
+    }
+    .acc > * {
+      grid-column: 1/3;
+    }
+    .acc > .sec[data-g]:not([open]) {
+      grid-column: auto;
+    }
+    .acc > #sec-map {
+      grid-column: 3;
+    }
+  }
+  .sec[data-g]:not([open]) {
+    position: relative;
+  }
+  .sec[data-g]:not([open]) > summary {
+    height: 100%;
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 10px 8px;
+    grid-gap: 8px; gap: 8px;
+  }
+  .sec[data-g]:not([open]) > summary .ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+  }
+  .sec[data-g]:not([open]) > summary .st b {
+    font-size: .95rem;
+    line-height: 1.2;
+  }
+  .sec[data-g]:not([open]) > summary .st small,
+  .sec[data-g]:not([open]) > summary .chev {
+    display: none;
+  }
+  .sec[data-g]:not([open]) > summary .badge {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: .65rem;
+    padding: 0 6px;
+  }
+}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -4142,16 +4273,49 @@ function badges() {
   n("mine", $("mineb").querySelectorAll("button").length);
   orderByCount();
 }
+const GRUPE = [
+  ["av", "Privește și ascultă", "media shows city films videoteca muzica podcasts arhive autosub alarm sounds ptlive"],
+  ["loc", "Locuri și hărți", "places photos pano atlas unesco themes straturi guide near worldclock"],
+  ["nat", "Cer, vreme și natură", "sky skyev spatiu launches radar air health sea alerts nature viata pamant energie"],
+  ["cit", "Citit și învățat", "news science reader books biblio pdomain enciclo invata art timp"],
+  ["tar", "Țări și date", "tari romania portaluri datelive"],
+  ["dru", "Drum și ajutor", "transit parking mobil sos"],
+  ["joc", "Joacă și timp liber", "discover joaca kids sport gusturi"],
+  ["al", "Ale mele", "mine ham"]
+];
+const GH = /* @__PURE__ */ new Map();
 function orderByCount() {
   const secs2 = [...document.querySelectorAll(".acc>.sec")], num = (d) => {
     const b = d.querySelector("summary .badge");
     return b && +b.textContent.replace(/\D/g, "") || 0;
   };
-  const want = [...secs2.filter(num).sort((a, b) => num(b) - num(a)), ...secs2.filter((d) => !num(d))];
-  if (want.every((d, i) => d === secs2[i])) return;
+  if (!secs2.length) return;
+  const want = [], used = /* @__PURE__ */ new Set();
+  for (const [g, t, ids2] of GRUPE) {
+    const l = ids2.split(" ").map((i) => $("sec-" + i)).filter((d) => d && secs2.indexOf(d) >= 0);
+    if (g === "al") l.push(...secs2.filter((d) => d.id !== "sec-map" && !used.has(d) && l.indexOf(d) < 0));
+    if (!l.length) continue;
+    if (!GH.has(g)) {
+      const h = el("div", { className: "grp", textContent: t });
+      h.setAttribute("role", "heading");
+      h.setAttribute("aria-level", "2");
+      h.style.setProperty("--g", { av: "#e5484d", loc: "#30a46c", nat: "#3b82f6", cit: "#9a5cd0", tar: "#d9a406", dru: "#0d9488", joc: "#f76b15", al: "#8b8d98" }[g]);
+      GH.set(g, h);
+    }
+    want.push(GH.get(g));
+    for (const d of l) {
+      d.dataset.g = g;
+      used.add(d);
+    }
+    want.push(...l.filter(num).sort((x, y) => num(y) - num(x)), ...l.filter((d) => !num(d)));
+  }
+  const map_ = $("sec-map");
+  if (map_ && secs2.indexOf(map_) >= 0) want.push(map_);
+  const box = secs2[0].parentNode, now = [...box.children].filter((d) => want.indexOf(d) >= 0);
+  if (now.length === want.length && want.every((d, i) => d === now[i])) return;
   const mark2 = document.createComment("");
-  secs2[0].parentNode.insertBefore(mark2, secs2[0]);
-  for (const d of want) mark2.parentNode.insertBefore(d, mark2);
+  box.insertBefore(mark2, now[0]);
+  for (const d of want) box.insertBefore(d, mark2);
   mark2.remove();
 }
 function render(keep) {
@@ -8232,8 +8396,9 @@ function placeCard() {
     }));
     if (cc) {
       sec("🎉 Sărbători legale următoare", () => __async(null, null, function* () {
-        const j = yield getJSON("https://date.nager.at/api/v3/NextPublicHolidays/" + cc);
-        return [el("ul", {}, ...j.slice(0, 5).map((h) => el("li", { textContent: "".concat(new Date(h.date).toLocaleDateString("ro", { day: "numeric", month: "long" }), " – ").concat(h.localName) })))];
+        const y = (/* @__PURE__ */ new Date()).getFullYear(), t = (/* @__PURE__ */ new Date()).toLocaleDateString("sv").slice(0, 10), j = (yield ubqHol(cc, y)).concat(yield ubqHol(cc, y + 1)).filter((h) => (h.e || h.d) >= t);
+        if (!j.length) return ["Nu avem date deschise pentru această țară."];
+        return [el("ul", {}, ...j.slice(0, 5).map((h) => el("li", { textContent: "".concat((/* @__PURE__ */ new Date(h.d + "T12:00")).toLocaleDateString("ro", { day: "numeric", month: "long" }), " – ").concat(h.n) })))];
       }));
       const CUR = { RO: "RON", US: "USD", GB: "GBP", CH: "CHF", JP: "JPY", CN: "CNY", IN: "INR", CA: "CAD", AU: "AUD", NZ: "NZD", BR: "BRL", MX: "MXN", RU: "RUB", UA: "UAH", MD: "MDL", BG: "EUR", HU: "HUF", PL: "PLN", CZ: "CZK", RS: "RSD", TR: "TRY", NO: "NOK", SE: "SEK", DK: "DKK", IS: "ISK", EG: "EGP", ZA: "ZAR", KR: "KRW", TH: "THB", ID: "IDR", AR: "ARS", CL: "CLP", HK: "HKD", SG: "SGD", IL: "ILS", AE: "AED", FR: "EUR", DE: "EUR", IT: "EUR", ES: "EUR", PT: "EUR", AT: "EUR", NL: "EUR", BE: "EUR", GR: "EUR", FI: "EUR", IE: "EUR", SK: "EUR", SI: "EUR", HR: "EUR" };
       if (CUR[cc] && CUR[cc] !== "EUR") sec("💱 Moneda", () => __async(null, null, function* () {
@@ -9045,6 +9210,38 @@ function osmNear(la, lo, radius, filters) {
 }
 const kmText = (d) => d < 1 ? "".concat(Math.round(d * 1e3), " m") : "".concat(d.toFixed(1), " km");
 const dirURL = (from, to) => "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=".concat((+from.la).toFixed(5), "%2C").concat((+from.lo).toFixed(5), "%3B").concat((+to.la).toFixed(5), "%2C").concat((+to.lo).toFixed(5));
+function ubqRoHol(y) {
+  const d = (y % 19 * 19 + 15) % 30, e = (2 * (y % 4) + 4 * (y % 7) - d + 34) % 7, m = Math.floor((d + e + 114) / 31), z = (d + e + 114) % 31 + 1, paste = Date.UTC(y, m - 1, z + 13);
+  const iso2 = (t) => new Date(t).toISOString().slice(0, 10), zi = (mm, dd) => iso2(Date.UTC(y, mm - 1, dd)), rel = (n) => iso2(paste + n * 864e5);
+  return [
+    [zi(1, 1), "Anul Nou"],
+    [zi(1, 2), "A doua zi de Anul Nou"],
+    [zi(1, 6), "Boboteaza"],
+    [zi(1, 7), "Sfântul Ioan Botezătorul"],
+    [zi(1, 24), "Ziua Unirii Principatelor Române"],
+    [rel(-2), "Vinerea Mare"],
+    [rel(0), "Paștele"],
+    [rel(1), "A doua zi de Paște"],
+    [zi(5, 1), "Ziua Muncii"],
+    [zi(6, 1), "Ziua Copilului"],
+    [rel(49), "Rusaliile"],
+    [rel(50), "A doua zi de Rusalii"],
+    [zi(8, 15), "Adormirea Maicii Domnului"],
+    [zi(11, 30), "Sfântul Andrei"],
+    [zi(12, 1), "Ziua Națională a României"],
+    [zi(12, 25), "Crăciunul"],
+    [zi(12, 26), "A doua zi de Crăciun"]
+  ].map(([d2, n]) => ({ cc: "RO", d: d2, n, src: "Codul muncii, art. 139 (calculat în aplicație)", u: "https://legislatie.just.ro/" })).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+function ubqHol(cc, y) {
+  return __async(this, null, function* () {
+    if (cc === "RO") return ubqRoHol(y);
+    const r = yield fetch("https://openholidaysapi.org/PublicHolidays?countryIsoCode=".concat(encodeURIComponent(cc), "&languageIsoCode=").concat(cc === "MD" ? "RO" : "EN", "&validFrom=").concat(y, "-01-01&validTo=").concat(y, "-12-31"), { signal: AbortSignal.timeout(25e3) });
+    if (r.status === 400 || r.status === 404) return [];
+    if (!r.ok) throw Error(r.status);
+    return (yield r.json()).map((h) => ({ cc, d: h.startDate, e: h.endDate > h.startDate ? h.endDate : "", n: h.name && h.name[0] ? h.name[0].text : "Sărbătoare", r: h.nationwide === false ? (h.subdivisions || []).map((x) => x.shortName || x.code).join(", ") : "", src: "OpenHolidays API (ODbL)", u: "https://www.openholidaysapi.org/" })).sort((a, b) => a.d < b.d ? -1 : 1);
+  });
+}
 const hub_CSS = ".hub-cats,.hub-subs{display:flex;flex-wrap:wrap;margin:6px -3px}.hub-cats button,.hub-subs button{margin:3px}\n.hub-cats button.on{font-weight:700;border-width:2px;border-color:#ffb703}.hub-subs button{font-size:.92em;border-radius:999px}.hub-subs button.on{font-weight:700;background:#ffb703;color:#111}\n.hub-search{display:flex;flex-wrap:wrap;margin:6px 0}.hub-search input{flex:1 1 180px;min-width:0;margin-right:6px}\n.hub-grid{display:flex;flex-wrap:wrap;margin:8px -5px;padding:0}.hub-card{display:block;width:calc(100% - 10px);margin:5px;padding:8px;text-align:left;overflow:hidden;box-sizing:border-box}\n@media(min-width:420px){.hub-card{width:calc(50% - 10px)}}@media(min-width:760px){.hub-card{width:calc(33.33% - 10px)}}@media(min-width:1100px){.hub-card{width:calc(25% - 10px)}}\n.hub-card img,.hub-ph{display:block;width:100%;height:140px;object-fit:cover;border-radius:6px;background:rgba(128,128,128,.15);margin-bottom:4px}\n.hub-card img.fit{object-fit:contain}.hub-ph{text-align:center;line-height:140px;font-size:2.4rem}\n.hub-card b,.hub-card span,.hub-card small{display:block;overflow:hidden;white-space:normal;overflow-wrap:anywhere}\n.hub-card span{opacity:.85;font-size:.9em;max-height:3.9em;line-height:1.3}.hub-card small{opacity:.65;font-size:.75em;max-height:2.6em;line-height:1.3}\n.hub-detail{margin:8px 0;padding:10px;border:1px solid #8886;border-radius:10px}.hub-detail img{display:block;max-width:100%;max-height:70vh;margin:8px auto;border-radius:6px}\n.hub-detail video{display:block;width:100%;max-height:70vh;background:#000;border-radius:6px}.hub-detail audio{width:100%}.hub-detail p{white-space:pre-line;line-height:1.45}\n.hub-detail .bar>*{margin:3px}";
 function hub_css() {
   if (!document.getElementById("hubcss")) document.head.append(el("style", { id: "hubcss", textContent: hub_CSS }));
@@ -23083,18 +23280,7 @@ const { mod_tari } = ((__S) => {
     const n = Math.round((tari_date(s) - t) / 864e5);
     return n === 0 ? "azi" : n === 1 ? "mâine" : n > 1 ? "peste " + tari_pl(n, "zi", "zile") : "a trecut";
   }
-  function tari_hol(cc, y) {
-    return tari_memo("h" + cc + y, () => __async(null, null, function* () {
-      if (cc === "MD") {
-        const l = yield hub_json("https://openholidaysapi.org/PublicHolidays?countryIsoCode=MD&languageIsoCode=RO&validFrom=".concat(y, "-01-01&validTo=").concat(y, "-12-31"));
-        if (l.length) return l.map((h) => ({ cc, d: h.startDate, e: h.endDate > h.startDate ? h.endDate : "", n: h.name && h.name[0] ? h.name[0].text : "Sărbătoare", src: "OpenHolidays API (ODbL)", u: "https://www.openholidaysapi.org/" })).sort((a, b) => a.d < b.d ? -1 : 1);
-      }
-      const r = yield fetch("https://date.nager.at/api/v3/PublicHolidays/".concat(y, "/").concat(cc), { signal: AbortSignal.timeout(25e3) });
-      if (r.status === 404 || r.status === 204) return [];
-      if (!r.ok) throw Error(r.status);
-      return (yield r.json()).map((h) => ({ cc, d: h.date, n: cc === "RO" ? h.localName : h.name, loc: cc === "RO" ? "" : h.localName, r: h.global ? "" : (h.counties || []).map((x) => x.slice(3)).join(", "), k: h.types && h.types.indexOf("Public") < 0 ? h.types.map((t) => tari_HT[t] || t).join(", ") : "", src: "Nager.Date", u: "https://date.nager.at/" }));
-    }));
-  }
+  const tari_hol = (cc, y) => tari_memo("h" + cc + y, () => ubqHol(cc, y));
   function tari_next(cc) {
     return __async(this, null, function* () {
       const y = (/* @__PURE__ */ new Date()).getFullYear(), t = tari_day(/* @__PURE__ */ new Date()), a = yield tari_hol(cc, y), b = yield tari_hol(cc, y + 1);
@@ -23136,16 +23322,21 @@ const { mod_tari } = ((__S) => {
       return { items: out.slice(0, 40).map((h) => Object.assign(tari_hcard(h), { s: tari_nm(h.cc) + " · " + tari_span(h, "short") + " · " + tari_when(h.d), img: tari_flag(h.cc, 320), fit: true })), note: "Următoarele sărbători din România și din vecini." };
     });
   }
-  function tari_world(_0) {
-    return __async(this, arguments, function* ({ page: page2 }) {
-      const l = yield tari_memo("nw", () => hub_json("https://date.nager.at/api/v3/NextPublicHolidaysWorldwide"));
-      return { items: l.slice(page2 * 40, page2 * 40 + 40).map((h) => ({ t: h.name, s: tari_nm(h.countryCode) + " · " + tari_fd(h.date, { weekday: "short", day: "numeric", month: "long" }) + " · " + tari_when(h.date), img: tari_flag(h.countryCode, 320), fit: true, d: h.localName !== h.name ? "Nume local: " + h.localName : "", lic: "Nager.Date", href: "https://date.nager.at/" })), more: l.length > (page2 + 1) * 40, note: "Sărbători din toată lumea în următoarele 7 zile." };
-    });
-  }
   function tari_weekend() {
     return __async(this, null, function* () {
-      const l = yield hub_json("https://date.nager.at/api/v3/LongWeekend/2027/RO");
-      return { items: l.map((w) => ({ t: tari_dm(w.startDate) + " – " + tari_dm(w.endDate), s: tari_pl(w.dayCount, "zi", "zile") + " libere" + (w.needBridgeDay ? ", dacă iei liber: " + w.bridgeDays.map(tari_dm).join(", ") : ", fără zile de concediu"), lic: "Nager.Date", href: "https://date.nager.at/", hrefText: "🌐 Sursa" })), note: "Weekenduri prelungite în România, 2027 (calculate de Nager.Date). Guvernul poate acorda și alte zile libere." };
+      const h = new Map(ubqRoHol(2027).map((x) => [x.d, x.n])), items2 = [];
+      let run = [];
+      for (let t = Date.UTC(2027, 0, 1); t <= Date.UTC(2028, 0, 2); t += 864e5) {
+        const k = new Date(t).toISOString().slice(0, 10), w = new Date(t).getUTCDay() % 6 === 0;
+        if (w || h.has(k)) {
+          run.push(k);
+          continue;
+        }
+        const n = run.filter((d) => h.has(d)).map((d) => h.get(d));
+        if (run.length > 2 && n.length) items2.push({ t: tari_dm(run[0]) + " – " + tari_dm(run[run.length - 1]), s: tari_pl(run.length, "zi", "zile") + " libere · " + n.join(", "), lic: "calculat după Codul muncii", href: "https://legislatie.just.ro/", hrefText: "🌐 Sursa" });
+        run = [];
+      }
+      return { items: items2, note: "Weekenduri prelungite în România, 2027. Guvernul poate acorda și alte zile libere." };
     });
   }
   function tari_here() {
@@ -23225,7 +23416,6 @@ const { mod_tari } = ((__S) => {
           S("ro26", "România 2026", () => tari_year("RO", 2026)),
           S("md27", "Moldova 2027", () => tari_year("MD", 2027)),
           S("vecini", "Urmează la noi și la vecini", tari_soon),
-          S("lume", "Urmează în lume", tari_world),
           S("weekend", "Weekenduri prelungite 2027", tari_weekend),
           S("loc", "📍 La locul ales", tari_here),
           S("tara", "🔎 Alege țara", (a) => tari_show(() => true, a, (x, c) => x.actions.splice(x.actions.findIndex((a2) => a2[0].indexOf("2027") > 0), 0, ["🎉 Sărbători 2026", () => tari_more("🎉 Sărbători legale 2026", () => tari_holNodes(c.cc, 2026))])), Q)
@@ -23248,7 +23438,6 @@ const { mod_tari } = ((__S) => {
         hub_link("BNM (CC BY 4.0)", "https://bnm.md/ro/printpdf/content/termeni-si-conditii-privind-utilizarea-datelor-si-statisticilor-publicate-pe-site-ul-web-al", ""),
         hub_link("Frankfurter", "https://frankfurter.dev/license/", ""),
         hub_link("OpenHolidays (ODbL)", "https://www.openholidaysapi.org/", ""),
-        hub_link("Nager.Date", "https://nagerholidays.com/de/legal/termsofservice", ""),
         hub_link("Unicode CLDR", "https://www.unicode.org/license.txt", ""),
         hub_link("Drapele: Flagpedia (domeniu public)", "https://flagpedia.net/terms", "")
       ]
@@ -23472,13 +23661,13 @@ const { mod_romania } = ((__S) => {
   function romania_holidays(_0) {
     return __async(this, arguments, function* ({ page: page2 }) {
       const now = /* @__PURE__ */ new Date(), today2 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), years = page2 ? [now.getFullYear() + 1 + page2] : [now.getFullYear(), now.getFullYear() + 1];
-      const all = yield Promise.all(years.map((y) => hub_json("https://date.nager.at/api/v3/PublicHolidays/" + y + "/RO")));
+      const all = yield Promise.all(years.map((y) => ubqRoHol(y)));
       const seen = /* @__PURE__ */ new Set(), items2 = [].concat(...all).map((h) => {
-        const d = romania_date(h.date), n = Math.round((d - today2) / 864e5), key2 = h.date + h.localName;
+        const d = romania_date(h.d), n = Math.round((d - today2) / 864e5), key2 = h.d + h.n;
         if (n < 0 || seen.has(key2)) return null;
         seen.add(key2);
         const wk = d.getDay() % 6 === 0;
-        return { t: h.localName, s: romania_zi(d), d: [romania_cap(romania_zi(d)) + ".", n === 0 ? "Este astăzi." : n === 1 ? "Este mâine." : "Peste ".concat(n, " ").concat(n % 100 >= 20 || n % 100 === 0 ? "de " : "", "zile."), wk ? "Cade în weekend." : ""].filter(Boolean).join("\n"), ic: wk ? "🗓" : "🎉", lic: "Nager.Date" };
+        return { t: h.n, s: romania_zi(d), d: [romania_cap(romania_zi(d)) + ".", n === 0 ? "Este astăzi." : n === 1 ? "Este mâine." : "Peste ".concat(n, " ").concat(n % 100 >= 20 || n % 100 === 0 ? "de " : "", "zile."), wk ? "Cade în weekend." : ""].filter(Boolean).join("\n"), ic: wk ? "🗓" : "🎉", lic: "Codul muncii, art. 139" };
       }).filter(Boolean);
       return { items: items2, more: page2 < 2, note: page2 ? "" : "Zile libere legale în România. Punțile stabilite de Guvern nu sunt incluse." };
     });
@@ -23721,7 +23910,6 @@ const { mod_romania } = ((__S) => {
         hub_link("Banca Mondială (CC BY 4.0)", "https://data.worldbank.org/country/romania", ""),
         hub_link("BCE", "https://www.ecb.europa.eu", ""),
         hub_link("Frankfurter", "https://frankfurter.dev", ""),
-        hub_link("Nager.Date", "https://nagerholidays.com", ""),
         hub_link("data.gov.ro", "https://data.gov.ro", "")
       ]
     });
@@ -25052,31 +25240,6 @@ const { mod_datelive } = ((__S) => {
       })
     };
   }) };
-  const datelive_TAG = "parking=Parcări|parking_space=Locuri de parcare|bench=Bănci de stat|restaurant=Restaurante|place_of_worship=Lăcașuri de cult|school=Școli|waste_basket=Coșuri de gunoi|bicycle_parking=Parcări de biciclete|fast_food=Fast-food|cafe=Cafenele|shelter=Adăposturi|fuel=Benzinării|recycling=Puncte de reciclare|toilets=Toalete|pharmacy=Farmacii|bank=Bănci|post_box=Cutii poștale|drinking_water=Apă potabilă|kindergarten=Grădinițe|grave_yard=Cimitire|atm=Bancomate|hunting_stand=Observatoare de vânătoare|bar=Baruri|charging_station=Stații de încărcare|waste_disposal=Containere de gunoi|vending_machine=Automate|fountain=Fântâni arteziene|hospital=Spitale|pub=Puburi|police=Poliție|post_office=Oficii poștale|library=Biblioteci|community_centre=Centre comunitare|doctors=Cabinete medicale|clinic=Clinici|townhall=Primării|fire_station=Pompieri|bicycle_rental=Închirieri de biciclete|car_wash=Spălătorii auto|dentist=Stomatologi|parking_entrance=Intrări în parcare|motorcycle_parking=Parcări moto|social_facility=Servicii sociale|water_point=Puncte de apă|clock=Ceasuri|theatre=Teatre|cinema=Cinematografe|marketplace=Piețe|university=Universități|college=Colegii|taxi=Stații de taxi|bus_station=Autogări|veterinary=Cabinete veterinare|convenience=Magazine de cartier|supermarket=Supermarketuri|clothes=Haine|hairdresser=Frizerii și coafor|bakery=Brutării|car_repair=Service auto|car=Mașini|beauty=Saloane de înfrumusețare|hardware=Fierării|mobile_phone=Telefonie mobilă|butcher=Măcelării|furniture=Mobilă|kiosk=Chioșcuri|alcohol=Băuturi|shoes=Încălțăminte|florist=Florării|electronics=Electronice|doityourself=Bricolaj|car_parts=Piese auto|optician=Optică|jewelry=Bijuterii|gift=Cadouri|books=Librării|bicycle=Biciclete|variety_store=Magazine mixte|department_store=Magazine universale|greengrocer=Legume și fructe|travel_agency=Agenții de turism|laundry=Spălătorii|pet=Animale de companie|sports=Articole sportive|stationery=Papetărie|toys=Jucării|cosmetics=Cosmetice|chemist=Drogherii|tobacco=Tutun|yes=Nespecificat|information=Informații turistice|hotel=Hoteluri|artwork=Opere de artă|attraction=Atracții|viewpoint=Puncte de belvedere|picnic_site=Locuri de picnic|guest_house=Pensiuni|camp_site=Campinguri|camp_pitch=Locuri de cort|museum=Muzee|apartment=Apartamente|hostel=Hosteluri|chalet=Cabane|motel=Moteluri|caravan_site=Locuri pentru rulote|alpine_hut=Refugii montane|wilderness_hut=Cabane izolate|gallery=Galerii|theme_park=Parcuri de distracții|zoo=Grădini zoologice|aquarium=Acvarii|tree=Copaci|water=Ape|wood=Păduri|scrub=Tufărișuri|wetland=Zone umede|grassland=Pajiști|peak=Vârfuri de munte|tree_row=Șiruri de copaci|coastline=Linii de coastă|cliff=Faleze și stânci|bare_rock=Stâncă goală|sand=Nisip|spring=Izvoare|stream=Pâraie|heath=Landă|scree=Grohotiș|beach=Plaje|rock=Stânci|shrub=Arbuști|saddle=Șei montane|cave_entrance=Intrări în peșteri|glacier=Ghețari|volcano=Vulcani|bay=Golfuri|memorial=Monumente comemorative|wayside_cross=Troițe|archaeological_site=Situri arheologice|wayside_shrine=Altare de drum|ruins=Ruine|monument=Monumente|castle=Castele|boundary_stone=Borne de hotar|manor=Conace|milestone=Borne kilometrice|church=Biserici|tomb=Morminte|city_gate=Porți de cetate|fort=Forturi|cannon=Tunuri|ship=Nave|lighthouse=Faruri|mine=Mine|building=Clădiri istorice|citywalls=Ziduri de cetate|house=Case|residential=Clădiri de locuit|detached=Case individuale|garage=Garaje|apartments=Blocuri|shed=Șoproane|hut=Colibe|industrial=Clădiri industriale|commercial=Clădiri comerciale|retail=Spații comerciale|semidetached_house=Case cuplate|terrace=Case înșiruite|roof=Acoperișuri|garages=Șiruri de garaje|farm_auxiliary=Anexe agricole|barn=Hambare|service=Clădiri tehnice|warehouse=Depozite|office=Birouri|construction=În construcție|greenhouse=Sere";
-  const datelive_tagN = (v) => {
-    const m = ("|" + datelive_TAG + "|").split("|" + v + "=")[1];
-    return m ? m.split("|")[0] : v.replace(/_/g, " ");
-  };
-  const datelive_tag = { lic: "© contribuitorii OpenStreetMap (ODbL), taginfo" };
-  const datelive_wiki = (k, v) => "https://wiki.openstreetmap.org/wiki/Tag:" + encodeURIComponent(k) + "%3D" + encodeURIComponent(v);
-  const datelive_tcount = (k, v, c, i) => Object.assign({ t: (i ? i + ". " : "") + datelive_tagN(v) + ": " + datelive_f(c, 0), s: k + "=" + v, href: datelive_wiki(k, v), hrefText: "📖 Ce înseamnă (wiki OSM)" }, datelive_tag);
-  function datelive_osm(id, n, key2) {
-    return { id, n, load: () => __async(null, null, function* () {
-      const j = yield datelive_get("https://taginfo.openstreetmap.org/api/4/key/values?key=" + key2 + "&sortname=count&sortorder=desc&page=1&rp=31", 36e5), l = j.data.filter((a) => !/[;:]/.test(a.value) && a.value !== "no").slice(0, 30);
-      return { note: datelive_bars("Pe harta lumii, după număr (cheia " + key2 + ")", l.slice(0, 15).map((a) => [datelive_tagN(a.value), a.count]), { d: 0 }), items: l.map((a, i) => datelive_tcount(key2, a.value, a.count, i + 1)) };
-    }) };
-  }
-  const datelive_osmfind = { id: "cauta", n: "🔎 Caută un tip de obiect", ph: "ex.: fountain, castle, amenity=bench (în engleză)", load: (_0) => __async(null, [_0], function* ({ q }) {
-    const T2 = "https://taginfo.openstreetmap.org/api/4/", keys = /^(amenity|shop|tourism|leisure|natural|historic|man_made|highway|building|landuse|waterway|craft|office|sport|power|emergency|railway|aeroway|military|boundary|place|barrier)$/;
-    if (!q) return { items: [datelive_tcount("amenity", "bench", (yield datelive_get(T2 + "tag/stats?key=amenity&value=bench", 36e5)).data[0].count), datelive_tcount("natural", "tree", (yield datelive_get(T2 + "tag/stats?key=natural&value=tree", 36e5)).data[0].count), datelive_tcount("man_made", "lighthouse", (yield datelive_get(T2 + "tag/stats?key=man_made&value=lighthouse", 36e5)).data[0].count)], note: "Scrie un cuvânt în engleză (sau cheie=valoare) ca să afli câte obiecte de acel fel sunt cartografiate în lume." };
-    const m = /^\s*([\w:]+)\s*=\s*([\w-]+)\s*$/.exec(q);
-    if (m) {
-      const j2 = yield datelive_get(T2 + "tag/stats?key=" + encodeURIComponent(m[1]) + "&value=" + encodeURIComponent(m[2]), 36e5), c = j2.data[0].count;
-      return { items: c ? [datelive_tcount(m[1], m[2], c)] : [] };
-    }
-    const j = yield datelive_get(T2 + "search/by_value?query=" + encodeURIComponent(q.trim().replace(/\s+/g, "_")) + "&sortname=count_all&sortorder=desc&page=1&rp=200", 36e5);
-    return { items: j.data.filter((a) => keys.test(a.key)).slice(0, 30).map((a) => datelive_tcount(a.key, a.value, a.count_all)) };
-  }) };
   function mod_datelive2() {
     start2();
     datelive_css();
@@ -25101,8 +25264,7 @@ const { mod_datelive } = ((__S) => {
         { id: "sport", ic: "🏅", n: "Alte sporturi", subs: [...datelive_chess, datelive_darts, datelive_del, datelive_chl] },
         { id: "oameni", ic: "👥", n: "Populație", subs: [datelive_ts(datelive_DEMO[0]), datelive_births, ...datelive_DEMO.slice(1).map(datelive_ts)] },
         { id: "eco", ic: "📈", n: "Economie", subs: datelive_ECO.map(datelive_ts) },
-        { id: "net", ic: "🌐", n: "Internet", subs: [...datelive_NET, datelive_wkstats, datelive_wkviews, datelive_wktop] },
-        { id: "osm", ic: "🗺", n: "OpenStreetMap", subs: [datelive_osm("dotari", "🚰 Dotări", "amenity"), datelive_osm("magazine", "🏪 Magazine", "shop"), datelive_osm("turism", "🏕 Turism", "tourism"), datelive_osm("natura", "🌳 Natură", "natural"), datelive_osm("istorie", "🏛 Istorie", "historic"), datelive_osm("cladiri", "🏘 Clădiri", "building"), datelive_osmfind] }
+        { id: "net", ic: "🌐", n: "Internet", subs: [...datelive_NET, datelive_wkstats, datelive_wkviews, datelive_wktop] }
       ],
       foot: [hub_link("Eurostat", "https://ec.europa.eu/eurostat/help/copyright-notice", ""), hub_link("NOAA GML", "https://gml.noaa.gov/ccgg/trends/", ""), hub_link("NOAA NCEI", "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/", ""), hub_link("Carbon Intensity (CC BY 4.0)", "https://carbonintensity.org.uk/", ""), hub_link("ODRÉ (Licence Ouverte)", "https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/", ""), hub_link("Elia (CC BY 4.0)", "https://opendata.elia.be/pages/licence/", ""), hub_link("SMARD (CC BY 4.0)", "https://www.smard.de/en/datennutzung", ""), hub_link("OpenLigaDB (ODbL)", "https://www.openligadb.de/", ""), hub_link("Lichess", "https://lichess.org/terms-of-service", ""), hub_link("Wikimedia", "https://wikimediafoundation.org/policies/terms-of-use/", ""), hub_link("OpenStreetMap (ODbL)", "https://www.openstreetmap.org/copyright", "")]
     }));
@@ -28073,45 +28235,6 @@ const { mod_timp } = ((__S) => {
       return { items: (j.results || []).map(timp_disc).filter(Boolean), more: !!(j.pagination && j.pagination.next) };
     }) };
   }
-  const timp_DDB = "https://api.deutsche-digitale-bibliothek.de/search/index/newspaper-issues/select?";
-  function timp_issue(x) {
-    const th = String(x.thumbnail || ""), y = String(x.publication_date || "").slice(0, 10), id = String(x.id || "").split("-")[0];
-    if (!/^[\w-]{36}$/.test(th) || !/^1[6-8]\d\d-/.test(y) || !/^\w+$/.test(id)) return null;
-    const base = "https://iiif.deutsche-digitale-bibliothek.de/image/2/" + th + "/full/";
-    return {
-      t: hub_text(x.paper_title).slice(0, 140),
-      s: [y.split("-").reverse().join("."), [].concat(x.place_of_distribution || [])[0], x.pagenumber ? "pagina " + x.pagenumber : ""].filter(Boolean).join(" · "),
-      img: base + "!400,400/0/default.jpg",
-      big: base + "!1600,1600/0/default.jpg",
-      fit: true,
-      lic: "Ziar de până în 1899 · " + (hub_text(x.provider) || "Deutsche Digitale Bibliothek"),
-      href: "https://www.deutsche-digitale-bibliothek.de/newspaper/item/" + id + "?issuepage=" + (+x.pagenumber || 1),
-      hrefText: "📰 Ziarul întreg"
-    };
-  }
-  function timp_press(word, range, page2, note) {
-    return __async(this, null, function* () {
-      const p = {
-        q: word ? 'plainpagefulltext:"' + word + '"' : "pagenumber:1",
-        fq: "publication_date:[" + range + "]",
-        rows: 24,
-        start: page2 * 24,
-        fl: "id,pagenumber,paper_title,publication_date,place_of_distribution,provider,thumbnail"
-      };
-      const r = (yield timp_get(timp_DDB + timp_qs(p), {}, 1200)).response || {};
-      return { items: (r.docs || []).map(timp_issue).filter(Boolean), more: (+r.numFound || 0) > (page2 + 1) * 24, note: page2 ? void 0 : note };
-    });
-  }
-  const timp_PANA = "1600-01-01T00:00:00Z TO 1899-12-31T23:59:59Z";
-  function timp_word(id, n, word) {
-    return { id, n, ph: "Caută un cuvânt (în germană)…", load: ({ q, page: page2 }) => timp_press(timp_words(q) || word, timp_PANA, page2, "Pagini în care apare „" + (timp_words(q) || word) + "”. Ziarele sunt în germană.") };
-  }
-  function timp_today(ani) {
-    return { id: "a" + ani, n: "Acum " + ani + " de ani", load: ({ page: page2 }) => {
-      const d = /* @__PURE__ */ new Date(), y = d.getFullYear() - ani, z = y + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(Math.min(d.getDate(), 28)).padStart(2, "0");
-      return timp_press("", z + "T00:00:00Z TO " + z + "T23:59:59Z", page2, "Prima pagină a ziarelor germane din " + z.split("-").reverse().join(".") + ".");
-    } };
-  }
   function mod_timp2() {
     start2();
     panel2("⏳ Mașina timpului", hub({
@@ -28152,17 +28275,6 @@ const { mod_timp } = ((__S) => {
           timp_juke("ger", "În germană", "fa=language:german"),
           timp_juke("val", "Valsuri", "q=waltz"),
           timp_juke("tot", "Toate discurile", "q=")
-        ] },
-        { id: "ziar", ic: "📰", n: "Ziare germane vechi", subs: [
-          timp_word("buk", "Despre București", "Bukarest"),
-          timp_word("rum", "Despre România", "Rumänien"),
-          timp_word("sie", "Despre Transilvania", "Siebenbürgen"),
-          timp_word("jas", "Despre Iași", "Jassy"),
-          timp_word("tel", "Telegraful", "Telegraph"),
-          timp_word("tren", "Calea ferată", "Eisenbahn"),
-          timp_today(130),
-          timp_today(150),
-          timp_today(200)
         ] }
       ],
       foot: [
@@ -32573,11 +32685,6 @@ const { mod_biblioteca } = ((__S) => {
       return { items: items2, more: !!(j.links && j.links.next) };
     }) };
   }
-  const biblioteca_openstax = { id: "ost", n: "OpenStax", ph: "Caută un titlu…", load: (_0) => __async(null, [_0], function* ({ q, page: page2 }) {
-    const j = yield biblioteca_get("https://openstax.org/apps/cms/api/v2/pages/?type=books.Book&fields=title,license_name,book_state&limit=250&format=json");
-    const l = (j.items || []).filter((x) => x.book_state === "live").map((x) => ({ t: hub_text(x.title), l: x.license_name, u: hub_url((x.meta || {}).html_url) })).filter((x) => x.u).sort((a, b) => a.t.localeCompare(b.t));
-    return biblioteca_pagina(l, q, page2, (x) => ({ t: x.t, lic: "OpenStax · " + (/NonCommercial/.test(x.l) ? "CC BY-NC-SA" : "CC BY"), href: x.u, hrefText: "📖 Deschide manualul" }));
-  }) };
   function biblioteca_fisier(x) {
     const i = (x.imageinfo || [])[0];
     if (!i) return null;
@@ -32666,7 +32773,7 @@ const { mod_biblioteca } = ((__S) => {
         { id: "gen", ic: "🎭", n: "Poezie, proză, teatru", subs: [["fab", "Fabule", "Fabule"], ["epi", "Epigrame", "Epigrame"], ["ele", "Elegii", "Elegii"], ["nuv", "Nuvele", "Nuvele"], ["ami", "Amintiri", "Amintiri"], ["com", "Comedii", "Comedii"], ["dra", "Drame", "Drame"], ["dis", "Discursuri", "Discursuri"]].map(([id, n, c]) => biblioteca_categorie(id, n, c)) },
         { id: "lume", ic: "🌍", n: "Clasici în alte limbi", subs: biblioteca_LUME.map(([id, n, lang2, page2, by]) => biblioteca_autor(id, n, lang2 + ".wikisource.org", page2, by, lang2)) },
         { id: "wb", ic: "📘", n: "Manuale și rețete în română", subs: [biblioteca_manuale, biblioteca_bucate, biblioteca_copii] },
-        { id: "uni", ic: "🎓", n: "Manuale universitare", subs: [["mat", "Matematică", 7], ["inf", "Informatică", 3], ["fiz", "Fizică", 39], ["bio", "Biologie", 37], ["chi", "Chimie", 38], ["pam", "Științele Pământului", 44], ["ing", "Inginerie", 13], ["ist", "Istorie", 30], ["lit", "Literatură", 33], ["lim", "Limbi străine", 31], ["eco", "Economie", 4], ["med", "Medicină", 17], ["edu", "Educație", 5], ["drt", "Drept", 11]].map(([id, n, s]) => biblioteca_otl(id, n, s)).concat(biblioteca_openstax) },
+        { id: "uni", ic: "🎓", n: "Manuale universitare", subs: [["mat", "Matematică", 7], ["inf", "Informatică", 3], ["fiz", "Fizică", 39], ["bio", "Biologie", 37], ["chi", "Chimie", 38], ["pam", "Științele Pământului", 44], ["ing", "Inginerie", 13], ["ist", "Istorie", 30], ["lit", "Literatură", 33], ["lim", "Limbi străine", 31], ["eco", "Economie", 4], ["med", "Medicină", 17], ["edu", "Educație", 5], ["drt", "Drept", 11]].map(([id, n, s]) => biblioteca_otl(id, n, s)).concat() },
         { id: "art", ic: "🎨", n: "Cărți ilustrate și benzi desenate", subs: [
           biblioteca_commons("ten", "Alice și Tenniel", biblioteca_deep("Illustrations by John Tenniel")),
           biblioteca_commons("rac", "Arthur Rackham", biblioteca_deep("Illustrations by Arthur Rackham")),

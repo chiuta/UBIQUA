@@ -85,23 +85,6 @@ function timp_juke(id,n,query){return{id,n,ph:'Caută un titlu sau interpret…'
  return{items:(j.results||[]).map(timp_disc).filter(Boolean),more:!!(j.pagination&&j.pagination.next)}}}}
 
 /* ---------- ziare germane până în 1899: Deutsche Digitale Bibliothek ---------- */
-const timp_DDB='https://api.deutsche-digitale-bibliothek.de/search/index/newspaper-issues/select?';
-function timp_issue(x){const th=String(x.thumbnail||''),y=String(x.publication_date||'').slice(0,10),id=String(x.id||'').split('-')[0];
- if(!/^[\w-]{36}$/.test(th)||!/^1[6-8]\d\d-/.test(y)||!/^\w+$/.test(id))return null;
- const base='https://iiif.deutsche-digitale-bibliothek.de/image/2/'+th+'/full/';
- return{t:hub_text(x.paper_title).slice(0,140),s:[y.split('-').reverse().join('.'),[].concat(x.place_of_distribution||[])[0],x.pagenumber?'pagina '+x.pagenumber:''].filter(Boolean).join(' · '),
-  img:base+'!400,400/0/default.jpg',big:base+'!1600,1600/0/default.jpg',fit:true,lic:'Ziar de până în 1899 · '+(hub_text(x.provider)||'Deutsche Digitale Bibliothek'),
-  href:'https://www.deutsche-digitale-bibliothek.de/newspaper/item/'+id+'?issuepage='+(+x.pagenumber||1),hrefText:'📰 Ziarul întreg'}}
-async function timp_press(word,range,page,note){
- const p={q:word?'plainpagefulltext:"'+word+'"':'pagenumber:1',fq:'publication_date:['+range+']',rows:24,start:page*24,
-  fl:'id,pagenumber,paper_title,publication_date,place_of_distribution,provider,thumbnail'};
- const r=(await timp_get(timp_DDB+timp_qs(p),{},1200)).response||{};
- return{items:(r.docs||[]).map(timp_issue).filter(Boolean),more:(+r.numFound||0)>(page+1)*24,note:page?undefined:note}}
-const timp_PANA='1600-01-01T00:00:00Z TO 1899-12-31T23:59:59Z';
-function timp_word(id,n,word){return{id,n,ph:'Caută un cuvânt (în germană)…',load:({q,page})=>timp_press(timp_words(q)||word,timp_PANA,page,'Pagini în care apare „'+(timp_words(q)||word)+'”. Ziarele sunt în germană.')}}
-function timp_today(ani){return{id:'a'+ani,n:'Acum '+ani+' de ani',load:({page})=>{const d=new Date(),y=d.getFullYear()-ani,z=y+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(Math.min(d.getDate(),28)).padStart(2,'0');
- return timp_press('',z+'T00:00:00Z TO '+z+'T23:59:59Z',page,'Prima pagină a ziarelor germane din '+z.split('-').reverse().join('.')+'.')}}}
-
 function mod_timp(){start();
  panel('⏳ Mașina timpului',hub({key:'ubq_timp',layer:()=>xL,
   intro:'Călătorește în trecut: fotografii de altădată din orașe și țări, discuri de acum un secol și ziare vechi. Fiecare fișă arată sursa, data și licența.',
@@ -135,14 +118,6 @@ function mod_timp(){start();
     timp_juke('fra','În franceză','fa=language:french'),
     timp_juke('ger','În germană','fa=language:german'),
     timp_juke('val','Valsuri','q=waltz'),
-    timp_juke('tot','Toate discurile','q=')]},
-   {id:'ziar',ic:'📰',n:'Ziare germane vechi',subs:[
-    timp_word('buk','Despre București','Bukarest'),
-    timp_word('rum','Despre România','Rumänien'),
-    timp_word('sie','Despre Transilvania','Siebenbürgen'),
-    timp_word('jas','Despre Iași','Jassy'),
-    timp_word('tel','Telegraful','Telegraph'),
-    timp_word('tren','Calea ferată','Eisenbahn'),
-    timp_today(130),timp_today(150),timp_today(200)]}],
+    timp_juke('tot','Toate discurile','q=')]}],
   foot:[hub_link('Wikimedia Commons','https://commons.wikimedia.org/',''),hub_link('Library of Congress','https://www.loc.gov/free-to-use/',''),
    hub_link('National Jukebox','https://www.loc.gov/collections/national-jukebox/',''),hub_link('Deutsche Digitale Bibliothek','https://www.deutsche-digitale-bibliothek.de/newspaper','')]}))}

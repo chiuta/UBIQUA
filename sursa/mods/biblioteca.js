@@ -115,11 +115,6 @@ function biblioteca_otl(id,n,sid){return{id,n,load:async({page})=>{
   const acts=[];for(const k of['Online','PDF','eBook']){const f=(b.formats||[]).filter(x=>x.type===k&&hub_url(x.url))[0];if(f)acts.push([k==='Online'?'🌐 Citește online':k==='PDF'?'📄 PDF':'📱 eBook',()=>window.open(f.url,'_blank','noopener')])}
   return{t:hub_text(b.title),s:who,d:hub_text(b.description).slice(0,900),lic:biblioteca_licOTL(b.license),href:hub_url(b.url),hrefText:'↗ Fișa cărții',actions:acts}});
  return{items,more:!!(j.links&&j.links.next)}}}}
-const biblioteca_openstax={id:'ost',n:'OpenStax',ph:'Caută un titlu…',load:async({q,page})=>{
- const j=await biblioteca_get('https://openstax.org/apps/cms/api/v2/pages/?type=books.Book&fields=title,license_name,book_state&limit=250&format=json');
- const l=(j.items||[]).filter(x=>x.book_state==='live').map(x=>({t:hub_text(x.title),l:x.license_name,u:hub_url((x.meta||{}).html_url)})).filter(x=>x.u).sort((a,b)=>a.t.localeCompare(b.t));
- return biblioteca_pagina(l,q,page,x=>({t:x.t,lic:'OpenStax · '+(/NonCommercial/.test(x.l)?'CC BY-NC-SA':'CC BY'),href:x.u,hrefText:'📖 Deschide manualul'}))}};
-
 /* ---------- Wikimedia Commons: numai fișiere în domeniul public sau CC0 ---------- */
 function biblioteca_fisier(x){const i=(x.imageinfo||[])[0];if(!i)return null;
  const m=i.extmetadata||{},v=k=>hub_text(m[k]&&m[k].value),code=v('License').toLowerCase(),short=v('LicenseShortName');
@@ -162,7 +157,7 @@ function mod_biblioteca(){start();
    {id:'gen',ic:'🎭',n:'Poezie, proză, teatru',subs:[['fab','Fabule','Fabule'],['epi','Epigrame','Epigrame'],['ele','Elegii','Elegii'],['nuv','Nuvele','Nuvele'],['ami','Amintiri','Amintiri'],['com','Comedii','Comedii'],['dra','Drame','Drame'],['dis','Discursuri','Discursuri']].map(([id,n,c])=>biblioteca_categorie(id,n,c))},
    {id:'lume',ic:'🌍',n:'Clasici în alte limbi',subs:biblioteca_LUME.map(([id,n,lang,page,by])=>biblioteca_autor(id,n,lang+'.wikisource.org',page,by,lang))},
    {id:'wb',ic:'📘',n:'Manuale și rețete în română',subs:[biblioteca_manuale,biblioteca_bucate,biblioteca_copii]},
-   {id:'uni',ic:'🎓',n:'Manuale universitare',subs:[['mat','Matematică',7],['inf','Informatică',3],['fiz','Fizică',39],['bio','Biologie',37],['chi','Chimie',38],['pam','Științele Pământului',44],['ing','Inginerie',13],['ist','Istorie',30],['lit','Literatură',33],['lim','Limbi străine',31],['eco','Economie',4],['med','Medicină',17],['edu','Educație',5],['drt','Drept',11]].map(([id,n,s])=>biblioteca_otl(id,n,s)).concat(biblioteca_openstax)},
+   {id:'uni',ic:'🎓',n:'Manuale universitare',subs:[['mat','Matematică',7],['inf','Informatică',3],['fiz','Fizică',39],['bio','Biologie',37],['chi','Chimie',38],['pam','Științele Pământului',44],['ing','Inginerie',13],['ist','Istorie',30],['lit','Literatură',33],['lim','Limbi străine',31],['eco','Economie',4],['med','Medicină',17],['edu','Educație',5],['drt','Drept',11]].map(([id,n,s])=>biblioteca_otl(id,n,s)).concat()},
    {id:'art',ic:'🎨',n:'Cărți ilustrate și benzi desenate',subs:[
     biblioteca_commons('ten','Alice și Tenniel',biblioteca_deep('Illustrations by John Tenniel')),
     biblioteca_commons('rac','Arthur Rackham',biblioteca_deep('Illustrations by Arthur Rackham')),
