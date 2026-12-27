@@ -55,6 +55,8 @@ def(Object,'fromEntries',function(l){var o={};Array.from(l).forEach(function(e){
 def(Promise,'allSettled',function(l){return Promise.all(Array.from(l).map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v}},function(r){return{status:'rejected',reason:r}})}))});
 def(Promise,'any',function(l){return new Promise(function(ok,no){var a=Array.from(l),n=a.length;if(!n)no(Error('any'));a.forEach(function(p){Promise.resolve(p).then(ok,function(e){if(!--n)no(e)})})})});
 /* AbortController există din Chrome 66: fără el, secțiunile cu cereri anulabile se opreau cu eroare. Anularea respinge promisiunea fetch (nu poate tăia transferul din rețea). */
+/* new URLSearchParams(obiect) merge abia din Chrome 61 */
+if(W.URLSearchParams){var U=W.URLSearchParams,bun=false;try{bun=new U({a:'1'}).toString()==='a=1'}catch(e){}if(!bun){var US=function(i){if(i&&typeof i==='object'&&!(i instanceof U)&&!i.forEach){var p=new U();Object.keys(i).forEach(function(n){p.append(n,i[n])});return p}return i===undefined?new U():new U(i)};US.prototype=U.prototype;W.URLSearchParams=US}}
 if(!W.AbortController){var abErr=function(){try{return new DOMException('Cerere anulată','AbortError')}catch(e){var x=new Error('Cerere anulată');x.name='AbortError';return x}};
  var Sg=function(){this.aborted=false;this.onabort=null;this._l=[]};
  Sg.prototype.addEventListener=function(t,f){if(t==='abort'&&this._l.indexOf(f)<0)this._l.push(f)};Sg.prototype.removeEventListener=function(t,f){var i=this._l.indexOf(f);if(t==='abort'&&i>=0)this._l.splice(i,1)};

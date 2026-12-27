@@ -12,6 +12,42 @@ Datele incluse sau citite de aplicație NU sunt acoperite de licența codului:
   tot sub ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
   Imaginea se arată în aplicație numai de la agenții publice, din surse cu licență deschisă sau prin YouTube;
   pentru restul rămâne linkul spre pagina operatorului.
+- Camere din date deschise oficiale (scripts/camere.mjs). Rândurile fiecărei surse își păstrează licența ei
+  (cele MeteoGalicia rămân sub CC BY-SA 4.0); pe fiecare cameră e linkul spre pagina oficială.
+  · Spania, Dirección General de Tráfico (DGT), Punto de Acceso Nacional de tráfico:
+    https://nap.dgt.es/es/dataset/camaras-dgt-datex2-v3-7 (Creative Commons Attribution). Fuente: DGT.
+  · Luxemburg, Administration des Ponts et Chaussées (CITA), „Cita : Caméras autoroute”:
+    https://data.public.lu/fr/datasets/cita-cameras-autoroute/ (CC0)
+  · Galicia, MeteoGalicia – Xunta de Galicia, „JSON de cámaras de MeteoGalicia”:
+    https://abertos.xunta.gal/catalogo/medio-abiente/-/dataset/0385/json-camaras-meteogalicia
+    (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/)
+  · Elveția, Source: MeteoSwiss (CC BY 4.0): https://opendatadocs.meteoswiss.ch/general/terms-of-use
+  · Franța, Métropole de Lyon, „Caméras web Criter de la Métropole de Lyon”:
+    https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon (Licence Ouverte 2.0)
+  · Franța, Département de Loire-Atlantique, „Webcams du pont de Saint-Nazaire et des bacs de Loire”:
+    https://data.loire-atlantique.fr/explore/dataset/224400028_webcams-du-pont-de-saint-nazaire-et-des-bacs-de-loire-rt/
+    (Licence Ouverte 2.0). Coordonatele sunt aproximative, puse de proiect.
+  · Catalunya, Ferrocarrils de la Generalitat de Catalunya (FGC):
+    https://dadesobertes.fgc.cat/explore/dataset/webcams-actives-tim/ (CC BY 4.0)
+  · Finlanda, City of Oulu, camerele din intersecții (oulunliikenne.fi): https://wp.oulunliikenne.fi/avoin-data/
+    (CC BY 4.0, după fișa „Oulu weather camera photos”:
+    https://avoindata.suomi.fi/data/dataset/004d65b7-09ca-4243-935d-ea5fa6da4d34)
+  · SUA, NOAA National Data Buoy Center, BuoyCAM: https://www.ndbc.noaa.gov/ (domeniu public,
+    https://www.weather.gov/disclaimer)
+  · SUA, U.S. Geological Survey, Volcano Hazards Program (și camere FAA și NPS publicate acolo):
+    https://volcview.wr.usgs.gov/ashcam-gui/ (domeniu public,
+    https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). Credit: U.S. Geological Survey.
+  · SUA, „Data/Image provided by NOAA Global Monitoring Laboratory, Boulder, Colorado, USA (https://gml.noaa.gov)”
+    (domeniu public, https://gml.noaa.gov/about/disclaimer.html)
+  · Noua Zeelandă: we acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ,
+    NEMA and MBIE for providing images: https://www.geonet.org.nz/volcano/cameras (CC BY 3.0 NZ)
+  · Québec, Gouvernement du Québec, „Caméras de circulation” (numai linkuri):
+    https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation (CC BY 4.0)
+  · Spania, Ayuntamiento de Málaga, „Cámaras de tráfico” (numai linkuri):
+    https://datosabiertos.malaga.eu/dataset/camaras-de-trafico (CC BY 4.0, după pagina setului; catalogul
+    data.europa.eu trece același set ca CC BY-SA 4.0)
+  · Spania, Concello de Vigo, „Cámaras de Tráfico” (numai linkuri): https://datos.vigo.org/
+    (ODC-By 1.0, https://opendatacommons.org/licenses/by/1-0/)
 - Canale TV și numele orașelor: iptv-org https://github.com/iptv-org (domeniu public, Unlicense)
 - Numele de țări și limbi incluse pentru televizoarele vechi: Unicode CLDR, © 2001–2026 Unicode, Inc.
   (licența Unicode v3, textul în LICENSES/Unicode-3.0.txt)
@@ -38,6 +74,14 @@ Datele incluse sau citite de aplicație NU sunt acoperite de licența codului:
 - Hărți tematice: numai linkuri către MapComplete, OpenStreetMap și CoMaps (date © contribuitorii OpenStreetMap, ODbL)
 - Live pe PeerTube: numai instanțele din lista din aplicație; transmisiunile aparțin celor care le publică,
   cu licența lor atunci când e declarată
+- Modulele noi (v76) citesc, direct din browser: Wikimedia (Wikipedia, Commons, Wikidata, Wikisource, Wikibooks,
+  Wiktionary, Wikiversity); Open Textbook Library, OpenStax, DOAB, OAPEN, OpenAlex, Zenodo, Open Library,
+  Library of Congress, Nobel Prize API; Open-Meteo (CC BY 4.0), NOAA (NCEI, NDBC, Tides&Currents, GML), USGS, NASA
+  (GIBS, POWER), EMODnet, GEBCO, GeoNet NZ, Hub'eau, Environment Agency (OGL), PEGELONLINE, PSMSL, JMA, GBIF;
+  Eurostat, SMARD, ODRÉ, Elia, Carbon Intensity (GB); Open Food Facts și Open Brewery DB; Openverse, Internet Archive,
+  Musopen (linkuri), Deutsche Digitale Bibliothek, Blender; Lichess, OpenLigaDB, Open Trivia DB; instanțe PeerTube
+  educaționale; hărți tematice de la serviciile cartografice naționale, OpenStreetMap, OpenSeaMap, OpenRailwayMap,
+  CyclOSM, OpenTopoMap, Waymarked Trails și EOX. Licența și autorul fiecărui material sunt cele ale sursei.
 - Celelalte date ale modulelor aparțin surselor lor, cu licențele acestora
 Imaginile și fluxurile aparțin operatorilor lor.
 - Filme: documentarele TROM (tromsite.com), redate din videos.trom.tf

@@ -7,6 +7,8 @@ import * as freetv from './freetv.mjs';
 import {camCountries, stationCountry} from './tari.mjs';
 import {interzis} from './interzise.mjs';
 import {curata, curataRadio, curataCams, verifica, retras} from './surse.mjs';
+import {camere, uneste} from './camere.mjs';
+import {oficiale, adreseTv} from './oficiale.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
@@ -26,8 +28,10 @@ async function cams() {
     const page = okUrl(c.url) || okUrl(c.embed);
     if ((page || m) && r4(c.lat) != null && r4(c.lon) != null) out.push([clean(c.name), r4(c.lat), r4(c.lon), c.country || '', c.cat, c.src, page, m ? k : '', m]);
   }
-  camCountries(out); // țara lipsă se deduce din coordonate
-  return curataCams(out.concat(community(read('community/cameras.json', [])).out)).filter(r => !retras([r[6], r[8]].filter(Boolean), r[3] + '|' + r[0], RETRASE));
+  // camerele din date deschise oficiale (scripts/camere.mjs): o sursă care nu răspunde lipsește azi, restul rămân
+  const toate = uneste(out, await camere());
+  camCountries(toate); // țara lipsă se deduce din coordonate
+  return curataCams(toate.concat(community(read('community/cameras.json', [])).out)).filter(r => !retras([r[6], r[8]].filter(Boolean), r[3] + '|' + r[0], RETRASE));
 }
 async function tv() {
   const [ch, st, bl, feeds, cities] = await Promise.all(['channels', 'streams', 'blocklist', 'feeds', 'cities'].map(n => json(`https://iptv-org.github.io/api/${n}.json`)));
@@ -70,8 +74,11 @@ async function tv() {
   // a șasea coloană: pagina oficială (live pe YouTube/Twitch/Dailymotion, altfel site-ul postului)
   const live = freetv.oficial(lista), site = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
   for (const r of rows) { const k = freetv.key(r[0], r[1]), w = live.get(k) || site.get(k) || ''; r[5] = w.length <= 200 ? w : ''; }
+  // posturi cu flux oficial verificat: marcate sau adăugate (după pagina oficială, ca să nu fie suprascrisă)
+  const ofc = read('community/oficiale.json', []);
+  oficiale(rows, [], ofc);
   // interdicția UE, apoi numai fluxurile dovedit oficiale (restul posturilor rămân doar cu pagina), apoi retragerile
-  const lista2 = new Set(freetv.parse(lista).map(e => e.url).concat(read('community/tv.json', []).map(x => x.url)));
+  const lista2 = new Set(freetv.parse(lista).map(e => e.url).concat(read('community/tv.json', []).map(x => x.url), adreseTv(ofc)));
   const pagini = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
   return curata(verifica(rows.filter(r => !interzis(r[0], r[1], r[3])), r => pagini.get(freetv.key(r[0], r[1])), lista2)).filter(r => !retras(r[3].concat(r[5] || []), r[1] + '|' + r[0], RETRASE));
 }
@@ -86,6 +93,7 @@ async function radio() {
     seen.add(u);
     out.push([clean(s.name), u, stationCountry(s), r4(s.geo_lat), r4(s.geo_long), String(s.tags || '').split(',').slice(0, 3).join(',').slice(0, 50), s.hls, String(s.language || '').split(',')[0].trim().toLowerCase().slice(0, 30)]);
   }
+  oficiale([], out, read('community/oficiale.json', []));
   return curataRadio(out.filter(r => !interzis(r[0], r[2], [r[1]]))).filter(r => !retras([r[1]], r[2] + '|' + r[0], RETRASE)); // interdicția UE și retragerile
 }
 const urlOf = {cams: r => r[8], tv: r => r[3][0], radio: r => r[1]};

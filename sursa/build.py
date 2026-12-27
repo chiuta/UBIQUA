@@ -101,6 +101,12 @@ for c in L('open-webcam-atlas/data/cameras.json'):
     if page or m:cams.append([clean(c['name']),r5(c['lat']),r5(c['lon']),c.get('country') or '',c['cat'],c['src'],page,k if m else '',m])
 # țara lipsă se deduce cu aceleași reguli ca în catalogul zilnic (scripts/tari.mjs din depozit)
 import subprocess,tempfile,os
+# camere din date deschise oficiale: instantaneul făcut de date.sh cu scripts/camere.mjs
+if os.path.exists(S+'oficiale/camere.json'):
+    with tempfile.TemporaryDirectory() as d:
+        json.dump(cams,open(d+'/c.json','w'));subprocess.run(['node',REPO+'/scripts/camere.mjs','uneste',d+'/c.json',S+'oficiale/camere.json',d+'/c.out'],check=True)
+        cams=json.load(open(d+'/c.out'))
+else:print('ATENȚIE: lipsește src/oficiale/camere.json (camerele oficiale): rulează date.sh')
 TARI=REPO+'/scripts/tari.mjs'
 with tempfile.TemporaryDirectory() as d:
     json.dump(cams,open(d+'/c.json','w'));subprocess.run(['node',TARI,'cams',d+'/c.json',d+'/c.out'],check=True)
@@ -109,6 +115,14 @@ with tempfile.TemporaryDirectory() as d:
     m=json.load(open(d+'/r.out'))
     for row in radio:
         if not re.match('[A-Z]{2}$',row[2] or ''):row[2]=m.get(row[1],'')
+# posturi cu flux oficial verificat (community/oficiale.json): marcate sau adăugate, aceleași reguli ca în catalogul zilnic
+OFICIALE=REPO+'/scripts/oficiale.mjs'
+of=json.load(open(REPO+'/community/oficiale.json',encoding='utf-8'))
+with tempfile.TemporaryDirectory() as d:
+    json.dump({'tv':tv,'radio':radio,'lista':of},open(d+'/o.json','w'));subprocess.run(['node',OFICIALE,d+'/o.json',d+'/o.out'],check=True)
+    j=json.load(open(d+'/o.out'));tv,radio=j['tv'],j['radio']
+for x in of:
+    if x.get('tip')=='tv' and ok(x.get('url')):LISTA.add(x['url'])
 INTERZISE=REPO+'/scripts/interzise.mjs'
 with tempfile.TemporaryDirectory() as d:
     json.dump({'radio':radio,'tv':tv},open(d+'/i.json','w'));subprocess.run(['node',INTERZISE,d+'/i.json',d+'/i.out'],check=True)
@@ -123,6 +137,26 @@ with tempfile.TemporaryDirectory() as d:
 blob=base64.b64encode(gzip.compress('\n'.join(json.dumps({k:v},ensure_ascii=False,separators=(',',':')) for k,v in (('cams',cams),('radio',radio),('tv',tv))).encode(),9,mtime=0)).decode()
 import datetime
 t=open('tpl2.html').read().replace('__BUILD__',datetime.date.today().isoformat()).replace('__CITIES__',json.dumps(__import__('cities').CITIES,ensure_ascii=False,separators=(',',':'))).replace('__DATA__',json.dumps(open('data.txt').read(),ensure_ascii=False))
+# atribuirea surselor de camere oficiale, în „Surse și licențe” (licențele complete: ../NOTICE)
+CAM_ATRIB=[
+ ['DGT (Spania)','https://nap.dgt.es/es/dataset/camaras-dgt-datex2-v3-7','camere rutiere, CC BY'],
+ ['CITA (Luxemburg)','https://data.public.lu/fr/datasets/cita-cameras-autoroute/','camere pe autostrăzi, CC0'],
+ ['MeteoGalicia','https://abertos.xunta.gal/catalogo/medio-abiente/-/dataset/0385/json-camaras-meteogalicia','camere meteo, © Xunta de Galicia, CC BY-SA 4.0'],
+ ['MeteoSwiss','https://opendatadocs.meteoswiss.ch/general/terms-of-use','camere meteo, sursa: MeteoSwiss, CC BY 4.0'],
+ ['Métropole de Lyon','https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon','camere de trafic, Licence Ouverte 2.0'],
+ ['Département de Loire-Atlantique','https://data.loire-atlantique.fr/explore/dataset/224400028_webcams-du-pont-de-saint-nazaire-et-des-bacs-de-loire-rt/','pod și bacuri, Licence Ouverte 2.0'],
+ ['Ferrocarrils de la Generalitat de Catalunya','https://dadesobertes.fgc.cat/explore/dataset/webcams-actives-tim/','camere din stațiunile de munte, CC BY 4.0'],
+ ['Oulun kaupunki','https://wp.oulunliikenne.fi/avoin-data/','intersecții din Oulu, CC BY 4.0'],
+ ['NOAA National Data Buoy Center','https://www.ndbc.noaa.gov/','camere pe balize oceanice, domeniu public'],
+ ['USGS Volcano Hazards Program','https://volcview.wr.usgs.gov/ashcam-gui/','camere la vulcani, domeniu public'],
+ ['NOAA Global Monitoring Laboratory','https://gml.noaa.gov/','observatoare, inclusiv la Polul Sud, domeniu public'],
+ ['GeoNet','https://www.geonet.org.nz/volcano/cameras','vulcani din Noua Zeelandă, programul GeoNet, CC BY 3.0 NZ'],
+ ['Québec 511','https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation','linkuri spre camere, © Gouvernement du Québec, CC BY 4.0'],
+ ['Ayuntamiento de Málaga','https://datosabiertos.malaga.eu/dataset/camaras-de-trafico','linkuri spre camere, CC BY 4.0'],
+ ['Concello de Vigo','https://datos.vigo.org/','linkuri spre camere, ODC-By'],
+]
+k="['Open Webcam Atlas','https://github.com/jaydenbarnescs-tech/open-webcam-atlas',";assert t.count(k)==1,k
+t=t.replace(k,''.join(json.dumps(x,ensure_ascii=False)+',' for x in CAM_ATRIB)+k)
 # modulele: fiecare fișier din mods/ devine o închidere cu panoul, temporizatoarele și stratul ei, în secțiunea ei
 MODS=[ # id, icon, titlu, subtitlu, cuvinte de căutare, locul în pagină, fișier, funcția secțiunii, alte nume exportate
  ('news','📰','Ziare din lume','Titluri, articole libere și ziare pe țări','ziar stiri presa news jurnal','media','news','mod_news',''),
@@ -155,12 +189,33 @@ MODS=[ # id, icon, titlu, subtitlu, cuvinte de căutare, locul în pagină, fiș
  ('launches','🚀','Lansări spațiale','Rachete în următoarele zile','racheta lansare spatiu','sky','launches','mod_launches',''),
  ('kids','🧸','Colțul copiilor','Ecran separat, cu PIN','copii pin','discover','kids','mod_kids','kids_boot,kids_cover'),
  ('mine','⭐','Ale mele','','favorite recente export import','','mine','mod_mine','mine_note,mine_show,mine_tv,mine_cine'),
+ ('atlas','🗺','Atlasul lumii','Cascade, castele, faruri, observatoare și alte locuri','atlas locuri lume natura cascade lacuri munti vulcani pesteri castele cetati temple poduri turnuri faruri muzee biblioteci observatoare gari harta wikidata','noi','atlas','mod_atlas',''),
+ ('tari','🌍','Țările lumii','Fișe, topuri, sărbători și cursuri','tari tara drapel steag capitala populatie limbi moneda sarbatori curs valutar ue eurostat indicatori continente comparatii','noi','tari','mod_tari',''),
+ ('romania','🇷🇴','România deschisă','Patrimoniu, natură, cultură și cifre, pe județe','romania judet judete monumente cetati castele manastiri biserici arheologie parc natural pesteri muzeu teatru scriitori sarbatori curs date deschise','noi','romania','mod_romania',''),
+ ('portaluri','🗂','Portaluri de date','data.gov.ro și data.europa.eu: seturi de date, școli, produse protejate','date deschise open data data.gov.ro data.europa.eu portal seturi statistici institutii scoli gradinite licee produse traditionale protejate DOP IGP eAmbrosia','noi','portaluri','mod_portaluri',''),
+ ('datelive','📊','Date în direct','Electricitate, climă, sport, economie și internet','date deschise statistici grafice electricitate energie curent pret gaz co2 clima temperatura gheata fotbal sah darts hochei economie inflatie somaj pib populatie nasteri internet wikipedia openstreetmap eurostat','noi','datelive','mod_datelive',''),
+ ('energie','🔋','Energie și mediu','Curent, soare, vânt, inundații, mediu','energie electricitate curent solar eolian vant inundatii dunare mediu deseuri reciclare clima','noi','energie','mod_energie',''),
+ ('pamant','🌋','Pământul viu','Vulcani, râuri, maree, gheață și climă, în direct','vulcan vulcani eruptie lava kilauea hawaii japonia camere inundatii rau rauri dunare debit nivel apa maree flux reflux geamanduri ocean tsunami temperatura mare ghetari gheata arctica zapada clima incalzire calitatea apei oxigen ph','noi','pamant','mod_pamant',''),
+ ('viata','🦋','Lumea vie','Specii, sunete de animale și arii protejate','specii animale pasari mamifere reptile amfibieni pesti insecte paianjeni plante ciuperci amenintate iucn romania sunete gbif observatii parc national natural rezervatie arie protejata biodiversitate','noi','viata','mod_viata',''),
+ ('spatiu','🚀','Spațiul','Planete, telescoape, astronauți și Pământul','spatiu cosmos univers nasa planete sistem solar marte luna soare galaxie nebuloasa gaura neagra apollo artemis iss astronaut cosmonaut exoplanete asteroizi comete meteoriti sonde misiuni telescop webb hubble stiri pamant','noi','spatiu','mod_spatiu',''),
+ ('straturi','🧭','Straturi de hartă','Trasee, mare, relief, satelit și hărți vechi puse peste hartă','harta straturi strat topografic topografie trasee drumetie munte ciclism bicicleta cai ferate tren nautic marin mare relief batimetrie adancime satelit aerofoto harti vechi istorice usgs nasa emodnet gebco opentopomap incendii zapada','noi','straturi','mod_straturi',''),
+ ('timp','⏳','Mașina timpului','Fotografii, discuri și ziare de altădată','masina timpului fotografii vechi istorie ziare discuri arhiva trecut','noi','timp','mod_timp',''),
+ ('videoteca','🎞','Videoteca liberă','Filme și clipuri cu licență liberă','video videoteca clip filme documentare natura animale stiinta animatie blender nasa spatiu istorie calatorii tehnica','noi','videoteca','mod_videoteca',''),
+ ('muzica','🎼','Muzică liberă','Clasică, populară, jazz și electronică, cu licență liberă','muzica clasica folclor jazz blues ambient electronica netlabel instrumente relaxare bach mozart colinde','noi','muzica','mod_muzica',''),
+ ('enciclo','📚','Enciclopedia','Azi în istorie, Nobel, dicționar și literatură','enciclopedie istorie azi nobel inventii descoperiri personalitati dictionar wiktionary wikisource poezie basme carte open library','noi','enciclo','mod_enciclo',''),
+ ('invata','🎓','Învață gratuit','Cărți, cursuri și lecții video libere','invata curs cursuri lectii manuale carti scoala universitate video wikibooks wikiversity','noi','invata','mod_invata',''),
+ ('gusturi','🍲','Gusturile lumii','Bucate, produse, piețe și rețete din toată lumea','mancare bucate retete branza paine desert prajitura supa cafea ceai bautura piata magazin produse bere berarie ingrediente alergeni traditional igp dop','noi','gusturi','mod_gusturi',''),
+ ('sport','🏅','Sport','Arene, sport românesc, olimpism, campioni','sport stadion arena fotbal handbal tenis gimnastica olimpiada medalii campioni cluburi fitness piscina','noi','sport','mod_sport',''),
+ ('joaca','🧩','Joacă și învață','Jocuri din date deschise: drapele, capitale, camere, șah, socoteli','joc jocuri quiz chestionar trivia sah puzzle drapel steag capitala tara camera monument animale socoteli matematica copii invata ghiceste','noi','joaca','mod_joaca',''),
+ ('mobil','🚲','Mobilitate în direct','Biciclete, trotinete, trenuri și nave, acum','bicicleta biciclete trotineta trotinete tren trenuri gara plecari vapor nava nave mobilitate statie gbfs ais','noi','mobil','mod_mobil',''),
+ ('pano','🌐','Panorame 360°','Privește în jur, oriunde pe Pământ','panorama 360 tur virtual vizita virtuala vr echirectangular strada oras muzeu castel pestera','noi','panorame','mod_panorame',''),
+ ('biblio','📖','Biblioteca liberă','Cărți, manuale, hărți și ziare vechi','biblioteca carti libere domeniu public wikisource wikibooks manuale poezii basme povesti harti vechi ziare istorice benzi desenate ilustratii','noi','biblioteca','mod_biblioteca',''),
 ]
 def mod_wrap(mid,title,file,names):
     src=open('mods/%s.js'%file,encoding='utf-8').read()
     return ("const S_%s=secCtx(%s,%s);\nconst{%s}=(__S=>{let xL=null;const xT=__S.T,xW=__S.W,onStop=f=>xW.push({destroy:f}),panel=__S.panel,start=()=>{xL=__S.start()},$=i=>i==='xb'?__S.box:document.getElementById(i);\n%s\nreturn{%s}})(S_%s);\n")%(mid,json.dumps(mid),json.dumps(title,ensure_ascii=False),names,src,names,mid)
 J=lambda x:json.dumps(x,ensure_ascii=False)
-mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()
+mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/hub.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()
 for m in MODS:mjs+=mod_wrap(m[0],m[1]+' '+m[2],m[6],m[7]+(','+m[8] if m[8] else ''))
 mjs+=mod_wrap('share','',  'share','qr_show,cast_open,share_css')
 mjs+='const MODSEC=[%s];\n'%','.join('{id:%s,ic:%s,t:%s,kw:%s,fn:%s,S:S_%s}'%(J(m[0]),J(m[1]),J(m[2]),J(m[4]),m[7],m[0]) for m in MODS)
@@ -179,7 +234,7 @@ sz,mz=fara_p(sz),fara_p(mz)
 assert '\\p{' not in sz+mz
 t=t.replace('/*@@SURSE@@*/',sz)
 t=t.replace('/*@@INTERZISE@@*/',mz)
-for g in ['traffic','media','city','places','photos','sky','discover']:
+for g in ['traffic','media','city','places','photos','sky','noi','discover']:
     k='<!--@MODS:%s-->'%g;assert t.count(k)==1,k
     t=t.replace(k,''.join('<details class="sec" id="sec-%s"><summary><span class="ic" aria-hidden="true">%s</span><span class="st"><b role="heading" aria-level="2">%s</b><small>%s</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-%s"></div></div></details>\n'%(m[0],m[1],m[2],m[3],m[0]) for m in MODS if m[5]==g))
 t=t.replace('<script>\nconst RAW','<script id="gz" type="text/plain">'+blob+'</script>\n<script>\nconst RAW')

@@ -81,7 +81,7 @@ export const curataRadio = radio => radio.filter(r => !piratUrl(r[1]) && !interm
 
 /* agenții publice și surse cu licență deschisă din Open Webcam Atlas; serviciile private (ex. cam.krk.ru)
    și cele fără condiții cunoscute de refolosire (camerele de râuri din Japonia) rămân doar cu link */
-const CAM_SURSE = /^(TfL JamCams|Digitraffic Finland|DriveBC|HK Transport Dept|LTA Singapore|Live Traffic NSW|QLDTraffic|NZTA|USGS HIVIS|Vegagerðin|Caltrans|NYC DOT|WSDOT|ODOT TripCheck|Iowa DOT|Florida 511|Georgia 511|UDOT Traffic|Ontario 511|511PA|Idaho 511|AZ 511|NVroads|511 Alberta|511 Louisiana|511 Wisconsin|New England 511|Alaska 511|CTroads|Kyoto Official Tourism|Comunitate)$/;
+const CAM_SURSE = /^(TfL JamCams|Digitraffic Finland|DriveBC|HK Transport Dept|LTA Singapore|Live Traffic NSW|QLDTraffic|NZTA|USGS HIVIS|Vegagerðin|Caltrans|NYC DOT|WSDOT|ODOT TripCheck|Iowa DOT|Florida 511|Georgia 511|UDOT Traffic|Ontario 511|511PA|Idaho 511|AZ 511|NVroads|511 Alberta|511 Louisiana|511 Wisconsin|New England 511|Alaska 511|CTroads|Kyoto Official Tourism|Comunitate|DGT|CITA Luxembourg|MeteoGalicia|MeteoSwiss|Grand Lyon|Loire-Atlantique|FGC Catalunya|Oulu|NOAA NDBC|USGS Volcano Hazards|NOAA GML|GeoNet NZ)$/;
 const GAZDE_PUBLICE = /(\.gov(\.[a-z]{2})?|\.gc\.ca|\.govt\.nz|\.police\.uk|\.madrid\.es|\.tallinn\.ee|\.trafficnz\.info|\.digitraffic\.fi)$/i;
 export const camMedia = (sursa, fel, u) => fel === 'y' || CAM_SURSE.test(sursa) || GAZDE_PUBLICE.test('.' + gazda(u));
 // camere: [nume, lat, lon, țară, categorie, sursă, pagină, fel, imagine]

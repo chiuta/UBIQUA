@@ -17,3 +17,6 @@ for n in channels streams blocklist feeds; do get "https://iptv-org.github.io/ap
 get https://raw.githubusercontent.com/iptv-org/database/master/data/cities.csv src/database/data/cities.csv
 get https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 src/freetv/playlist.m3u8
 get https://raw.githubusercontent.com/jaydenbarnescs-tech/open-webcam-atlas/main/data/cameras.json src/open-webcam-atlas/data/cameras.json
+# camere din date deschise oficiale (licențele: ../NOTICE); sursele care nu răspund se sar
+mkdir -p src/oficiale
+node ../scripts/camere.mjs src/oficiale/camere.json
