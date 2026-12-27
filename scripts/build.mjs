@@ -9,6 +9,7 @@ import {interzis} from './interzise.mjs';
 import {curata, curataRadio, curataCams, verifica, retras} from './surse.mjs';
 import {camere, uneste} from './camere.mjs';
 import {oficiale, adreseTv} from './oficiale.mjs';
+import {youtube} from './youtube.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
@@ -80,7 +81,9 @@ async function tv() {
   // interdicția UE, apoi numai fluxurile dovedit oficiale (restul posturilor rămân doar cu pagina), apoi retragerile
   const lista2 = new Set(freetv.parse(lista).map(e => e.url).concat(read('community/tv.json', []).map(x => x.url), adreseTv(ofc)));
   const pagini = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
-  return curata(verifica(rows.filter(r => !interzis(r[0], r[1], r[3])), r => pagini.get(freetv.key(r[0], r[1])), lista2)).filter(r => !retras(r[3].concat(r[5] || []), r[1] + '|' + r[0], RETRASE));
+  const gata = curata(verifica(rows.filter(r => !interzis(r[0], r[1], r[3])), r => pagini.get(freetv.key(r[0], r[1])), lista2)).filter(r => !retras(r[3].concat(r[5] || []), r[1] + '|' + r[0], RETRASE));
+  youtube(gata, read('community/youtube.json', []), (u, k) => retras(u, k, RETRASE));
+  return gata.sort((a, b) => a[0].toLowerCase() < b[0].toLowerCase() ? -1 : a[0].toLowerCase() > b[0].toLowerCase() ? 1 : 0);
 }
 async function radio() {
   let d;

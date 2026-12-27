@@ -134,6 +134,10 @@ with tempfile.TemporaryDirectory() as d:
     bl=json.load(open(REPO+'/community/retrase.json',encoding='utf-8'))
     json.dump({'cams':cams,'radio':radio,'tv':tv,'pagini':pagini,'lista':sorted(LISTA),'retrase':bl},open(d+'/i.json','w'));import os;os.environ.get('UBQ_DUMP') and json.dump({'tv':tv,'pagini':pagini,'lista':sorted(LISTA)},open(os.environ['UBQ_DUMP'],'w'));subprocess.run(['node',SURSE,d+'/i.json',d+'/i.out'],check=True)
     j=json.load(open(d+'/i.out'));cams,radio,tv=j['cams'],j['radio'],j['tv']
+# canalele YouTube declarate ale posturilor TV (community/youtube.json), pentru cele rămase fără flux
+with tempfile.TemporaryDirectory() as d:
+    json.dump({'tv':tv,'lista':json.load(open(REPO+'/community/youtube.json',encoding='utf-8')),'retrase':bl},open(d+'/y.json','w'));subprocess.run(['node',REPO+'/scripts/youtube.mjs',d+'/y.json',d+'/y.out'],check=True)
+    tv=json.load(open(d+'/y.out'))['tv']
 blob=base64.b64encode(gzip.compress('\n'.join(json.dumps({k:v},ensure_ascii=False,separators=(',',':')) for k,v in (('cams',cams),('radio',radio),('tv',tv))).encode(),9,mtime=0)).decode()
 import datetime
 t=open('tpl2.html').read().replace('__BUILD__',datetime.date.today().isoformat()).replace('__CITIES__',json.dumps(__import__('cities').CITIES,ensure_ascii=False,separators=(',',':'))).replace('__DATA__',json.dumps(open('data.txt').read(),ensure_ascii=False))
