@@ -37,10 +37,20 @@ export async function limited(r, max) {
 }
 export const clean = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 export const r4 = v => v == null || !Number.isFinite(+v) ? null : Math.round(+v * 1e4) / 1e4;
-export async function json(url) {
-  const r = await fetch(url, {headers: {'user-agent': UA}, signal: AbortSignal.timeout(300000)});
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.json();
+// erorile trecătoare (429, 5xx, conexiune întreruptă) se reîncearcă după 5, 20 și 45 s; un 404 sau un termen depășit, nu
+export async function json(url, {tries = 4, wait = 5000} = {}) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, {headers: {'user-agent': UA}, signal: AbortSignal.timeout(300000)});
+      if (r.ok) return await r.json();
+      await r.body?.cancel();
+      throw Object.assign(new Error(`${url}: ${r.status}`), {final: r.status !== 429 && r.status < 500});
+    } catch (e) {
+      if (e.final || e.name === 'TimeoutError' || i >= tries) throw e;
+      console.warn(`${url}: ${e.message.replace(url + ': ', '')}; reîncerc (${i + 1}/${tries})`);
+      await new Promise(ok => setTimeout(ok, wait * i * i));
+    }
+  }
 }
 export function community(list) {
   const out = [], bad = [];

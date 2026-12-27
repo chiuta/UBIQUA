@@ -77,7 +77,7 @@ async function tv() {
 }
 async function radio() {
   let d;
-  for (const h of ['all', 'de1', 'de2', 'fi1']) try { d = await json(`https://${h}.api.radio-browser.info/json/stations?hidebroken=true&limit=200000&order=clickcount&reverse=true`); break; } catch {}
+  for (const h of ['all', 'de1', 'de2', 'fi1']) try { d = await json(`https://${h}.api.radio-browser.info/json/stations?hidebroken=true&limit=200000&order=clickcount&reverse=true`, {tries: 2}); break; } catch {}
   if (!d) throw new Error('radio indisponibil');
   const seen = new Set(), out = [];
   for (const s of d) {
