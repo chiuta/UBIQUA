@@ -14,7 +14,7 @@ export async function suno(file) {
     noi.forEach(l => lists.set(l.id, l));
     if (!noi.length) break;
   }
-  const out = [];
+  const out = [], versuri = {};
   for (const l of lists.values()) {
     const songs = [], seen = new Set();
     for (let p = 1; p < 30; p++) {
@@ -23,7 +23,10 @@ export async function suno(file) {
       for (const {clip: c} of j.playlist_clips || []) {
         if (!c || seen.has(c.id)) continue;
         seen.add(c.id); n++;
-        if (c.is_public && !c.is_trashed && c.handle === PROFIL) songs.push([c.id, String(c.title || 'fără titlu').slice(0, 120), Math.round(c.metadata?.duration || 0)]);
+        if (!(c.is_public && !c.is_trashed && c.handle === PROFIL)) continue;
+        songs.push([c.id, String(c.title || 'fără titlu').slice(0, 120), Math.round(c.metadata?.duration || 0)]);
+        const v = String((!c.metadata?.make_instrumental && c.metadata?.prompt) || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').trim();
+        if (v) versuri[c.id] = v.slice(0, 6000);
       }
       if (!n) break;
       await new Promise(x => setTimeout(x, 300));
@@ -33,6 +36,7 @@ export async function suno(file) {
   if (!out.length) throw new Error('Suno: niciun playlist');
   mkdirSync(dirname(file), {recursive: true});
   writeFileSync(file, JSON.stringify(out));
+  writeFileSync(file.replace(/\.json$/, '-versuri.json'), JSON.stringify(versuri));
   return out;
 }
 

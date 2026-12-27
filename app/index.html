@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GBCYLBAssC9/V/RL9Hh2I+c83i+CuL6y5EEhDA4peNo=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="79"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QcsVTlst0Zh6+XNNqqbCVNMaHck7PWU2sZuZaWbhr0s=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="80"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -22000,64 +22000,197 @@ const { mod_ecoul } = ((__S) => {
     xL2 = __S.start();
   }, $2 = (i) => i === "xb" ? __S.box : document.getElementById(i);
   const ecoul_PROFIL = "https://suno.com/@echo_of_the_strings";
+  const ecoul_CSS = ".ec-scena{position:relative;background:#07071a;color:#fff;border-radius:12px;overflow:hidden;margin:8px 0}\n.ec-scena canvas{position:absolute;left:0;top:0;width:100%;height:100%}\n.ec-versuri{position:relative;height:260px;overflow:auto;padding:14px;white-space:pre-line;text-align:center;line-height:1.6;font-size:1.1rem;text-shadow:0 0 6px #000,0 0 3px #000}\n.ec-scena:fullscreen .ec-versuri{height:100%;box-sizing:border-box;font-size:1.8rem;padding:8vh 8vw}\n.ec-lista button{width:100%;text-align:left;margin:2px 0}.ec-lista button[aria-pressed=true]{border-width:2px;border-color:#e5484d;font-weight:700}";
+  const ecoul_cheie = (s) => String(s).replace(/\.[a-z0-9]{2,4}$/i, "").replace(/\s*\(\d+\)$/, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
   function mod_ecoul2() {
     start2();
+    if (!document.getElementById("eccss")) document.head.append(el("style", { id: "eccss", textContent: ecoul_CSS }));
     const box = el("div", {}, P("se încarcă…"));
     panel2("🎼 Ecoul Stringurilor", box);
-    const load = () => __async(null, null, function* () {
-      let l;
-      for (const u of ["date/suno.json", "https://ubiqua.fediverse.ro/date/suno.json"]) try {
+    const get = (f) => __async(null, null, function* () {
+      for (const u of ["date/" + f, "https://ubiqua.fediverse.ro/date/" + f]) try {
         const r = yield fetch(u, { signal: AbortSignal.timeout(2e4) });
-        if (r.ok) {
-          l = yield r.json();
-          break;
-        }
+        if (r.ok) return yield r.json();
       } catch (e) {
       }
+      return null;
+    });
+    const load = () => __async(null, null, function* () {
+      const l = yield get("suno.json");
       if (!l || !l.length) {
         box.replaceChildren(P("Lista nu s-a putut încărca."), B("↻ Încearcă din nou", load), el("a", { className: "btn", textContent: "🌐 Deschide pe Suno", href: ecoul_PROFIL, target: "_blank", rel: "noopener noreferrer" }));
         return;
       }
-      let list2 = l[0], cur2 = -1;
-      const sel2 = el("select", {}), player = el("div"), now = el("p", { role: "status" }), songs = el("ol");
+      const versuri = (yield get("suno-versuri.json")) || {}, mele = /* @__PURE__ */ new Map();
+      let list2 = l[0], cur2 = -1, auto = true, fx = !(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches), t0 = 0, rest = 0, pauza = false, AC = null, AN = null, raf = 0;
+      const sel2 = el("select", {}), player = el("div"), now = el("p", { role: "status" }), timp = el("small"), songs = el("ol", { className: "ec-lista" }), cv = el("canvas"), vers = el("div", { className: "ec-versuri", tabIndex: 0 }), scena = el("div", { className: "ec-scena" }, cv, vers), audio = el("audio", { controls: true });
       sel2.setAttribute("aria-label", "Playlist");
+      audio.style.width = "100%";
       l.forEach((p, i) => sel2.append(el("option", { value: i, textContent: p.n + " (" + p.songs.length + ")" })));
+      const mmss = (n) => Math.floor(n / 60) + ":" + ("0" + Math.floor(n % 60)).slice(-2);
       const play2 = (i) => {
         const n = list2.songs.length;
         cur2 = (i % n + n) % n;
-        const s = list2.songs[cur2];
+        const s = list2.songs[cur2], f = mele.get(ecoul_cheie(s[1]));
         const a = document.getElementById("au");
         if (a && !a.paused) a.pause();
-        const f = el("iframe", { src: "https://suno.com/embed/" + encodeURIComponent(s[0]), title: s[1], allow: "autoplay; encrypted-media; fullscreen" });
-        f.style.cssText = "width:100%;height:240px;border:0;border-radius:10px";
-        player.replaceChildren(f);
+        audio.pause();
+        t0 = Date.now();
+        rest = 0;
+        pauza = false;
+        bp.textContent = "⏸ Oprește cronometrul";
+        if (f) {
+          if (audio.dataset.u) URL.revokeObjectURL(audio.dataset.u);
+          audio.src = audio.dataset.u = URL.createObjectURL(f);
+          player.replaceChildren(audio);
+          spectru();
+          audio.play().catch(() => {
+          });
+        } else {
+          const fr = el("iframe", { src: "https://suno.com/embed/" + encodeURIComponent(s[0]) + "?autoplay=1", title: s[1], allow: "autoplay; encrypted-media; fullscreen" });
+          fr.style.cssText = "width:100%;height:240px;border:0;border-radius:10px";
+          player.replaceChildren(fr);
+        }
         now.textContent = cur2 + 1 + "/" + n + " · " + s[1];
+        vers.textContent = versuri[s[0]] || "(piesă fără versuri publice)";
+        vers.scrollTop = 0;
         [...songs.querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-pressed", k === cur2));
+        if ("mediaSession" in navigator && window.MediaMetadata) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: s[1], artist: "Ecoul Stringurilor", album: list2.n });
+          try {
+            navigator.mediaSession.setActionHandler("nexttrack", () => play2(cur2 + 1));
+            navigator.mediaSession.setActionHandler("previoustrack", () => play2(cur2 - 1));
+          } catch (e) {
+          }
+        }
       };
-      const draw2 = () => {
+      const spectru = () => {
+        try {
+          if (!AC) {
+            const C = window.AudioContext || window.webkitAudioContext;
+            AC = new C();
+            AN = AC.createAnalyser();
+            AN.fftSize = 256;
+            AC.createMediaElementSource(audio).connect(AN);
+            AN.connect(AC.destination);
+          }
+          AC.resume();
+        } catch (e) {
+          AN = null;
+        }
+      };
+      audio.onended = () => {
+        if (auto) play2(cur2 + 1);
+      };
+      const tick = () => {
+        if (cur2 < 0) return;
+        const s = list2.songs[cur2], local = player.contains(audio), trec = local ? audio.currentTime : pauza ? rest : rest + (Date.now() - t0) / 1e3, dur = local && audio.duration ? audio.duration : s[2];
+        timp.textContent = dur ? mmss(Math.min(trec, dur)) + " / " + mmss(dur) + (auto ? " · apoi piesa următoare" : "") : "";
+        const h = vers.scrollHeight - vers.clientHeight;
+        if (h > 0 && dur && !vers.matches(":hover")) vers.scrollTop = h * Math.max(0, Math.min(1, (trec / dur - 0.08) / 0.84));
+        if (!local && auto && !pauza && s[2] && trec > s[2] + 4) play2(cur2 + 1);
+      };
+      const bins = new Uint8Array(128), stele = Array.from({ length: 90 }, (_, i) => ({ a: i * 2.39996, r: Math.sqrt((i + 1) / 90), v: 0.02 + i % 7 * 6e-3 }));
+      const draw2 = (ms) => {
+        if (!box.isConnected) {
+          cancelAnimationFrame(raf);
+          return;
+        }
+        raf = requestAnimationFrame(draw2);
+        const w = cv.clientWidth, h = cv.clientHeight;
+        if (!w || document.hidden) return;
+        if (cv.width !== w || cv.height !== h) {
+          cv.width = w;
+          cv.height = h;
+        }
+        const g = cv.getContext("2d");
+        g.fillStyle = "rgba(7,7,26,.28)";
+        g.fillRect(0, 0, w, h);
+        if (!fx || cur2 < 0) return;
+        const t = ms / 1e3, real = AN && player.contains(audio) && !audio.paused;
+        if (real) AN.getByteFrequencyData(bins);
+        const nivel = (k) => real ? bins[k % 96] / 255 : 0.45 + 0.25 * Math.sin(t * (0.6 + k % 5 * 0.13) + k), R = Math.min(w, h) * 0.48, hue = (cur2 * 47 + t * 6) % 360;
+        for (const [i, s] of stele.entries()) {
+          const n = nivel(i), a = s.a + t * s.v, r = s.r * Math.max(w, h) * 0.55 * (1 + n * 0.15);
+          g.fillStyle = "hsla(" + (hue + i * 2) % 360 + ",90%,70%," + (0.25 + n * 0.5) + ")";
+          g.beginPath();
+          g.arc(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, 1 + n * 3, 0, 7);
+          g.fill();
+        }
+        g.lineWidth = 2;
+        for (let k = 0; k < 4; k++) {
+          g.strokeStyle = "hsla(" + (hue + k * 40) % 360 + ",85%,60%,.55)";
+          g.beginPath();
+          for (let j = 0; j <= 72; j++) {
+            const a = j / 72 * 6.2832, n = nivel(k * 24 + (j % 72 < 36 ? j % 72 : 72 - j % 72)), r = R * (0.3 + k * 0.18) * (1 + n * 0.22 * Math.sin(a * (3 + k) + t * (k % 2 ? -0.7 : 0.7)));
+            g[j ? "lineTo" : "moveTo"](w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r);
+          }
+          g.stroke();
+        }
+      };
+      const list_ = () => {
         cur2 = -1;
+        audio.pause();
         player.replaceChildren();
         now.textContent = "";
-        songs.replaceChildren(...list2.songs.map((s, i) => {
-          const b = B(s[1] + (s[2] ? " · " + Math.floor(s[2] / 60) + ":" + ("0" + s[2] % 60).slice(-2) : ""), () => play2(i));
-          b.style.cssText = "width:100%;text-align:left;margin:2px 0";
-          return el("li", {}, b);
-        }));
+        timp.textContent = "";
+        vers.textContent = "Alege o piesă.";
+        songs.replaceChildren(...list2.songs.map((s, i) => el("li", {}, B((mele.has(ecoul_cheie(s[1])) ? "💾 " : "") + s[1] + (s[2] ? " · " + mmss(s[2]) : ""), () => play2(i)))));
       };
       sel2.onchange = () => {
         list2 = l[sel2.value];
-        draw2();
+        list_();
+      };
+      const bp = B("⏸ Oprește cronometrul", () => {
+        if (cur2 < 0) return;
+        if (pauza) {
+          t0 = Date.now();
+          pauza = false;
+          bp.textContent = "⏸ Oprește cronometrul";
+        } else {
+          rest += (Date.now() - t0) / 1e3;
+          pauza = true;
+          bp.textContent = "▶ Reia cronometrul";
+        }
+      });
+      const ba = B("🔁 Trecere automată: da", () => {
+        auto = !auto;
+        ba.textContent = "🔁 Trecere automată: " + (auto ? "da" : "nu");
+      }), bf = B("✨ Efecte: " + (fx ? "da" : "nu"), () => {
+        fx = !fx;
+        bf.textContent = "✨ Efecte: " + (fx ? "da" : "nu");
+      }), bs = B("⛶ Versuri pe tot ecranul", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (scena.requestFullscreen) scena.requestFullscreen().catch(() => {
+        });
+      });
+      const fisiere = el("input", { type: "file", accept: "audio/*", multiple: true });
+      fisiere.onchange = () => {
+        for (const f of fisiere.files) mele.set(ecoul_cheie(f.name), f);
+        list_();
       };
       box.replaceChildren(
-        P("Muzica mea, compusă cu ajutorul AI. Alege un playlist și o piesă; redarea are loc în playerul Suno."),
+        P("Muzica mea, compusă cu ajutorul AI. Alege o piesă; apoi urmează automat celelalte."),
         el("div", { className: "bar" }, sel2),
-        el("div", { className: "bar" }, B("⏮ Anterioara", () => play2(cur2 < 0 ? 0 : cur2 - 1)), B("⏭ Următoarea", () => play2(cur2 + 1))),
+        el("div", { className: "bar" }, B("⏮ Anterioara", () => play2(cur2 < 0 ? 0 : cur2 - 1)), B("⏭ Următoarea", () => play2(cur2 + 1)), ba, bp, bf, bs),
         now,
         player,
+        timp,
+        scena,
+        el("details", {}, el("summary", { textContent: "💾 Redare cu fișierele mele (efecte pe ritm)" }), P("Alege fișierele audio descărcate de pe Suno (numele ca titlul piesei). Rămân pe dispozitiv. Trecerea la următoarea și efectele urmează atunci sunetul real."), fisiere),
         songs,
         el("a", { className: "btn", textContent: "🌐 Profilul pe Suno", href: ecoul_PROFIL, target: "_blank", rel: "noopener noreferrer" })
       );
-      draw2();
+      list_();
+      const iv = setInterval(() => {
+        if (!box.isConnected) {
+          clearInterval(iv);
+          audio.pause();
+          return;
+        }
+        tick();
+      }, 1e3);
+      raf = requestAnimationFrame(draw2);
     });
     load();
   }
