@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Generează ubiqua.html. SPDX-License-Identifier: Apache-2.0"""
+import sys;sys.path.insert(0,'.')
+import json,re,gzip,base64,os
+# depozitul (pentru regulile și listele comune cu robotul zilnic) e cu un nivel mai sus de acest folder
+REPO=os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+S='src/';L=lambda f:json.load(open(S+f))
+ok=lambda u:u if isinstance(u,str) and re.match(r'https?://[^\s"<>]+$',u) else ''
+clean=lambda s,n=80:re.sub(r'\s+',' ',s or '').strip()[:n]
+r5=lambda v:None if v is None else round(float(v),4)
+radio=[];seen=set()
+# la popularitate egală, după nume: ordinea nu depinde de cum sosesc datele și se comprimă mai bine
+for s in sorted(L('radio.json'),key=lambda s:(-s['clickcount'],s['name'])):
+    u=ok(s['url_resolved'])
+    if not u or u in seen or not clean(s['name']):continue
+    seen.add(u);radio.append([clean(s['name']),u,s['countrycode'],r5(s['geo_lat']),r5(s['geo_long']),','.join(s['tags'].split(',')[:3])[:50],s['hls'],(s.get('language') or '').split(',')[0].strip().lower()[:30]])
+blocked={x['channel'] for x in L('blocklist.json')};urls={};L_streams=L('streams.json')
+for s in L('streams.json'):
+    if s.get('channel') and ok(s['url']) and not s.get('referrer') and not s.get('user_agent'):urls.setdefault(s['channel'],[]).append(s['url'])
+lg={}
+for f in L('feeds.json'):
+    if f.get('languages') and (f['is_main'] or f['channel'] not in lg):lg[f['channel']]=','.join(f['languages'][:3])
+# SUA: fiecare post local (feed) apare separat, nu doar patru adrese pentru toată rețeaua
+HOU=re.compile(r'Houston|\b(KTRK|KRIV|KHOU|KPRC|KIAH|KUHT|KTXH|KXLN|KTMD)\b')
+area={(f['channel'],f['id']):(f.get('broadcast_area') or [],f.get('is_main')) for f in L('feeds.json')}
+CN={l.split(',')[2]:l.split(',')[3] for l in open('src/database/data/cities.csv',encoding='utf-8').read().split('\n')[1:] if l}
+def tags(cid,fids):
+    t=[]
+    for f in fids:
+        a=area.get((cid,f),([],0))[0]
+        ct=[x[3:] for x in a if x.startswith('ct/')]
+        if len(a)<=3:t+=['@'+CN[x] for x in ct if x in CN]
+    return sorted(set(t))[:3]
+by_feed={}
+for s in L_streams:by_feed.setdefault(s.get('channel'),set()).add(s.get('feed'))
+rows=[]
+for c in L('channels.json'):
+    if c['is_nsfw'] or c.get('closed') or c['id'] in blocked or 'xxx' in c['categories'] or c['id'] not in urls:continue
+    cc='GB' if c['country']=='UK' else c['country']
+    if cc!='US':rows.append([c['name'],cc,c['categories']+tags(c['id'],{s.get('feed') for s in L_streams if s.get('channel')==c['id']} if False else by_feed.get(c['id'],())),urls[c['id']][:12],lg.get(c['id'],'')]);continue
+    g={}
+    for s in L_streams:
+        if s.get('channel')==c['id'] and ok(s['url']) and not s.get('referrer') and not s.get('user_agent'):g.setdefault(s.get('feed') or '',[]).append(s)
+    for fid,l in g.items():
+        ar,main=area.get((c['id'],fid),([],True));name=c['name'] if main or len(g)==1 else clean(l[0].get('title')) or c['name'];cats=c['categories']
+        if HOU.search(name+' '+str(l[0].get('title'))) or ar==['ct/USHOU']:
+            cats=cats+['Houston']
+            if 'Houston' not in name:name+=' · Houston'
+        rows.append([name,cc,cats+tags(c['id'],[fid]),[s['url'] for s in l][:12],lg.get(c['id'],'')])
+# Free-TV/IPTV (numai canale gratuite oficiale), aceeași regulă ca scripts/freetv.mjs din depozit
+import unicodedata
+def fk(n,cc):
+    k=''.join(ch for ch in unicodedata.normalize('NFKD',n) if not unicodedata.combining(ch)).lower()
+    return cc+'|'+re.sub(r'(fhd|uhd|hd|sd)$','',re.sub(r'[^\w]|_','',k))
+SKIP=re.compile(r'(^|\.)(youtube\.com|youtu\.be|twitch\.tv|dailymotion\.com|facebook\.com|pluto\.tv|mjh\.nz|jmp2\.uk|mxnticek\.eu|mcquack\.net|tvpass\.org|moveonjoy\.com)$',re.I)
+from urllib.parse import urlsplit
+gone={fk(c['name'],'GB' if c['country']=='UK' else c['country']) for c in L('channels.json') if c['id'] in blocked}
+LISTA=set();byk={fk(r[0],r[1]):r for r in rows};meta=None;hdr=False;added=extended=0
+LIVE=re.compile(r'https://(www\.)?(youtube\.com|youtu\.be|twitch\.tv|dailymotion\.com)/',re.I);oficial={}
+web={fk(c['name'],'GB' if c['country']=='UK' else c['country']):c['website'] for c in L('channels.json') if ok(c.get('website'))}
+for line in open(S+'freetv/playlist.m3u8',encoding='utf-8').read().split('\n'):
+    line=line.strip()
+    if line.startswith('#EXTINF'):
+        at=lambda k:(re.search(k+'="([^"]*)"',line) or [None,''])[1]
+        cc=at('tvg-country').upper();cc='GB' if cc=='UK' else cc
+        meta=(clean(at('tvg-name') or line.split(',')[-1]),cc if re.match('[A-Z]{2}$',cc) else '','Ⓖ' in line);hdr=False
+    elif line.startswith(('#EXTVLCOPT','#KODIPROP')):hdr=True
+    elif line and not line.startswith('#'):
+        u=ok(line)
+        if meta and u and meta[0] and meta[1] and LIVE.match(u):oficial.setdefault(fk(meta[0],meta[1]),u)
+        if meta and u and meta[0] and meta[1] and not hdr:
+            h=urlsplit(u).hostname or ''
+            if not re.match(r'[\d.]+$|.*:',h) and not SKIP.search(h):
+                LISTA.add(u)
+                k=fk(meta[0],meta[1]);r=byk.get(k)
+                if k not in gone:
+                    if r:
+                        if u not in r[3]:r[3]=([*r[3],u] if meta[2] else [u,*r[3]])[:12];extended+=1
+                    else:
+                        r=[meta[0],meta[1],[],[u],''];rows.append(r);byk[k]=r;added+=1
+        meta=None
+print('Free-TV:',added,'noi,',extended,'completate')
+# fluxuri oficiale verificate manual (community/tv.json), puse primele
+for x in json.load(open(REPO+'/community/tv.json',encoding='utf-8')):
+    r=byk.get(fk(x['name'],x['country']))
+    if ok(x['url']):LISTA.add(x['url'])
+    if r and ok(x['url']):r[3]=[x['url'],*[u for u in r[3] if u!=x['url']]][:12]
+for r in rows:
+    k=fk(r[0],r[1]);w=oficial.get(k) or web.get(k,'')
+    r[5:]=[w if len(w)<=200 else '']
+tv=sorted(rows,key=lambda x:x[0].lower())
+cams=[]
+for c in L('open-webcam-atlas/data/cameras.json'):
+    if c['src']=='Windy Webcams':continue
+    if c['stream']:k,m='h',ok(c['stream'])
+    elif c['video']:k,m='v',ok(c['video'])
+    elif c['embed'] and 'youtube' in c['embed']:k,m='y',ok(c['embed'])
+    elif c['img'] and re.search(r'\.(jpe?g|png)(\?|$)|/map/Cctv/',c['img'],re.I):k,m='i',ok(c['img'])
+    else:k,m='',''
+    page=ok(c['url']) or ok(c['embed'])
+    if page or m:cams.append([clean(c['name']),r5(c['lat']),r5(c['lon']),c.get('country') or '',c['cat'],c['src'],page,k if m else '',m])
+# țara lipsă se deduce cu aceleași reguli ca în catalogul zilnic (scripts/tari.mjs din depozit)
+import subprocess,tempfile,os
+TARI=REPO+'/scripts/tari.mjs'
+with tempfile.TemporaryDirectory() as d:
+    json.dump(cams,open(d+'/c.json','w'));subprocess.run(['node',TARI,'cams',d+'/c.json',d+'/c.out'],check=True)
+    for row,cc in zip(cams,json.load(open(d+'/c.out'))):row[3]=cc
+    subprocess.run(['node',TARI,'radio',os.path.abspath(S+'radio.json'),d+'/r.out'],check=True)
+    m=json.load(open(d+'/r.out'))
+    for row in radio:
+        if not re.match('[A-Z]{2}$',row[2] or ''):row[2]=m.get(row[1],'')
+INTERZISE=REPO+'/scripts/interzise.mjs'
+with tempfile.TemporaryDirectory() as d:
+    json.dump({'radio':radio,'tv':tv},open(d+'/i.json','w'));subprocess.run(['node',INTERZISE,d+'/i.json',d+'/i.out'],check=True)
+    j=json.load(open(d+'/i.out'));radio,tv=j['radio'],j['tv']
+# surse neautorizate scoase și adrese http încercate prin https (scripts/surse.mjs)
+SURSE=REPO+'/scripts/surse.mjs'
+with tempfile.TemporaryDirectory() as d:
+    pagini={r[1]+'|'+r[0]:web.get(fk(r[0],r[1]),'') for r in tv}
+    bl=json.load(open(REPO+'/community/retrase.json',encoding='utf-8'))
+    json.dump({'cams':cams,'radio':radio,'tv':tv,'pagini':pagini,'lista':sorted(LISTA),'retrase':bl},open(d+'/i.json','w'));import os;os.environ.get('UBQ_DUMP') and json.dump({'tv':tv,'pagini':pagini,'lista':sorted(LISTA)},open(os.environ['UBQ_DUMP'],'w'));subprocess.run(['node',SURSE,d+'/i.json',d+'/i.out'],check=True)
+    j=json.load(open(d+'/i.out'));cams,radio,tv=j['cams'],j['radio'],j['tv']
+blob=base64.b64encode(gzip.compress('\n'.join(json.dumps({k:v},ensure_ascii=False,separators=(',',':')) for k,v in (('cams',cams),('radio',radio),('tv',tv))).encode(),9,mtime=0)).decode()
+import datetime
+t=open('tpl2.html').read().replace('__BUILD__',datetime.date.today().isoformat()).replace('__CITIES__',json.dumps(__import__('cities').CITIES,ensure_ascii=False,separators=(',',':'))).replace('__DATA__',json.dumps(open('data.txt').read(),ensure_ascii=False))
+# modulele: fiecare fișier din mods/ devine o închidere cu panoul, temporizatoarele și stratul ei, în secțiunea ei
+MODS=[ # id, icon, titlu, subtitlu, cuvinte de căutare, locul în pagină, fișier, funcția secțiunii, alte nume exportate
+ ('news','📰','Ziare din lume','Titluri, articole libere și ziare pe țări','ziar stiri presa news jurnal','media','news','mod_news',''),
+ ('science','🔬','Știință deschisă','Cercetare open-access, explicată simplu','stiinta cercetare articol studiu open access eli5','media','science','mod_science',''),
+ ('reader','📖','Cititor','Citește ca pe un e-reader','kindle articole text ebook','media','reader','mod_reader','reader_open,reader_blocks,reader_library,reader_positions,reader_keep,reader_guess'),
+ ('transit','🚏','Transport public','Stații și plecări din apropiere','autobuz tramvai metrou tren orar','traffic','transit','mod_transit',''),
+ ('parking','🅿️','Parcări și benzinării','Cele mai apropiate, cu traseu','parcare benzinarie incarcare masina','traffic','near','mod_parking',''),
+ ('near','🧭','În apropiere','Farmacii, spitale, bancomate, apă','farmacie spital bancomat toaleta magazin posta politie','traffic','near','mod_near',''),
+ ('sos','🆘','SOS','Numere de urgență și poziția ta','112 911 urgenta ambulanta pompieri politie','traffic','sos','mod_sos',''),
+ ('ptlive','📡','Live pe PeerTube','Transmisiuni de pe instanțe alese','peertube live fediverse transmisiune direct','media','ptlive','mod_ptlive',''),
+ ('podcasts','🎙','Podcasturi','Topuri și căutare','podcast','media','podcasts','mod_podcasts',''),
+ ('books','📚','Cărți libere','Cărți audio și text din domeniul public','carte audio librivox gutenberg','media','books','mod_books',''),
+ ('pdomain','⚖','Domeniu public','Cărți, filme, muzică și imagini libere','domeniu public cc0 wikisource gutenberg carte film muzica imagine','media','pdomain','mod_pdomain',''),
+ ('arhive','📼','Arhive TV publice','Arhive libere și legături oficiale pe țări','arhiva arhive tv publica ard zdf arte nasa open beelden eso documentar','media','arhive','mod_arhive',''),
+ ('autosub','💬','Subtitrare automată','Află limba vorbită și scrie ce se spune','subtitrare subtitrari limba vorbita whisper transcriere traducere','media','autosub','mod_autosub','autosub_run,autosub_why'),
+ ('alarm','⏰','Radio deșteptător','Trezire cu postul preferat','alarma ceas desteptator','media','clock','mod_alarm','alarm_boot,alarm_busy'),
+ ('guide','🧳','Ghidul locului','Ce să știi despre loc','wikivoyage ghid turistic','city','guide','mod_guide',''),
+ ('worldclock','🕰','Ora în lume','Fusuri orare și ora bună de apel','fus orar apel','city','clock','mod_worldclock',''),
+ ('sounds','🔔','Sunetele locului','Înregistrări de teren din apropiere','sunet sunete audio aporee peisaj sonor field recording','places','sounds','mod_sounds',''),
+ ('themes','🧭','Hărți tematice','Apă, toalete, bănci și altele lângă tine','harta mapcomplete openstreetmap apa toaleta banca comaps','places','themes','mod_themes',''),
+ ('unesco','🏛','Patrimoniul Mondial UNESCO','Situri din jur și pe țări','unesco patrimoniu monument','places','unesco','mod_unesco',''),
+ ('nature','🌿','Natură în jur','Plante și animale observate aproape','inaturalist animale plante','places','nature','mod_nature',''),
+ ('art','🖼','Muzee și artă','Capodopere pe tot ecranul','muzeu pictura galerie','photos','art','mod_art',''),
+ ('air','💨','Aerul în jur','Particule măsurate de senzorii voluntarilor','aer poluare pm2.5 pm10 sensor community calitate','sky','air','mod_air',''),
+ ('radar','🌧','Radar de precipitații','Ploaie animată pe hartă','radar ploaie ninsoare meteo','sky','radar','mod_radar',''),
+ ('alerts','🚨','Alerte de urgență','Dezastre și vreme severă','alerta cutremur furtuna inundatie','sky','alerts','mod_alerts',''),
+ ('health','🌼','Polen și UV','Indicele UV și polenul','uv polen alergie','sky','health','mod_health',''),
+ ('sea','🌊','Starea mării și maree','Valuri și temperatura mării','mare valuri maree plaja','sky','sea','mod_sea',''),
+ ('skyev','🔭','Cerul deasupra ta','Treceri ISS, eclipse, meteori','iss eclipsa meteori','sky','skyev','mod_skyev','skyev_boot'),
+ ('launches','🚀','Lansări spațiale','Rachete în următoarele zile','racheta lansare spatiu','sky','launches','mod_launches',''),
+ ('kids','🧸','Colțul copiilor','Ecran separat, cu PIN','copii pin','discover','kids','mod_kids','kids_boot,kids_cover'),
+ ('mine','⭐','Ale mele','','favorite recente export import','','mine','mod_mine','mine_note,mine_show,mine_tv,mine_cine'),
+]
+def mod_wrap(mid,title,file,names):
+    src=open('mods/%s.js'%file,encoding='utf-8').read()
+    return ("const S_%s=secCtx(%s,%s);\nconst{%s}=(__S=>{let xL=null;const xT=__S.T,xW=__S.W,onStop=f=>xW.push({destroy:f}),panel=__S.panel,start=()=>{xL=__S.start()},$=i=>i==='xb'?__S.box:document.getElementById(i);\n%s\nreturn{%s}})(S_%s);\n")%(mid,json.dumps(mid),json.dumps(title,ensure_ascii=False),names,src,names,mid)
+J=lambda x:json.dumps(x,ensure_ascii=False)
+mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()
+for m in MODS:mjs+=mod_wrap(m[0],m[1]+' '+m[2],m[6],m[7]+(','+m[8] if m[8] else ''))
+mjs+=mod_wrap('share','',  'share','qr_show,cast_open,share_css')
+mjs+='const MODSEC=[%s];\n'%','.join('{id:%s,ic:%s,t:%s,kw:%s,fn:%s,S:S_%s}'%(J(m[0]),J(m[1]),J(m[2]),J(m[4]),m[7],m[0]) for m in MODS)
+assert t.count('/*@@MODS@@*/')==1
+t=t.replace('/*@@MODS@@*/',mjs)
+# aceeași regulă de posturi interzise, inclusă în aplicație
+mz=open(INTERZISE,encoding='utf-8').read().split('\n// folosire din alt limbaj')[0].replace('export const ','const ').replace('export function ','function ')
+assert t.count('/*@@INTERZISE@@*/')==1
+# televizoarele vechi (Chrome < 64) nu au \p{…} în expresii regulate: în copia din aplicație, clase explicite (latin, grec, chirilic)
+LET=r'a-z\u00aa\u00b5\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af\u0370-\u03ff\u0400-\u052f\u1e00-\u1fff'
+fara_p=lambda x:x.replace(r'\p{L}',LET).replace(r'\p{N}','0-9')
+sz=open(SURSE,encoding='utf-8').read().split('\n// folosire din alt limbaj')[0].replace('export const ','const ').replace('export function ','function ')
+sz=re.sub(r"(?m)^import \{[^}]*\} from '\./interzise\.mjs';\n",'',sz)  # în aplicație, regulile din interzise.mjs sunt incluse alături
+assert t.count('/*@@SURSE@@*/')==1
+sz,mz=fara_p(sz),fara_p(mz)
+assert '\\p{' not in sz+mz
+t=t.replace('/*@@SURSE@@*/',sz)
+t=t.replace('/*@@INTERZISE@@*/',mz)
+for g in ['traffic','media','city','places','photos','sky','discover']:
+    k='<!--@MODS:%s-->'%g;assert t.count(k)==1,k
+    t=t.replace(k,''.join('<details class="sec" id="sec-%s"><summary><span class="ic" aria-hidden="true">%s</span><span class="st"><b role="heading" aria-level="2">%s</b><small>%s</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-%s"></div></div></details>\n'%(m[0],m[1],m[2],m[3],m[0]) for m in MODS if m[5]==g))
+t=t.replace('<script>\nconst RAW','<script id="gz" type="text/plain">'+blob+'</script>\n<script>\nconst RAW')
+open('ubiqua.html','w').write(t)
+print(len(radio),len(tv),len(cams))
+
+# CSP: un singur script propriu (după hash) + bibliotecile cu integritate
+import hashlib,base64
+h=open('ubiqua.html',encoding='utf-8').read()
+code=h[h.index('<script>\nconst RAW')+8:h.rindex('</script></body>')]
+# browserele de televizor vechi (Chrome 56–79) nu înțeleg sintaxa nouă: o coborâm și adăugăm completările
+import subprocess
+ES=lambda src,*a:subprocess.run(['node_modules/.bin/esbuild','--target=chrome53','--charset=utf8','--log-level=warning',*a],input=src,capture_output=True,text=True,check=True)
+r=ES(code); print(r.stderr[:3000])
+new='\n'+open('poly_names.js',encoding='utf-8').read()+open('poly.js',encoding='utf-8').read()+r.stdout+"\ndocument.documentElement.classList.add('ubok');\n"
+h=h.replace(code,new,1); code=new
+a=h.index('<style>')+7; z=h.index('</style>',a); css=ES(h[a:z],'--loader=css').stdout
+# Chrome 57–65 (Samsung 2018–2019) cunoaște numai grid-gap: îl punem înaintea lui gap
+css=re.sub(r'(?<![\w-])((?:row-|column-)?gap): ([^;{}]+);',r'grid-\1: \2; \1: \2;',css)
+h=h[:a]+css+h[z:]
+# numai bibliotecile folosite, cu versiunea fixată (nu orice pachet de pe jsDelivr); onnxruntime-web e adusă de transformers.js, la rulare
+NPM='https://cdn.jsdelivr.net/npm/'
+urls=set(re.findall(r'https://cdn\.jsdelivr\.net/npm/[^\'"\s`)<>;]+',h))
+pref=lambda u:re.match(re.escape(NPM)+r'(?:@[\w.-]+/)?[\w.-]+@[\w.-]+/',u)
+assert all(pref(u) for u in urls),('bibliotecă fără versiune fixată',[u for u in urls if not pref(u)])
+ORT=NPM+'onnxruntime-web@1.31.0-dev.20260914-8d85527a0/'
+assert any(u.startswith(NPM+'@huggingface/transformers@4.3.2/') for u in urls),'transformers.js schimbat: actualizează și ORT (versiunea onnxruntime-web pe care o cere)'
+js_src=' '.join(sorted({pref(u).group() for u in urls if not u.endswith('.css')}|{ORT}))
+css_src=' '.join(sorted({pref(u).group() for u in urls if u.endswith('.css')}))
+csp=("default-src 'none'; script-src 'sha256-%s' %s 'wasm-unsafe-eval'; style-src 'unsafe-inline' %s; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"%(base64.b64encode(hashlib.sha256(code.encode()).digest()).decode(),js_src,css_src))
+h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="%s">'%csp,1)
+open('ubiqua.html','w',encoding='utf-8').write(h)

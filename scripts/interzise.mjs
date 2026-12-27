@@ -9,10 +9,17 @@ const BANNED_ANY = /^(rtd?|rt (arabic|balkan|de|deutsch|france|documentary|doc|e
 // nume care în alte țări pot însemna altceva (ex. NTV în Turcia): se aplică numai posturilor din Rusia sau fără țară
 const BANNED_RU = /^(channel one|первый канал|ntv|нтв|ren ?tv|рен ?тв|russia[ -]?(1|24)|россия[ -]?(1|24)|rtr[ -]?planeta|ртр[ -]?планета|россия ртр|(radio |радио )?(zvezda|звезда)|tsargrad|царьград|spas|телеканал спас|спас|izvestia|известия|tv ?cent(er|re)|tvc|твц|ria|риа|lenta|sputnik (arabic|brasil|mundo|news|belarus)|(radio|радио) sputnik|радио спутник)(?![\p{L}\p{N}])/iu;
 
+// gazda dintr-o adresă: rapid pentru adresele obișnuite, exact (new URL) pentru orice altceva; rulează de sute de mii de ori la pornire
+const GAZDA_SIMPLA = /^https?:\/\/([a-z0-9_-]+(?:\.[a-z0-9_-]+)*\.[a-z][a-z0-9-]*)\.?(?::\d{1,4})?(?=[\/?#]|$)/;
+export function gazdaRapida(u) {
+  const m = GAZDA_SIMPLA.exec(u);
+  if (m) return m[1];
+  try { return new URL(u).hostname.replace(/\.$/, '').toLowerCase(); } catch (e) { return ''; }
+}
 export const interzisHost = h => BANNED_HOSTS.test(String(h || '').replace(/\.$/, ''));
 export function interzis(name, cc, urls) {
   const n = String(name || '').trim();
-  if ((urls || []).some(u => { try { return interzisHost(new URL(u).hostname); } catch (e) { return false; } })) return true;
+  if ((urls || []).some(u => interzisHost(gazdaRapida(u)))) return true;
   return BANNED_ANY.test(n) || ((cc === 'RU' || !cc) && BANNED_RU.test(n));
 }
 

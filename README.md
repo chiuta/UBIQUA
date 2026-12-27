@@ -2,7 +2,7 @@
 
 Webcam-uri publice, radio, TV, hartă și date despre locuri, într-un singur fișier HTML.
 
-- Aplicația: `app/index.html` (publicată pe GitHub Pages).
+- Aplicația: `app/index.html` (publicată pe GitHub Pages), generată din [`sursa/`](sursa/README.md).
 - Telefon și televizor (Android, Fire TV, Samsung, LG, Apple TV): [`tv/README.md`](tv/README.md).
 - Robotul reface zilnic catalogul, verifică prin rotație fluxurile, ascunde ce nu răspunde de 3 ori la rând și păstrează o arhivă.
 

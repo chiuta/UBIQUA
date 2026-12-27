@@ -4,6 +4,7 @@
 //  - radio: se scot redistribuirile fără drept (adresele de radio sunt publicate de posturi pentru orice player);
 //  - camere: imaginea se arată numai de la agenții publice, din surse cu licență deschisă sau prin playerul YouTube;
 //    pentru rest rămâne linkul spre pagina operatorului.
+import {gazdaRapida} from './interzise.mjs';
 
 const PIRAT_HOSTS = /(^|\.)(omxx\.net|rundle\.tv|yaskar661\.workers\.dev|vavoo\.to|geil\.to|tvnow247\.today|filegear-sg\.me|ranapkz\.site|freem3u\.xyz|[a-z0-9-]+\.cfd)\.?$/i;
 const PIRAT_IP = /^(\d{1,3}\.){3}\d{1,3}$|^\[.*\]$/;
@@ -24,19 +25,22 @@ export const PROPRIETAR = [
   [/^RO\|Realitatea/, /(^|\.)realitatea\.net$/],
   [/^RO\|Alfa Omega TV$/, /^aom-live\.maghost\.ro$/], // playerul de pe alfaomega.tv/canal-tv
 ];
-const gazda = u => { try { return new URL(u).hostname.replace(/\.$/, '').toLowerCase(); } catch (e) { return ''; } };
+const gazda = u => gazdaRapida(u);
 export function domeniu(u) {
   const p = gazda(u).split('.');
   return p.slice(p.length > 2 && p[p.length - 1].length === 2 && /^(co|com|net|org|gov|edu|ac)$/.test(p[p.length - 2]) ? -3 : -2).join('.');
 }
 
 export function piratUrl(u) {
+  const h = gazda(u);
+  if (!h) return false;
+  if (PIRAT_HOSTS.test(h)) return true;
+  const git = h === 'raw.githubusercontent.com';
+  if (!git && !PIRAT_IP.test(h)) return false;
+  // calea contează numai pentru adrese pe IP și pentru raw.githubusercontent.com
   let x;
   try { x = new URL(u); } catch (e) { return false; }
-  const h = x.hostname.replace(/\.$/, '');
-  if (PIRAT_HOSTS.test(h)) return true;
-  if (/^raw\.githubusercontent\.com$/i.test(h) && /^\/yaskar661/i.test(x.pathname)) return true;
-  return PIRAT_IP.test(h) && PIRAT_CAI.test(x.pathname);
+  return git ? /^\/yaskar661/i.test(x.pathname) : PIRAT_CAI.test(x.pathname);
 }
 export const intermediar = u => INTERMEDIARI.test(gazda(u));
 /* dovada că fluxul e oferit de post: pe domeniul paginii lui, pe un domeniu al proprietarului,

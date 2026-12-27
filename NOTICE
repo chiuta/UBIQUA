@@ -12,7 +12,9 @@ Datele incluse sau citite de aplicație NU sunt acoperite de licența codului:
   tot sub ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
   Imaginea se arată în aplicație numai de la agenții publice, din surse cu licență deschisă sau prin YouTube;
   pentru restul rămâne linkul spre pagina operatorului.
-- Canale TV: iptv-org https://github.com/iptv-org (domeniu public, Unlicense)
+- Canale TV și numele orașelor: iptv-org https://github.com/iptv-org (domeniu public, Unlicense)
+- Numele de țări și limbi incluse pentru televizoarele vechi: Unicode CLDR, © 2001–2026 Unicode, Inc.
+  (licența Unicode v3, textul în LICENSES/Unicode-3.0.txt)
 - Canale TV suplimentare: Free-TV/IPTV https://github.com/Free-TV/IPTV (după proiect, numai posturi oferite oficial gratuit)
   În aplicație se redau numai fluxurile dovedit oferite de post; celelalte posturi au doar link spre pagina lor.
 - Radio: Radio Browser https://www.radio-browser.info (date în domeniul public / libere)

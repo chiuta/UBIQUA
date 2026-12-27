@@ -1,0 +1,1 @@
+{"name":"ubiqua-sursa","private":true,"license":"Apache-2.0","engines":{"node":">=24"},"devDependencies":{"esbuild":"0.28.2"}}

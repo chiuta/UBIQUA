@@ -6,12 +6,14 @@ Pe televizor aplicația se comandă cu săgețile, OK și Înapoi. Cel mai simpl
 |---|---|---|
 | Android TV, Google TV, telefon Android | [ubiqua.apk](https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua.apk) | permisiunea „aplicații necunoscute” sau `adb` |
 | Fire TV cu **Fire OS** | același APK | aplicația Downloader |
-| Samsung (Tizen 6.5 / modele 2022 sau mai noi) | [ubiqua-tizen-nesemnat.zip](https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-tizen-nesemnat.zip) | PC, Tizen Studio, cont Samsung |
-| LG webOS | [ubiqua-webos.ipk](https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-webos.ipk) | PC, cont LG Developer |
+| Samsung (Tizen 4.0 / modele 2018 sau mai noi) | [ubiqua-tizen-nesemnat.zip](https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-tizen-nesemnat.zip) | PC, Tizen Studio, cont Samsung |
+| LG webOS 4 / modele 2018 sau mai noi | [ubiqua-webos.ipk](https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-webos.ipk) | PC, cont LG Developer |
 | Apple TV (tvOS 17+) | [codul sursă](appletv) | Mac cu Xcode, cont Apple |
 | Orice telefon, tabletă, PC | https://ubiqua.fediverse.ro/ | din meniul browserului: „Adaugă pe ecranul principal” |
 
 Aplicațiile Samsung și LG încarcă site-ul, deci se actualizează singure. Aplicația Android încarcă tot site-ul și adaugă playerul VLC. Apple TV nu are browser: aplicația nativă are numai canalele TV și camerele cu flux HLS.
+
+**Ce televizoare merg**: Samsung din 2018 (Tizen 4.0) și LG din 2018 (webOS 4) sau mai noi. Cele din 2017 și mai vechi au un motor de browser prea vechi: apare mesajul „UBIQUA nu a pornit”. Pagina a fost verificată pe motoarele de browser din acele generații (Chrome 53 și 56), nu pe televizoare reale; pe cele din 2018–2019 unele lucruri lipsesc (de exemplu derularea înapoi în direct).
 
 Aplicațiile au fost construite și verificate automat (compilare). Pe aparate reale nu au fost testate de autorul acestor instrucțiuni; meniurile pot diferi între modele.
 

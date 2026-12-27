@@ -1,2 +1,5 @@
 node_modules/
 public/
+sursa/src/
+sursa/ubiqua.html
+sursa/__pycache__/

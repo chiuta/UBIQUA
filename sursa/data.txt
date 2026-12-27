@@ -1,0 +1,83 @@
+# Orașe și piețe/Europa
+Londra – Abbey Road|Marea Britanie|51.532|-0.178|zMCea32gpmg
+Veneția – canale|Italia|45.438|12.335|a1mcaV3Sf9U
+Londra – Tower Bridge|Marea Britanie|51.505|-0.075;Paris – Turnul Eiffel|Franța|48.858|2.294;Roma – Fontana di Trevi|Italia|41.901|12.483;Roma – Piazza di Spagna|Italia|41.906|12.482;Vatican – Piața Sf. Petru|Vatican|41.902|12.457;Florența – Ponte Vecchio|Italia|43.768|11.253;Milano – Domul|Italia|45.464|9.19;Napoli – golf|Italia|40.836|14.25;Verona – Piazza Bra|Italia|45.439|10.993;Barcelona|Spania|41.387|2.17;Madrid – Puerta del Sol|Spania|40.417|-3.704;Sevilla|Spania|37.389|-5.984;Lisabona|Portugalia|38.708|-9.137;Porto – Ribeira|Portugalia|41.141|-8.611;Amsterdam – Dam|Țările de Jos|52.373|4.893;Bruxelles – Grand Place|Belgia|50.847|4.352;Bruges|Belgia|51.209|3.224;Berlin – Alexanderplatz|Germania|52.522|13.413;München – Marienplatz|Germania|48.137|11.575;Hamburg|Germania|53.551|9.993;Köln – Catedrala|Germania|50.941|6.958;Viena – Stephansplatz|Austria|48.208|16.373;Salzburg|Austria|47.8|13.045;Zürich|Elveția|47.377|8.54;Geneva – Jet d'Eau|Elveția|46.207|6.156;Praga – Piața Veche|Cehia|50.087|14.421;Budapesta – Dunăre|Ungaria|47.498|19.04;Cracovia – Rynek|Polonia|50.062|19.937;Varșovia|Polonia|52.248|21.013;Bratislava|Slovacia|48.144|17.107;Ljubljana|Slovenia|46.051|14.506;Zagreb|Croația|45.813|15.977;Dubrovnik|Croația|42.641|18.108;Split|Croația|43.508|16.44;Belgrad|Serbia|44.818|20.457;Sarajevo|Bosnia|43.859|18.431;Kotor|Muntenegru|42.425|18.771;Tirana|Albania|41.328|19.819;Sofia|Bulgaria|42.697|23.322;Atena – Acropole|Grecia|37.971|23.726;Salonic|Grecia|40.626|22.948;Santorini – Oia|Grecia|36.462|25.375;Istanbul – Bosfor|Turcia|41.026|28.974;Valletta|Malta|35.899|14.514;Dublin – Temple Bar|Irlanda|53.345|-6.264;Edinburgh|Scoția|55.953|-3.188;Reykjavík|Islanda|64.146|-21.942;Oslo|Norvegia|59.913|10.752;Bergen|Norvegia|60.397|5.324;Stockholm|Suedia|59.325|18.071;Copenhaga – Nyhavn|Danemarca|55.68|12.591;Helsinki|Finlanda|60.17|24.952;Tallinn|Estonia|59.437|24.745;Riga|Letonia|56.949|24.106;Vilnius|Lituania|54.687|25.28;Kiev – Maidan|Ucraina|50.45|30.524;Chișinău|Moldova|47.025|28.83;Monaco|Monaco|43.735|7.421;Andorra la Vella|Andorra|42.506|1.522
+# Orașe și piețe/România
+București – Piața Universității|România|44.435|26.102;Brașov – Piața Sfatului|România|45.642|25.589;Sibiu – Piața Mare|România|45.797|24.152;Cluj-Napoca – Piața Unirii|România|46.77|23.59;Timișoara – Piața Victoriei|România|45.753|21.225;Iași – Palatul Culturii|România|47.157|27.587;Constanța – Cazino|România|44.17|28.663;Oradea|România|47.055|21.928;Alba Iulia – Cetatea|România|46.068|23.571;Sighișoara|România|46.219|24.792;Craiova|România|44.317|23.797;Suceava|România|47.643|26.259;Târgu Mureș|România|46.543|24.558;Galați – faleza|România|45.431|28.057;Buzău|România|45.15|26.817
+# Orașe și piețe/America de Nord
+New York – Times Square|SUA|40.758|-73.986|VGnFLdQW39A
+Jackson Hole – Town Square|SUA|43.48|-110.762|J05gAbj2eBQ
+Jackson Hole – Town Square (2)|SUA|43.48|-110.761|ykBTJHb8NM8
+Las Vegas – Strip|SUA|36.115|-115.173;Los Angeles – Hollywood|SUA|34.102|-118.327;San Francisco – Golden Gate|SUA|37.82|-122.478;Chicago|SUA|41.883|-87.623;Washington – Capitol|SUA|38.89|-77.009;Boston|SUA|42.36|-71.058;New Orleans – Bourbon St.|SUA|29.958|-90.065;Nashville – Broadway|SUA|36.161|-86.775;Seattle – Space Needle|SUA|47.62|-122.349;Austin – 6th Street|SUA|30.267|-97.74;Toronto|Canada|43.643|-79.387;Vancouver|Canada|49.289|-123.117;Montréal|Canada|45.508|-73.554;Québec|Canada|46.813|-71.205;Ciudad de México – Zócalo|Mexic|19.433|-99.133;Guadalajara|Mexic|20.677|-103.347;Havana|Cuba|23.137|-82.359;San Juan|Puerto Rico|18.466|-66.106
+# Orașe și piețe/America de Sud și Centrală
+Rio de Janeiro|Brazilia|-22.951|-43.21;São Paulo – Av. Paulista|Brazilia|-23.561|-46.656;Buenos Aires – Obelisc|Argentina|-34.604|-58.382;Santiago|Chile|-33.437|-70.65;Valparaíso|Chile|-33.047|-71.613;Lima|Peru|-12.046|-77.043;Cusco|Peru|-13.517|-71.979;Bogotá|Columbia|4.598|-74.076;Medellín|Columbia|6.244|-75.581;Quito|Ecuador|-0.22|-78.512;Montevideo|Uruguay|-34.906|-56.2;La Paz|Bolivia|-16.496|-68.133;Panama City|Panama|8.983|-79.52;San José|Costa Rica|9.933|-84.084
+# Orașe și piețe/Asia
+Tokyo – Shibuya|Japonia|35.66|139.701||https://www.skylinewebcams.com/en/webcam/japan/kanto/tokyo/streets-of-shibuya.html
+Tokyo – Shinjuku|Japonia|35.694|139.701;Osaka – Dotonbori|Japonia|34.669|135.501;Kyoto|Japonia|35.004|135.776;Sapporo|Japonia|43.055|141.353;Seul|Coreea de Sud|37.576|126.977;Busan|Coreea de Sud|35.158|129.16;Hong Kong – Victoria Harbour|China|22.293|114.169;Shanghai – Bund|China|31.24|121.49;Beijing|China|39.907|116.391;Taipei|Taiwan|25.034|121.564;Bangkok – Sukhumvit|Thailanda|13.737|100.56;Pattaya|Thailanda|12.927|100.877;Phuket – Patong|Thailanda|7.896|98.296;Hanoi|Vietnam|21.029|105.852;Ho Chi Minh|Vietnam|10.776|106.701;Singapore – Marina Bay|Singapore|1.284|103.86;Kuala Lumpur|Malaezia|3.158|101.712;Jakarta|Indonezia|-6.195|106.823;Manila|Filipine|14.599|120.984;Mumbai – Marine Drive|India|18.943|72.823;Delhi|India|28.613|77.229;Varanasi – ghaturi|India|25.307|83.011;Ranchi (Jharkhand)|India|23.344|85.31;Kathmandu|Nepal|27.715|85.312;Colombo|Sri Lanka|6.927|79.861;Dubai – Burj Khalifa|EAU|25.197|55.274;Abu Dhabi|EAU|24.454|54.377;Doha|Qatar|25.285|51.531;Ierusalim – Zidul de Vest|Israel|31.777|35.234;Amman|Iordania|31.954|35.91;Beirut|Liban|33.894|35.502;Tbilisi|Georgia|41.69|44.808;Erevan|Armenia|40.178|44.513;Baku|Azerbaidjan|40.366|49.835;Tașkent|Uzbekistan|41.311|69.28;Almaty|Kazahstan|43.238|76.946;Ulan Bator|Mongolia|47.919|106.917
+# Orașe și piețe/Africa
+Cairo|Egipt|30.044|31.236;Marrakech – Jemaa el-Fna|Maroc|31.626|-7.989;Casablanca|Maroc|33.608|-7.633;Tunis|Tunisia|36.799|10.171;Dakar|Senegal|14.693|-17.447;Lagos|Nigeria|6.455|3.394;Accra|Ghana|5.56|-0.205;Nairobi|Kenya|-1.286|36.817;Addis Abeba|Etiopia|9.03|38.74;Dar es Salaam|Tanzania|-6.816|39.28;Zanzibar – Stone Town|Tanzania|-6.162|39.189;Cape Town – Table Mountain|Africa de Sud|-33.963|18.41;Johannesburg|Africa de Sud|-26.204|28.047;Windhoek|Namibia|-22.56|17.083
+# Orașe și piețe/Oceania
+Sydney – Opera|Australia|-33.857|151.215;Melbourne|Australia|-37.818|144.967;Brisbane|Australia|-27.47|153.023;Perth|Australia|-31.953|115.857;Auckland|Noua Zeelandă|-36.848|174.763;Wellington|Noua Zeelandă|-41.287|174.776;Queenstown|Noua Zeelandă|-45.031|168.663;Suva|Fiji|-18.141|178.442
+# Plaje și coaste/Marea Neagră
+Mamaia|România|44.25|28.62;Vama Veche|România|43.75|28.575;Eforie Nord|România|44.064|28.638;Sulina|România|45.156|29.653;Sunny Beach|Bulgaria|42.695|27.71;Nisipurile de Aur|Bulgaria|43.284|28.042;Odesa|Ucraina|46.482|30.76;Batumi|Georgia|41.65|41.636
+# Plaje și coaste/Mediterana
+Rimini|Italia|44.067|12.569;Positano|Italia|40.628|14.485;Taormina|Italia|37.853|15.288;Nisa – Promenade|Franța|43.695|7.265;Saint-Tropez|Franța|43.273|6.639;Palma de Mallorca|Spania|39.57|2.65;Ibiza|Spania|38.907|1.433;Benidorm|Spania|38.538|-0.131;Mykonos|Grecia|37.446|25.329;Zakynthos – Navagio|Grecia|37.859|20.625;Antalya|Turcia|36.885|30.704;Ayia Napa|Cipru|34.983|33.999;Tel Aviv|Israel|32.08|34.767;Hurghada|Egipt|27.257|33.812
+# Plaje și coaste/Atlantic
+Nazaré – valuri uriașe|Portugalia|39.605|-9.085;Tenerife – Las Américas|Spania|28.06|-16.73;Funchal|Madeira|32.65|-16.908;Biarritz|Franța|43.483|-1.56;Miami Beach|SUA|25.79|-80.13;Key West|SUA|24.555|-81.8;Myrtle Beach|SUA|33.689|-78.887;Cancún|Mexic|21.135|-86.747;Copacabana|Brazilia|-22.971|-43.182;Aruba – Eagle Beach|Aruba|12.548|-70.056;Barbados|Barbados|13.097|-59.62;Sint Maarten – Maho|Sint Maarten|18.04|-63.119
+# Plaje și coaste/Pacific și Indian
+Waikiki|SUA (Hawaii)|21.276|-157.827;Pipeline, Oahu|SUA (Hawaii)|21.664|-158.053;Santa Monica|SUA|34.009|-118.497;Puerto Vallarta|Mexic|20.615|-105.234;Bondi Beach|Australia|-33.891|151.277;Gold Coast|Australia|-28.002|153.431;Bora Bora|Polinezia Franceză|-16.5|-151.742;Bali – Kuta|Indonezia|-8.718|115.169;Maldive – Malé|Maldive|4.175|73.509;Seychelles|Seychelles|-4.62|55.452;Mauritius|Mauritius|-20.16|57.5;Boracay|Filipine|11.967|121.925
+# Munți și schi/Carpați
+Sinaia|România|45.35|25.551;Poiana Brașov|România|45.595|25.555;Predeal|România|45.504|25.575;Bușteni – Caraiman|România|45.415|25.537;Bâlea Lac|România|45.604|24.617;Păltiniș|România|45.657|23.933;Straja|România|45.307|23.228;Rânca|România|45.3|23.68;Vatra Dornei|România|47.346|25.359;Zakopane|Polonia|49.299|19.949;Jasná|Slovacia|48.969|19.585
+# Munți și schi/Alpi
+Zermatt – Matterhorn|Elveția|46.02|7.749;Jungfraujoch|Elveția|46.547|7.985;St. Moritz|Elveția|46.498|9.839;Chamonix – Mont Blanc|Franța|45.923|6.869;Val Thorens|Franța|45.298|6.58;Innsbruck – Nordkette|Austria|47.312|11.383;Kitzbühel|Austria|47.446|12.392;Ischgl|Austria|47.012|10.291;Cortina d'Ampezzo|Italia|46.54|12.136;Livigno|Italia|46.538|10.135;Zugspitze|Germania|47.421|10.985;Kranjska Gora|Slovenia|46.485|13.785
+# Munți și schi/Alte masive
+Bansko|Bulgaria|41.838|23.488;Sierra Nevada|Spania|37.095|-3.397;Åre|Suedia|63.399|13.081;Aspen|SUA|39.191|-106.818;Vail|SUA|39.64|-106.374;Whistler|Canada|50.116|-122.957;Banff|Canada|51.178|-115.571;Niseko|Japonia|42.862|140.698;Muntele Fuji|Japonia|35.361|138.727;Everest – zona Khumbu|Nepal|27.959|86.813;Bariloche|Argentina|-41.134|-71.31;Aoraki / Mt Cook|Noua Zeelandă|-43.595|170.142;Gudauri|Georgia|42.478|44.48
+# Vulcani/Europa
+Etna|Italia|37.751|14.993;Stromboli|Italia|38.789|15.213;Vezuviu|Italia|40.821|14.426;Campi Flegrei|Italia|40.827|14.139;Peninsula Reykjanes|Islanda|63.88|-22.27;Teide|Spania|28.272|-16.642
+# Vulcani/Americi
+Popocatépetl|Mexic|19.023|-98.622;Kīlauea|SUA (Hawaii)|19.421|-155.287;Mount St. Helens|SUA|46.191|-122.195;Mount Rainier|SUA|46.852|-121.76;Volcán de Fuego|Guatemala|14.473|-90.88;Villarrica|Chile|-39.42|-71.93;Cotopaxi|Ecuador|-0.677|-78.436
+# Vulcani/Asia-Pacific
+Sakurajima|Japonia|31.58|130.657;Merapi|Indonezia|-7.541|110.446;Semeru|Indonezia|-8.108|112.922;Mayon|Filipine|13.257|123.685;Taal|Filipine|14.002|120.993;Ruapehu|Noua Zeelandă|-39.281|175.564;Whakaari / White Island|Noua Zeelandă|-37.52|177.18
+# Animale/Safari și adăpători
+Namib – adăpătoare|Namibia|-24.075|15.887|ydYDqZQpim8
+Okaukuejo – Etosha|Namibia|-19.18|15.918;Tembe – parcul elefanților|Africa de Sud|-27.03|32.42;Mpala|Kenya|0.293|36.899;Kruger|Africa de Sud|-24.0|31.5;Maasai Mara|Kenya|-1.406|35.008
+# Animale/Urși
+Brooks Falls – urși bruni (Katmai)|SUA (Alaska)|58.555|-155.779||https://explore.org/livecams
+Churchill – urși polari|Canada|58.768|-94.165||https://explore.org/livecams/polar-bears/polar-bear-cam
+Wolong – urși panda|China|31.0|103.17;Transilvania – urși bruni|România|46.36|25.8
+# Animale/Păsări
+Cuiburi de vulturi pleșuvi|SUA|34.0|-118.6||https://explore.org/livecams
+Cuiburi de berze|România|45.8|24.97;Cuib de șoim călător|Polonia|52.23|21.0;Puffini – Maine|SUA|43.86|-68.89;Colibri|SUA|31.45|-110.3;Pinguini – Boulders Beach|Africa de Sud|-34.197|18.451;Delta Dunării – păsări|România|45.17|29.3;Condori din California|SUA|36.2|-121.7
+# Animale/Acvatice
+Monterey Bay Aquarium – vidre și meduze|SUA|36.618|-121.902;Lamantini – Blue Spring|SUA|28.947|-81.34;Beluga – Churchill|Canada|58.78|-94.2;Recif de corali – Florida Keys|SUA|24.63|-81.11;Orcă – Johnstone Strait|Canada|50.5|-126.6
+# Animale/Sanctuare și ferme
+Pui de câine în dresaj|SUA|39.2|-77.25;Pisici – adăpost|SUA|34.05|-118.25;Gorile – GRACE|R.D. Congo|-0.5|29.2;Rețea de macaws|Costa Rica|10.0|-84.8
+# Natură/Cascade
+Niagara|Canada/SUA|43.08|-79.074;Iguazú|Argentina/Brazilia|-25.695|-54.437;Victoria|Zambia/Zimbabwe|-17.924|25.857;Gullfoss|Islanda|64.327|-20.12;Rinului (Rheinfall)|Elveția|47.678|8.615;Bigăr|România|45.003|21.95
+# Natură/Lacuri și râuri
+Lacul Como|Italia|46.0|9.26;Lacul Garda|Italia|45.65|10.69;Bled|Slovenia|46.363|14.094;Hallstatt|Austria|47.562|13.649;Balaton|Ungaria|46.91|17.89;Lake Tahoe|SUA|39.096|-120.032;Lacul Sf. Ana|România|46.126|25.888;Dunărea – Cazane|România|44.62|22.3
+# Natură/Parcuri și peisaje
+Yellowstone – Old Faithful|SUA|44.46|-110.828;Yosemite|SUA|37.746|-119.593;Grand Canyon|SUA|36.057|-112.144;Uluru|Australia|-25.344|131.036;Geirangerfjord|Norvegia|62.101|7.206;Cliffs of Moher|Irlanda|52.972|-9.426;Stânca Gibraltar|Gibraltar|36.144|-5.343;Sahara – Merzouga|Maroc|31.099|-4.012
+# Cer și spațiu/Din orbită
+ISS – Pământul în 4K (Sen)|Orbită|0|0|fO9e9jnhYK8
+ISS – transmisiuni NASA|Orbită|10|20||https://www.nasa.gov/live
+# Cer și spațiu/Aurora
+Churchill – aurora|Canada|58.74|-93.82||https://explore.org/livecams/aurora-borealis-northern-lights/northern-lights-cam
+Tromsø|Norvegia|69.649|18.955;Abisko|Suedia|68.349|18.831;Rovaniemi|Finlanda|66.503|25.726;Fairbanks|SUA (Alaska)|64.838|-147.716;Yellowknife|Canada|62.454|-114.372;Kiruna|Suedia|67.856|20.225;Longyearbyen|Svalbard|78.223|15.627
+# Cer și spațiu/Observatoare și rachete
+Starbase – Boca Chica|SUA|25.997|-97.157|mhJRzQsLZGg
+Cape Canaveral|SUA|28.562|-80.577;Vandenberg|SUA|34.742|-120.572;Mauna Kea|SUA (Hawaii)|19.821|-155.468;La Palma – observatoare|Spania|28.757|-17.89;Paranal|Chile|-24.627|-70.404;Antarctica – stații|Antarctica|-75|0
+# Transport/Aeroporturi
+București Otopeni|România|44.571|26.085;Londra Heathrow|Marea Britanie|51.47|-0.454;Amsterdam Schiphol|Țările de Jos|52.31|4.768;Frankfurt|Germania|50.038|8.562;Zürich Kloten|Elveția|47.458|8.548;Los Angeles LAX|SUA|33.942|-118.408;New York JFK|SUA|40.641|-73.778;Chicago O'Hare|SUA|41.974|-87.907;Tokyo Haneda|Japonia|35.549|139.78;Madeira – aterizări|Portugalia|32.694|-16.775;Sydney Kingsford|Australia|-33.94|151.175
+# Transport/Porturi și nave
+Constanța – port|România|44.16|28.65;Rotterdam|Țările de Jos|51.95|4.14;Hamburg – port|Germania|53.542|9.966;Port Miami|SUA|25.774|-80.17;Port Everglades|SUA|26.09|-80.12;Southampton|Marea Britanie|50.897|-1.404;Kiel|Germania|54.325|10.14;Singapore – strâmtoare|Singapore|1.23|103.83
+# Transport/Canale și strâmtori
+Canalul Panama – Miraflores|Panama|8.997|-79.591;Canalul Suez|Egipt|30.58|32.27;Canalul Kiel|Germania|54.36|10.12;Soo Locks|SUA|46.503|-84.353;Gibraltar – strâmtoare|Spania|36.01|-5.6
+# Transport/Trenuri
+La Grange – Kentucky|SUA|38.407|-85.379;Tehachapi Loop|SUA|35.2|-118.537;Horseshoe Curve|SUA|40.497|-78.485;Tokyo – Shinjuku (trenuri)|Japonia|35.69|139.7;Semmering|Austria|47.64|15.83;Brașov – gara|România|45.66|25.613
+# Transport/Drumuri și frontiere
+Transfăgărășan|România|45.6|24.6;Valea Prahovei – DN1|România|45.35|25.55;Giurgiu–Ruse|România/Bulgaria|43.89|25.99;Nădlac – frontieră|România/Ungaria|46.17|20.75;Brenner|Austria/Italia|47.0|11.507;Gotthard|Elveția|46.67|8.59
+# Cultură și spiritualitate/Lăcașuri de cult
+Lourdes – Grota|Franța|43.097|-0.058;Fátima|Portugalia|39.632|-8.673;Santiago de Compostela|Spania|42.88|-8.545;Medjugorje|Bosnia|43.19|17.679;Częstochowa|Polonia|50.812|19.097;Mecca|Arabia Saudită|21.423|39.826;Betleem|Palestina|31.704|35.207;Templul de Aur, Amritsar|India|31.62|74.877;Bodh Gaya|India|24.696|84.991
+# Cultură și spiritualitate/Monumente
+Giza – piramide|Egipt|29.979|31.134;Taj Mahal|India|27.175|78.042;Petra|Iordania|30.329|35.444;Marele Zid|China|40.432|116.57;Stonehenge|Marea Britanie|51.179|-1.826;Neuschwanstein|Germania|47.558|10.75;Mont-Saint-Michel|Franța|48.636|-1.511;Castelul Bran|România|45.515|25.367;Castelul Peleș|România|45.36|25.543;Statuia Libertății|SUA|40.689|-74.045;Mount Rushmore|SUA|43.879|-103.459
