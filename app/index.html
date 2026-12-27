@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x1kUcsZM9Ue7XTLYvD3amyCSOd3fDHWef4F5WiDf4sA=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="73"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JrbCQX8xAaq1TeA0RO3smlxxrhkwaGRuVUquYFEvEuo=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="74"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -2711,6 +2711,17 @@ header {
 #cine.load .cinfo b {
   opacity: .7;
 }
+#cine #cplay {
+  margin-top: 8px;
+  padding: .7em 1.6em;
+  font-size: 1.15em;
+  font-weight: 700;
+  background: #ffb703 !important;
+  color: #111 !important;
+  border: 0;
+  border-radius: 999px;
+  text-shadow: none;
+}
 #calt {
   position: absolute;
   left: 8px;
@@ -3486,7 +3497,7 @@ html.ubok #ubold {
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
 <div id="cine" hidden aria-label="Mod cinema"><video id="cvid" playsinline hidden></video><img id="cimg" alt="" referrerpolicy="no-referrer" hidden><iframe id="cfr" tabindex="-1" title="Cameră live" allow="autoplay; encrypted-media" hidden></iframe><canvas id="cviz" width="640" height="360"></canvas><audio id="cau"></audio>
-<div id="chud"><div class="ctop"><div id="ctabs"></div><time id="cclk"></time><button id="cexit" tabindex="-1">✕</button></div><div class="cbot"><div class="cinfo"><b id="cname"></b><span id="cwhere"></span><span id="cepg" hidden><b></b><i><u></u></i><small></small></span><span id="cst" role="status"></span></div><div class="cbtn"><div class="cud"><button id="cprev" tabindex="-1">▲ Anterior</button><button id="cnext" tabindex="-1">▼ Următor</button></div><div class="cmore"><button id="cpp" tabindex="-1">⏯</button><button id="clist" tabindex="-1">☰ Listă</button><button id="cctry" tabindex="-1" hidden>🌍 Țara</button><button id="cfav" tabindex="-1" hidden>☆ Favorit</button><button id="cauto" tabindex="-1">⏱ Auto</button><button id="cgb" tabindex="-1">▦ Mozaic</button><button id="cguide" tabindex="-1">🗓 Ghid</button><button id="cvt" tabindex="-1" hidden></button></div></div><p class="chint">▲▼ schimbă · ◀▶ TV, Radio, Camere, Filme, Luna, Emisiuni, Foto, Favorite · OK listă și categorii · 1–8 categorie · galben ★ · verde auto · roșu țara următoare · albastru alternativă · Înapoi iese</p></div></div>
+<div id="chud"><div class="ctop"><div id="ctabs"></div><time id="cclk"></time><button id="cexit" tabindex="-1">✕</button></div><div class="cbot"><div class="cinfo"><b id="cname"></b><span id="cwhere"></span><span id="cepg" hidden><b></b><i><u></u></i><small></small></span><span id="cst" role="status"></span><button id="cplay" tabindex="-1" hidden>▶ Pornește</button></div><div class="cbtn"><div class="cud"><button id="cprev" tabindex="-1">▲ Anterior</button><button id="cnext" tabindex="-1">▼ Următor</button></div><div class="cmore"><button id="cpp" tabindex="-1">⏯</button><button id="clist" tabindex="-1">☰ Listă</button><button id="cctry" tabindex="-1" hidden>🌍 Țara</button><button id="cfav" tabindex="-1" hidden>☆ Favorit</button><button id="cauto" tabindex="-1">⏱ Auto</button><button id="cgb" tabindex="-1">▦ Mozaic</button><button id="cguide" tabindex="-1">🗓 Ghid</button><button id="cvt" tabindex="-1" hidden></button></div></div><p class="chint">▲▼ schimbă · ◀▶ TV, Radio, Camere, Filme, Luna, Emisiuni, Foto, Favorite · OK listă și categorii · 1–8 categorie · galben ★ · verde auto · roșu țara următoare · albastru alternativă · Înapoi iese</p></div></div>
 <div id="calt" hidden></div><div id="cty" hidden role="dialog" aria-label="Alege țara"><div class="ctyh"><b>🌍 Alege țara</b><input id="ctyq" type="search" placeholder="Caută țara…" aria-label="Caută țara…"><button id="ctym3u" tabindex="-1">📋 Lista .m3u (VLC)</button><button id="ctyx" tabindex="-1" aria-label="Închide">✕</button></div><div id="ctyl"></div></div><div id="cgr" hidden><div class="cgh"><b id="cgt"></b><button id="cgauto" tabindex="-1"></button><button id="cgx" tabindex="-1">✕</button></div><div id="cgc"></div></div><div id="cdr" hidden><div id="ccm"></div><div id="ccc"></div><div id="cch"></div></div></div>
 <header><div class="brand"><h1>🌍 UBIQUA</h1><p class="tag">fii oriunde pe Pământ</p></div>
 <div class="tools"><select id="lg" aria-label="Language"></select><button id="fm" aria-label="A− micșorează textul">A−</button><button id="fp" aria-label="A+ mărește textul">A+</button><button id="th" aria-label="Temă">◐</button></div>
@@ -24936,7 +24947,7 @@ $("sec-city").addEventListener("toggle", () => {
     if (!dr.hidden) paint();
     show2();
   }
-  let later = 0, lastStep = 0, msel = 0, mode2 = "tv", data = {}, cc = {}, ix = {}, col = 1, sel2 = 0, csel = 0, hls2 = null, timer = 0, hide = 0, refresh2 = 0, raf = 0, dir = 1, fails = 0, paused = false, prevFocus = null;
+  let later = 0, lastStep = 0, msel = 0, mode2 = "tv", data = {}, cc = {}, ix = {}, col = 1, sel2 = 0, csel = 0, hls2 = null, timer = 0, hide = 0, refresh2 = 0, raf = 0, dir = 1, fails = 0, paused = false, prevFocus = null, lock = null;
   const dead2 = /* @__PURE__ */ ((m) => ({ add: (o) => m.set(o, Date.now()), has: (o) => Date.now() - (m.get(o) || 0) < 18e5 }))(/* @__PURE__ */ new Map());
   let picked = false;
   const saved = () => {
@@ -25099,6 +25110,9 @@ $("sec-city").addEventListener("toggle", () => {
     root.classList.toggle("hasalt", !b.hidden);
   };
   function quiet() {
+    lock = null;
+    $("cplay").hidden = true;
+    stage.muted = false;
     alt(null);
     clearTimeout(mcT);
     mc.hide();
@@ -25146,6 +25160,42 @@ $("sec-city").addEventListener("toggle", () => {
     $("cst").textContent = "Postul nu răspunde acum.";
     later = setTimeout(() => step(dir, true), 1600);
   }
+  function needTap(m) {
+    const tv = document.documentElement.classList.contains("tvmode");
+    clearTimeout(mcT);
+    mc.hide();
+    root.classList.remove("load");
+    lock = m;
+    paused = true;
+    const say = () => {
+      if (lock !== m) return;
+      const mute = m.muted && !m.paused;
+      $("cst").textContent = mute ? tv ? "Fără sunet: apasă OK." : "🔇 Atinge ecranul pentru sunet." : tv ? "Apasă OK pentru a porni." : "Atinge ecranul ca să pornească.";
+      $("cplay").textContent = mute ? "🔊 Pornește sunetul" : "▶ Pornește";
+      $("cplay").hidden = false;
+      show2();
+    };
+    if (m.tagName !== "VIDEO") return say();
+    m.muted = true;
+    const p = m.play();
+    p ? p.then(say, () => {
+      m.muted = false;
+      say();
+    }) : say();
+  }
+  function unlock() {
+    var _a;
+    const m = lock;
+    if (!m) return false;
+    lock = null;
+    $("cplay").hidden = true;
+    m.muted = false;
+    (_a = m.play()) == null ? void 0 : _a.catch(() => {
+    });
+    paused = false;
+    $("cst").textContent = "";
+    return true;
+  }
   function stream(el_, o, urls) {
     if (hls2) hls2();
     hls2 = playUrls(el_, urls, {
@@ -25156,12 +25206,7 @@ $("sec-city").addEventListener("toggle", () => {
         $("cst").textContent = "";
         ok();
       },
-      blocked: () => {
-        clearTimeout(mcT);
-        mc.hide();
-        $("cst").textContent = "Apasă OK pentru a porni.";
-        paused = true;
-      },
+      blocked: () => needTap(el_),
       fail: () => bad(o)
     });
   }
@@ -25729,6 +25774,10 @@ $("sec-city").addEventListener("toggle", () => {
   }
   function toggle() {
     var _a;
+    if (unlock()) {
+      show2();
+      return;
+    }
     const rd = root.dataset.mode === "radio", m = rd && stage.hidden ? au2 : stage;
     if (!rd && stage.hidden) {
       clearTimeout(slide);
@@ -26022,6 +26071,14 @@ $("sec-city").addEventListener("toggle", () => {
   $("clist").onclick = () => dr.hidden ? openList2() : closeList();
   $("cexit").onclick = close;
   $("cpp").onclick = toggle;
+  $("cplay").onclick = toggle;
+  root.addEventListener("click", (e) => {
+    if (lock && !e.target.closest("button,a,input,select,label,#cdr,#cty,#calt,#ctabs,#cgr")) {
+      e.stopPropagation();
+      unlock();
+      show2();
+    }
+  }, true);
   $("cauto").onclick = cycleAuto;
   for (const ev of ["mousemove", "mousedown", "touchstart"]) root.addEventListener(ev, () => {
     if (!root.hidden) show2();
@@ -26890,7 +26947,7 @@ $("cguide").after(...ovButtons().map((b) => {
       },
       blocked: () => {
         gcOff();
-        note.textContent = "Apasă OK pentru sunet.";
+        note.textContent = document.documentElement.classList.contains("tvmode") ? "Apasă OK pentru sunet." : "Atinge canalul pentru sunet.";
       },
       fail: () => {
         note.textContent = "Postul nu răspunde acum.";
