@@ -29,6 +29,13 @@ Datele incluse sau citite de aplicație NU sunt acoperite de licența codului:
 - Știri: GDELT, Pressenza, netzpolitik.org, Agência Pública, Global Voices; din presă se afișează numai titlul
   (cel mult 120 de caractere) și linkul; articole întregi numai din surse cu licență liberă
 - Observații din natură: iNaturalist (numai fotografii și sunete Creative Commons, cu autorul)
+- Sunetele locului: înregistrări de teren din radio aporee ::: maps (https://aporee.org/maps/), citite de pe Internet
+  Archive (colecția radio-aporee-maps); numai cele cu licență Creative Commons sau domeniu public, cu licența și
+  autorul afișate în aplicație
+- Aerul în jur: Sensor.Community https://sensor.community (date sub DbCL 1.0)
+- Hărți tematice: numai linkuri către MapComplete, OpenStreetMap și CoMaps (date © contribuitorii OpenStreetMap, ODbL)
+- Live pe PeerTube: numai instanțele din lista din aplicație; transmisiunile aparțin celor care le publică,
+  cu licența lor atunci când e declarată
 - Celelalte date ale modulelor aparțin surselor lor, cu licențele acestora
 Imaginile și fluxurile aparțin operatorilor lor.
 - Filme: documentarele TROM (tromsite.com), redate din videos.trom.tf
