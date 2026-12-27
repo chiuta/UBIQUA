@@ -166,6 +166,8 @@ for (const [k, rows] of Object.entries(data)) {
 if (process.env.EPG === '1') try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
 try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
+// playlisturile autorului: se reîmprospătează zilnic; dacă Suno nu răspunde, rămâne copia din app/date/
+try { await (await import('./suno.mjs')).suno('public/date/suno.json'); } catch (e) { console.warn('playlisturile Suno indisponibile:', e.message); }
 writeFileSync('public/catalog/manifest.json', JSON.stringify(manifest));
 writeFileSync('state/health.json', JSON.stringify(h, null, 1));
 writeFileSync('state/seen.json', JSON.stringify(seen, null, 1));
