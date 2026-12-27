@@ -259,6 +259,10 @@ html.nogap #pli>*+*{margin-top:2px}html.nogap #bigwin>*+*{margin-top:8px}
 #tvg .gt{height:auto;min-height:2.8em}#tvg .gt b{font-size:.75em;line-height:1.3}#tvg .gc{min-width:6.3em}#tvg .gc button{font-size:.8em;word-break:break-word}
 header{grid-template-columns:minmax(0,1fr)}header>.tools{grid-column:1/-1}#cine .ctop,.ubqov #cine .ctop{padding-right:118px}}
 /* pe televizor filele din cinema se schimbă din telecomandă: fără bară de derulare */
+#ctabs{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+#ctabs::-webkit-scrollbar{height:6px}#ctabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:3px}
+@media(max-width:1599px){.tvmode.ubqov #cine .ctop{padding-right:128px}} /* ceasul nu intră sub butoanele din colț (mai mari pe TV) */
+.tvmode #ctabs{scrollbar-width:none}
 .tvmode #ctabs::-webkit-scrollbar{display:none}
 /* linia „acum” din ghid trece pe sub text, ca numele emisiunii să rămână întreg */
 #tvg .gp{z-index:1}
