@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JrbCQX8xAaq1TeA0RO3smlxxrhkwaGRuVUquYFEvEuo=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="74"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WjRlW0hVahcjfXoktaH0I2v+06M/WEd5hbCH5kaI8Ts=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="75"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -4332,6 +4332,10 @@ function morePhotos() {
 }
 $("phm").onclick = morePhotos;
 const osmA = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>';
+const ACASA = { n: "București", c: "România", cc: "RO", la: 44.4268, lo: 26.1025 }, neales = () => {
+  const c = map.getCenter().wrap();
+  return [[ACASA.la, ACASA.lo], [45.9, 25], [25, 10]].some((p) => km([c.lat, c.lng], p) < 1);
+};
 let layerCtl;
 function initMap() {
   var _a, _b;
@@ -4339,7 +4343,7 @@ function initMap() {
     $("map").textContent = "Harta nu s-a putut încărca (verifică internetul). Restul aplicației funcționează.";
     return;
   }
-  map = L.map("map", { preferCanvas: true, worldCopyJump: true, minZoom: 2, maxZoom: 19 }).setView([35, 15], innerWidth < 700 ? 3 : 4);
+  map = L.map("map", { preferCanvas: true, worldCopyJump: true, minZoom: 2, maxZoom: 19 }).setView([ACASA.la, ACASA.lo], innerWidth < 700 ? 3 : 4);
   const file = location.protocol === "file:", ref = { referrerPolicy: "strict-origin-when-cross-origin", maxZoom: 19 };
   const tl = (u, a, o = {}) => L.tileLayer(u, __spreadValues(__spreadProps(__spreadValues({}, ref), { attribution: a }), o));
   const eox = (l, x) => "https://tiles.maps.eox.at/wmts/1.0.0/" + l + "/default/g/{z}/{y}/{x}." + x, eoxa = osmA + ", randare © MapServer și EOX";
@@ -7136,11 +7140,11 @@ function moon(date) {
   const d = date / 864e5 - 10957.5, L2 = (218.316 + 13.176396 * d) * RD, M = (134.963 + 13.064993 * d) * RD, F = (93.272 + 13.22935 * d) * RD, l = L2 + 6.289 * RD * Math.sin(M), b = 5.128 * RD * Math.sin(F);
   return __spreadValues({ n: "Luna" }, ecl2eq(Math.cos(b) * Math.cos(l), Math.cos(b) * Math.sin(l), Math.sin(b)));
 }
-const hereCam = () => camAt(cur1()) || (map ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : pick1(items.filter(playable)));
+const hereCam = () => camAt(cur1()) || (map && !neales() ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : ACASA);
 function lightTime() {
   start();
-  const i = hereCam(), info = P("");
-  let me = { la: 45.9, lo: 25 }, label = "centrul României";
+  const i = camAt(cur1()) || (map && !neales() ? hereCam() : pick1(items.filter(playable))), info = P("");
+  let me = { la: ACASA.la, lo: ACASA.lo }, label = "București";
   const f = (s) => s < 1 ? (s * 1e3).toFixed(1) + " ms" : s < 120 ? s.toFixed(1) + " s" : s < 7200 ? (s / 60).toFixed(1) + " min" : (s / 3600).toFixed(2) + " ore";
   const show1 = () => {
     const d = km([me.la, me.lo], [i.la, i.lo]), T2 = (Date.now() / 864e5 - 10957.5) / 36525, mars = planets(/* @__PURE__ */ new Date())[2].d * 1495978707e-1, v = (173.5034 + (Date.now() - Date.UTC(2026, 11, 23, 21)) / (365.25 * 864e5) * 3.57) * 1495978707e-1, c = 299792.458;
@@ -7511,7 +7515,7 @@ for (const l in LNAMES) if (!I18N[l]) {
   });
 }
 const T = (n) => I18N[lang][n];
-const pt = () => camAt(cur1()) || (map && map.getZoom() >= 5 ? ((c) => ({ n: "".concat(c.lat.toFixed(2), ", ").concat(c.lng.toFixed(2)), c: "", la: c.lat, lo: c.lng, cc: "" }))(map.getCenter().wrap()) : { n: "București", c: "România", la: 44.43, lo: 26.1, cc: "RO" });
+const pt = () => camAt(cur1()) || (map && map.getZoom() >= 5 ? ((c) => ({ n: "".concat(c.lat.toFixed(2), ", ").concat(c.lng.toFixed(2)), c: "", la: c.lat, lo: c.lng, cc: "" }))(map.getCenter().wrap()) : ACASA);
 const gibsDay = (layer, i, h, date) => satURL(GIBS, layer, i.la, i.lo, h, date);
 function sources() {
   start();
@@ -7608,7 +7612,7 @@ function passes() {
 }
 function allAbout() {
   start();
-  const i = camAt(cur1()) || (map ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : hereCam()), src = satSource(i.la, i.lo), w = P("Vreme: se încarcă…"), sat = el("img", { alt: "Satelit" }), cam = el(i.k === "i" ? "img" : i.k === "y" || i.yt ? "img" : "video", { muted: true, autoplay: true, playsInline: true, alt: i.n });
+  const i = camAt(cur1()) || (map ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : nearest(ACASA.la, ACASA.lo)[0]), src = satSource(i.la, i.lo), w = P("Vreme: se încarcă…"), sat = el("img", { alt: "Satelit" }), cam = el(i.k === "i" ? "img" : i.k === "y" || i.yt ? "img" : "video", { muted: true, autoplay: true, playsInline: true, alt: i.n });
   const g = el("div", { className: "wall" }, el("figure", {}, cam, el("figcaption", { textContent: "Camera" })), el("figure", {}, sat, el("figcaption", { textContent: "Satelit" })));
   panel("🌍 " + T(8), P("".concat(i.n, " · ").concat(i.c)), g, w, el("div", { className: "bar" }, B("▶ Camera mare", () => visit(i)), B("📻 Radio", () => tune(i)), B("📺 TV", () => openMedia(i, "tv")), B("🛰 Animație", () => satView(i))));
   if (i.k === "i") {
