@@ -29,12 +29,23 @@ jobs:
     needs: webos-tizen
     runs-on: ubuntu-26.04
     timeout-minutes: 10
-    permissions: {contents: write, actions: read}
+    permissions: {contents: write, actions: read, id-token: write, attestations: write}
     steps:
       - name: pune fișierele în lansarea „aplicatii” (adrese de descărcare stabile)
         env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
         run: |
           gh run download "$GITHUB_RUN_ID" -n ubiqua-tv -D d
           mkdir out; cp d/*.ipk out/ubiqua-webos.ipk; cp d/ubiqua-tizen-nesemnat.zip out/
-          gh release view aplicatii >/dev/null 2>&1 || gh release create aplicatii --title "Aplicații UBIQUA" --notes "Ultimele versiuni. APK semnat de test; Tizen nesemnat." || gh release view aplicatii >/dev/null
+          (cd out && sha256sum ubiqua-webos.ipk ubiqua-tizen-nesemnat.zip > SHA256SUMS-tv.txt)
+      - name: atestare de proveniență (semnătură Sigstore legată de acest depozit)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: |
+            out/ubiqua-webos.ipk
+            out/ubiqua-tizen-nesemnat.zip
+      - name: pune fișierele în lansarea „aplicatii”
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          set -euo pipefail
+          gh release view aplicatii >/dev/null 2>&1 || gh release create aplicatii --title "Aplicații UBIQUA" --notes "Instalare și verificare: tv/README.md din depozit." || gh release view aplicatii >/dev/null
           gh release upload aplicatii out/* --clobber

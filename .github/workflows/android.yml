@@ -14,20 +14,52 @@ jobs:
         with: {distribution: temurin, java-version: '21'}
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
         with: {gradle-version: '8.14.3'}
-      - run: gradle -p android assembleDebug --no-daemon
+      - run: gradle -p android assembleRelease --no-daemon
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with: {name: ubiqua-apk, path: android/app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error}
+        with: {name: ubiqua-apk-nesemnat, path: android/app/build/outputs/apk/release/app-release-unsigned.apk, if-no-files-found: error}
 
-  publicare:
+  semnare:
+    # pasul cu cheia nu rulează cod din depozit sau dependențe, doar uneltele din Android SDK
     needs: apk
     runs-on: ubuntu-26.04
     timeout-minutes: 10
-    permissions: {contents: write, actions: read}
+    permissions: {contents: write, actions: read, id-token: write, attestations: write}
     steps:
+      - name: semnează APK-ul
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          GH_REPO: '${{ github.repository }}'
+          KS_B64: '${{ secrets.ANDROID_KEYSTORE_B64 }}'
+          KS_PASS: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}'
+          KS_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}'
+          KEY_PASS: '${{ secrets.ANDROID_KEY_PASSWORD }}'
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" -n ubiqua-apk-nesemnat -D d
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          KS="$RUNNER_TEMP/ks"; umask 077; mkdir out
+          if [ -n "$KS_B64" ]; then
+            printf '%s' "$KS_B64" | base64 -d > "$KS"
+            export KEY_PASS="${KEY_PASS:-$KS_PASS}"
+            echo "cheie: proprie (secretele ANDROID_*)" > out/SEMNATURA-android.txt
+          else
+            export KS_PASS="test-$GITHUB_RUN_ID" KEY_PASS="test-$GITHUB_RUN_ID" KS_ALIAS=test
+            keytool -genkeypair -keystore "$KS" -storepass:env KS_PASS -keypass:env KEY_PASS -alias test -keyalg RSA -keysize 3072 -validity 10000 -dname CN=UBIQUA-test
+            echo "cheie: de test, nouă la fiecare rulare (la actualizare trebuie dezinstalată versiunea veche)" > out/SEMNATURA-android.txt
+          fi
+          "$BT"apksigner sign --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out out/ubiqua.apk d/app-release-unsigned.apk
+          rm -f "$KS" out/ubiqua.apk.idsig
+          "$BT"apksigner verify --print-certs out/ubiqua.apk | tee -a out/SEMNATURA-android.txt
+          "$BT"zipalign -c -p 4 out/ubiqua.apk
+          (cd out && sha256sum ubiqua.apk > SHA256SUMS-android.txt)
+      - name: atestare de proveniență (semnătură Sigstore legată de acest depozit)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with: {subject-path: out/ubiqua.apk}
       - name: pune fișierele în lansarea „aplicatii” (adrese de descărcare stabile)
         env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
         run: |
-          gh run download "$GITHUB_RUN_ID" -n ubiqua-apk -D d
-          mkdir out; cp d/app-debug.apk out/ubiqua.apk
-          gh release view aplicatii >/dev/null 2>&1 || gh release create aplicatii --title "Aplicații UBIQUA" --notes "Ultimele versiuni. APK semnat de test; Tizen nesemnat." || gh release view aplicatii >/dev/null
+          set -euo pipefail
+          NOTE="Instalare și verificare: tv/README.md din depozit. Semnătura APK-ului: SEMNATURA-android.txt. Tizen se semnează de fiecare utilizator cu certificatul lui Samsung."
+          gh release view aplicatii >/dev/null 2>&1 || gh release create aplicatii --title "Aplicații UBIQUA" --notes "$NOTE" || gh release view aplicatii >/dev/null
+          gh release edit aplicatii --notes "$NOTE"
           gh release upload aplicatii out/* --clobber
