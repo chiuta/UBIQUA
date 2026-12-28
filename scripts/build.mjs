@@ -12,6 +12,7 @@ import {camere, uneste} from './camere.mjs';
 import {oficiale, adreseTv} from './oficiale.mjs';
 import {youtube} from './youtube.mjs';
 import {bucatarii} from './bucatarii.mjs';
+import {inregistrari} from './inregistrari.mjs';
 import {json, okUrl, clean, r4, community, notes, UA, safeFetch, limited} from './lib.mjs';
 const read = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const LIMIT = +(process.env.CHECK_LIMIT || 45000);
@@ -180,6 +181,7 @@ for (const [k, rows] of Object.entries(data)) {
 }
 try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 try { await bucatarii('public/catalog/bucatarii.json', 'community/bucatarii.json'); } catch (e) { console.warn('restaurante:', e.message); }
+try { await inregistrari('community/inregistrari.json', 'public/catalog/inregistrari.json'); } catch (e) { console.warn('înregistrări:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 // playlisturile autorului: se reîmprospătează zilnic; dacă Suno nu răspunde, rămâne copia din app/date/
 try { await (await import('./suno.mjs')).suno('public/date/suno.json'); } catch (e) { console.warn('playlisturile Suno indisponibile:', e.message); }

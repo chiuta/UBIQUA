@@ -10,6 +10,7 @@ const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } ca
 const uses = new Map();
 for (const r of tv) { const h = host(r[5]); if (h) uses.set(h, (uses.get(h) || 0) + 1); }
 const todo = tv.filter(r => !r[3].length && host(r[5]) && uses.get(host(r[5])) === 1 && !/(youtube|youtu|facebook|instagram|wikipedia|twitter|twitch|google)\./.test(host(r[5]) + '.'));
+const simplu = x => String(x).normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const canale = html => new Set([...html.matchAll(/youtube(?:-nocookie)?\.com\/(embed\/live_stream\?channel=UC[\w-]{22}|channel\/UC[\w-]{22}|@[\w.-]{3,40}|user\/[\w-]{2,40}|c\/[\w%-]{2,60})(?![\w-])/g)].map(m => m[1].replace(/[.]+$/, '').replace(/^embed\/live_stream\?channel=/, 'channel/')));
 const subpagini = (html, baza) => [...new Set([...html.matchAll(/href="([^"#]*(?:live|direct|en-vivo|directo|diretta|watch|contact)[^"#]{0,30})"/gi)].map(m => { try { return new URL(m[1], baza).href; } catch { return ''; } }))].filter(u => host(u) === host(baza)).slice(0, 3);
 const get = async u => { const r = await safeFetch(u, {headers: {'user-agent': UA}, timeout: 12000}); if (!r.ok) throw new Error(r.status); return (await limited(r, 4e6)).toString('utf8'); };
@@ -31,6 +32,11 @@ await Promise.all(Array.from({length: 24}, async () => {
       if (!links.size) for (const u of subpagini(html, r[5])) {
         try { links = canale(await get(u)); } catch { /* pagina lipsă */ }
         if (links.size) break;
+      }
+      // mai multe canale pe pagină: îl luăm numai pe cel al cărui nume se potrivește cu al postului
+      if (links.size > 1) {
+        const n = simplu(r[0]), l = [...links].filter(x => { const h = simplu(x.replace(/^(@|user\/|c\/)/, '')); return !x.startsWith('channel/') && n.length >= 5 && h.length >= 5 && (h.startsWith(n) || n.startsWith(h)); });
+        links = new Set(l.length === 1 ? l : []);
       }
       if (links.size === 1) {
         const l = [...links][0];

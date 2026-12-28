@@ -804,6 +804,16 @@ function mapApp(la,lo,name){const a=(+la).toFixed(5),o=(+lo).toFixed(5),web=`htt
  if(document.documentElement.classList.contains('tvmode'))return qr_show(web,name||'Hartă');
  if(/Android/i.test(navigator.userAgent)){location.href=`geo:${a},${o}?q=${a},${o}`;return}
  window.open(web,'_blank','noopener')}
+/* post fără flux: emisiunile înregistrate pe care le publică el însuși (fluxul RSS de pe site) */
+let INREG;
+async function inreg(e,me){const feed=feedUrl();if(!feed)return;
+ INREG=INREG||fetch(feed+'inregistrari.json').then(r=>r.ok?r.json():[]).catch(()=>{INREG=null;return[]});
+ const x=(await INREG).find(r=>r[0]===e.name&&r[1]===e.cc);if(!x||me!==shw)return;
+ const v=el('video',{controls:true,autoplay:true,playsInline:true}),info=el('div'),lista=el('select',{'aria-label':'Emisiuni înregistrate'},...x[2].map((p,i)=>el('option',{value:i,textContent:(p[2]?p[2]+' · ':'')+p[0]})));
+ const pune=i=>{lista.value=i;v.src=x[2][i][1];v.play()?.catch(()=>{})};
+ lista.onchange=()=>pune(+lista.value);v.onended=()=>{const i=+lista.value+1;if(i<x[2].length)pune(i)};v.volume=$('vv').value;
+ info.textContent='📼 Postul nu are flux în direct aici: rulează emisiuni înregistrate publicate de el.';
+ $('pl').replaceChildren(v);$('pm').replaceChildren(info,lista,...(e.page?[B('🌐 Pagina oficială',()=>openPage(e.page,e.name))]:[]));if(!au.paused)au.pause();pune(0)}
 function show(k,alt=0){const was=!!document.querySelector('#pl>.tcard:not([hidden])');stopTV();if(!vlist.length)return;const me=shw;let crd=null,crdT=0;
  const cardKeys=()=>$('player').classList.contains('zap')?'▲ ▼  ·  OK ☰':'',cardOff=()=>{clearTimeout(crdT);crd?.hide()};vi=(k+vlist.length)%vlist.length;const e=vlist[vi],u=e.urls[alt],kind=e.yt?'y':e.kind;
  $('player').hidden=false;epgShow(e);$('dt').textContent=title(e);const fd=favOfEntry(e);$('pfav').hidden=!fd;$('pfav').textContent=favHas(fd)?'★':'☆';$('pfav').onclick=()=>favToggle(fd);const hl=hashOf(e);setHash(hl);$('psh').hidden=!hl;$('pgeo').hidden=!e.pos;$('pgeo').onclick=()=>mapApp(e.pos[0],e.pos[1],e.name);$('dy').href=e.page||u;$('pm').textContent='';
@@ -817,7 +827,7 @@ function show(k,alt=0){const was=!!document.querySelector('#pl>.tcard:not([hidde
   if(zap.failed())return;
   if(hunt>0&&vlist.length>1){hunt--;const k=vi;$('pm').textContent='🔎 Nu merge, trec mai departe…';const t=shw;return void setTimeout(()=>{if(t===shw&&vi===k&&vlist[vi]===e&&!$('player').hidden)show(nextPlay(vlist,k,hdir))},600)}for(const id of['ql','au2','tx'])$(id).hidden=true;$('pm').textContent=location.protocol==='https:'&&/^http:/.test(u)?'⚠ Postul transmite nesecurizat (http) și browserul îl blochează aici. Încearcă „📲 Alt player” sau „🔎”.':'⚠ Nu poate fi redat aici (oprit, blocat geografic sau refuzat de browser). Încearcă „📲 Alt player” (de exemplu VLC) sau „🔎 Următorul care merge”.';if(e.row&&e.row[5])$('pm').append(' ',B('🌐 Pagina oficială',()=>openPage(e.row[5],e.name)));$('pm').scrollIntoView?.({block:'nearest'});why(u,e)};
  /* fără flux cu dovadă: postul se vede numai pe pagina lui */
- if(!u){crd=testCard();$('pl').replaceChildren(crd.el);crd.show(e.name,'fail',cardKeys(),'Se vede doar pe pagina oficială a postului.');crd.el.classList.add('solo');if(e.page)$('pm').replaceChildren(B('🌐 Pagina oficială',()=>openPage(e.page,e.name)));return}
+ if(!u){crd=testCard();$('pl').replaceChildren(crd.el);crd.show(e.name,'fail',cardKeys(),'Se vede doar pe pagina oficială a postului.');crd.el.classList.add('solo');if(e.page)$('pm').replaceChildren(B('🌐 Pagina oficială',()=>openPage(e.page,e.name)));inreg(e,me);return}
  let m;if(e.kind==='i'){m=el('img',{alt:e.name,onerror:fail,onload:()=>{hunt=0;cardOff()}});const load=()=>m.src=u+(u.includes('?')?'&':'?')+'t='+Date.now();load();vshot=setInterval(load,60000);$('pm').textContent='Imagine reîmprospătată la 60 s.'}
  else if(e.kind==='p'){m=el('iframe',{src:u,sandbox:'allow-scripts allow-same-origin allow-presentation allow-popups',title:e.name,allow:'autoplay; fullscreen; picture-in-picture',allowFullscreen:true});if(!au.paused)au.pause()}
  else if(kind==='y'){if(location.protocol==='file:'){$('pm').textContent='YouTube nu rulează dintr-un fișier local: apasă „Sursa”.';m=el('img',{alt:e.name,src:'https://i.ytimg.com/vi/'+ytid(u)+'/hqdefault.jpg'})}else m=el('iframe',{src:u,sandbox:'allow-scripts allow-same-origin allow-presentation allow-popups',title:e.name,allow:'autoplay; fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'})}
