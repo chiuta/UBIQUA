@@ -548,6 +548,13 @@ let layerCtl;function initMap(){if(!window.L){$('map').textContent='Harta nu s-a
  tpts=Object.entries(nt).filter(([c])=>by[c]).map(([c,n])=>({n:`TV ${names.of(c)}: ${n} canale`,cc:c,tv:1,la:med(by[c].map(p=>p.la)),lo:med(by[c].map(p=>p.lo))}));
  map.on('moveend overlayadd',draw)}
 function toRadio(s){return{name:s[0],url_resolved:s[1],cc:s[2],hls:s[6],lg:s[7]}}
+/* pe site, lista mare de radiouri vine separat, după ce pagina e deja folosibilă (în aplicații și în fișierul complet e înăuntru) */
+let radioGata=null;
+async function loadRadioFile(u){try{let j;for(let t=0;;t++){try{j=await gz(u);break}catch(e){if(t>=3)throw e;await new Promise(ok=>setTimeout(ok,4000<<t))}}
+  const rows=[];for(let a=0;a<j.radio.length;a+=4000){await tick_();for(const r of cleanRows('radio',j.radio.slice(a,a+4000)))rows.push(r)}
+  const by=new Map(rows.map(r=>[r[1],r]));CAT.radio=CAT.radio.filter(a=>{const r=(a[8]||[a[1]]).map(x=>by.get(x)).find(Boolean);if(r){r[8]=a[8];return false}return true}).concat(rows);
+  radioGata=null;ccGrid=null;badges();$('stat').textContent=$('stat').textContent.replace(/[0-9.]+ radiouri/,CAT.radio.length+' radiouri');document.dispatchEvent(new Event('ubq-radio'));if($('q').value.trim().length>1)search()}
+ catch(e){$('stat').textContent='Lista de radiouri nu s-a putut încărca. Reîncarcă pagina.'}}
 /* posturile de radio care apar în lista TV (cu imagine din studio) se mută la Radio; imaginea rămâne disponibilă */
 const isRadioTV=n=>/\bradio|radio\b|\bFM\b/i.test(n)&&!/televi|t[eé]l[eé]|televizi|radio[- ]?canada|radio[- ]?tv\b|radio y tv|radio e tv|radio and tv/i.test(n);
 function splitRadio(){const byUrl=new Map(CAT.radio.map(r=>[r[1],r])),keep=[],add=[];for(const c of CAT.tv){if(!isRadioTV(c[0])){keep.push(c);continue}const u=c[3];if(!u.length)continue;const have=u.map(x=>byUrl.get(x)).find(Boolean);if(have)have[8]=u;else add.push([c[0],u.find(usable)||u[0],c[1],null,null,'video',u.some(x=>/\.m3u8/i.test(x))?1:0,'',u])}CAT.tv=keep;CAT.radio=add.concat(CAT.radio)}
@@ -792,7 +799,7 @@ function tara(cc){const name=land(cc),pos=ccPos(cc),media=m=>openMedia({n:'📍 
   el('h3',{textContent:'🍲 Restaurante cu bucătăria țării, lângă '+ACASA.n}),out);food();setTara(cc,{map:false});taraMap(cc)}
 function openSec(id,cat){const d=$('sec-'+id);if(!d)return;d.open=true;d.scrollIntoView();if(!cat)return;let n=0;const go=()=>{const b=[...d.querySelectorAll('.hub-cats button')].find(x=>x.dataset.c===cat);if(b){if(!b.classList.contains('on'))b.click()}else if(++n<30)setTimeout(go,300)};go()}
 const radioHash=s=>'#post='+(s.cc||'')+'/'+encodeURIComponent(s.name);
-function openPlaceLink(){const p=location.hash.match(/^#post=([A-Z]{2})?\/(.+)$/);
+function openPlaceLink(){if(radioGata&&/^#(post=|radio=|tara=)/.test(location.hash)){$('stat').textContent='Se încarcă radiourile…';radioGata.then(()=>{if(!radioGata)openPlaceLink()});return}const p=location.hash.match(/^#post=([A-Z]{2})?\/(.+)$/);
  if(p){let n;try{n=decodeURIComponent(p[2])}catch{return}const s=CAT&&CAT.radio.find(r=>(r[2]||'')===(p[1]||'')&&r[0]===n&&usable(r[1]));if(!s)return notFound();stopTV();radios=[toRadio(s)];playRadio(0);return}
  let m=location.hash.match(/^#(radio|televiziune|tara)=([A-Za-z]{2})$/);
  if(m){const cc=m[2].toUpperCase();if(!CAT||!land(cc))return;if(m[1]==='tara')return tara(cc);const pos=ccPos(cc);return openMedia({n:'📍 '+land(cc),cc,c:'',la:pos?pos.la:0,lo:pos?pos.lo:0},m[1]==='radio'?'radio':'tv')}
@@ -2090,10 +2097,13 @@ async function boot(){$('stat').textContent='Se deschide catalogul…';
  if(document.readyState==='loading')await new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true}));
  const old=!window.DecompressionStream;
  const src=old?null:Uint8Array.fromBase64?new Blob([Uint8Array.fromBase64($('gz').textContent)]).stream():(await fetch('data:application/octet-stream;base64,'+$('gz').textContent)).body;
+ const radioSrc=$('gz').dataset.radio;
  const gzText=old?new TextDecoder().decode(fflate.gunzipSync(Uint8Array.from(atob($('gz').textContent),c=>c.charCodeAt(0)))):'';$('gz').remove();
  const data={};{const txt=old?gzText:await new Response(src.pipeThrough(new DecompressionStream('gzip'))).text();for(const line of txt.split('\n')){await tick_();if(line)Object.assign(data,JSON.parse(line))}}
+ data.radio=data.radio||[];
  for(const k of['radio','tv','cams']){const out=[],all=data[k];for(let a=0;a<all.length;a+=4000){await tick_();for(const row of cleanRows(k,all.slice(a,a+4000)))out.push(row)}data[k]=out}
  CAT=data;await loadStored();splitRadio();
+ if(radioSrc&&!(catDates.radio>CAT_DATE))radioGata=loadRadioFile(radioSrc);
  const cn={traffic:'Camere rutiere',scenic:'Camere – peisaje',water:'Camere – ape',weather:'Camere – meteo',other:'Camere – diverse'},rn=new Intl.DisplayNames(DL,{type:'region'}),cnames=new Map(),country=c=>{let v=cnames.get(c);if(v===undefined){try{v=c?rn.of(c):'Țară neprecizată'}catch{v=c}cnames.set(c,v)}return v};let seen_=0;
  for(const[n,la,lo,cc,cat,src,url,k,m]of CAT.cams){if(++seen_%8000===0)await tick_();const c=country(cc);items.push({n,la,lo,cc,c,cat:cn[cat]||cn.other,sub:c,src,url,k,m,yt:''})}
  await tick_();initMap();await tick_();menu();render();await tick_();initX();initX2();initX3();$('ms2').onclick=()=>{const c=map?.getCenter().wrap(),v=camAt(cur1());satView(v||(c?{n:'Centrul hărții',la:c.lat,lo:c.lng}:null))};initX4();{const s=el('details',{open:true},el('summary',{textContent:'✨ Ferestre noi'}),el('div',{className:'bar exp'},...[['🪟 Fereastră în lume',()=>windowWorld()],['🏡 Fereastra de acasă',homeWindow],['🦯 Pentru nevăzători',()=>blind()],['🗣 Limbi rare',rareLanguages],['🌇 Ora de aur',golden],['🛰 Atunci și acum',thenNow],['✍️ Corespondent local',correspondent]].map(([n,f])=>B(n,f))));s.id='newwin';$('new').before(s);if(document.body.classList.contains('simple'))$('home').after(s)}$('sec-ham').addEventListener('toggle',()=>{$('sec-ham').open?ham():ham_off?.()});modWire();accordion();$('stat').textContent+=` · ${CAT.radio.length} radiouri · ${CAT.tv.length} canale TV · catalog din ${[catDates.cams,catDates.tv,catDates.radio].sort()[0]}`;skyev_boot();alarm_boot();autoUpdate();openLink();$('rfl').before(sleepBtn());if(location.hash==='#fereastra')windowWorld();kids_boot();booted_();setTimeout(morePhotos,2500)}
@@ -2243,6 +2253,7 @@ let picked=false;/* canal ales din listă (rămâne pe ecran cu butoanele lui) s
 const saved=()=>{try{return JSON.parse(localStorage.getItem('ubq_cine'))||{}}catch{return{}}};
 const save=()=>{try{localStorage.setItem('ubq_cine',JSON.stringify({mode,cc,ix,auto}))}catch{}};
 const nm=c=>/^[A-Z]{2}$/.test(c)?land(c):c&&c!=='??'?c:'Altele';
+document.addEventListener('ubq-radio',()=>{delete data.radio});
 function load(m){if(data[m]&&m!=='photo'&&(m!=='moon'||Date.now()-data[m].at<120000))return data[m];const g={};const add=(c,o)=>(g[c]||(g[c]=[])).push(o);
  if(m==='tv')for(const c of CAT.tv){const u=c[3].filter(usable),w=c[5]||'';if(u.length)add(c[1],{n:c[0],u,w});else if(w){const y=ytEmbed(w);add(c[1],y?{n:c[0],yt:y,w}:{n:c[0],u:[],w,pg:1})}}
  else if(m==='radio')for(const s of CAT.radio){if(usable(s[1]))add(s[2],{n:s[0],u:s[8]?s[8].filter(usable):[s[1]],u0:s[1],hls:s[6],v:s[8]?1:0})}

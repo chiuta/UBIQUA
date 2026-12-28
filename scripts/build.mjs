@@ -1,6 +1,7 @@
 // Construiește catalogul zilnic în public/catalog/ și arhiva în archive/.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync} from 'node:fs';
-import {gzipSync} from 'node:zlib';
+import {gzipSync, gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {epg} from './epg.mjs';
 import {tvmaze} from './tvmaze.mjs';
 import {arhive} from './arhive.mjs';
@@ -218,6 +219,19 @@ cpSync('archive', 'public/catalog/archive', {recursive: true});
 // adresa veche /app/ trimite la pagina principală
 mkdirSync('public/app', {recursive: true}); writeFileSync('public/app/index.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><a href="../">UBIQUA</a>');
 if (existsSync('app')) cpSync('app', 'public', {recursive: true});
+// pe site, radiourile stau într-un fișier separat: pagina pornește fără să le aștepte; ubiqua-complet.html le are înăuntru (pentru folosire offline)
+try {
+  const html = readFileSync('public/index.html', 'utf8'), m = html.match(/<script id="gz" type="text\/plain">([^<]*)<\/script>/);
+  const lines = gunzipSync(Buffer.from(m[1], 'base64')).toString('utf8').split('\n').filter(Boolean), rest = []; let radio = null;
+  for (const l of lines) { const o = JSON.parse(l); if (o.radio) { radio = o.radio; delete o.radio; } if (Object.keys(o).length) rest.push(JSON.stringify(o)); }
+  if (!radio?.length) throw Error('fără radio');
+  const bin = gzipSync(JSON.stringify({radio}), {level: 9}), name = `date/radio-${createHash('sha256').update(bin).digest('hex').slice(0, 12)}.bin`;
+  mkdirSync('public/date', {recursive: true}); writeFileSync('public/' + name, bin);
+  writeFileSync('public/ubiqua-complet.html', html);
+  writeFileSync('public/index.html', html.replace(m[0], () => `<script id="gz" type="text/plain" data-radio="${name}">${gzipSync(rest.join('\n'), {level: 9}).toString('base64')}</script>`));
+  const sw = readFileSync('public/sw.js', 'utf8'); writeFileSync('public/sw.js', sw.replace("'./icon-192.png'", `'./icon-192.png','./${name}'`).replace('lib=/', `lib=/\\/date\\/radio-\\w+\\.bin$/.test(u.pathname)||/`));
+  console.log('radio separat:', name, bin.length);
+} catch (e) { console.warn('radiourile rămân în pagină:', e.message); }
 console.log(manifest.counts, manifest.hidden, `cer: ${day.sky.length}, cutremure: ${day.quakes.length}`);
 // toate fișierele sunt scrise sincron; conexiunile rămase deschise de la fluxuri nu trebuie să țină procesul în viață
 process.exit(0);
