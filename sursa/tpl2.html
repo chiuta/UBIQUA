@@ -673,13 +673,39 @@ let rhls,rdir=1;function stopRadio(){npStop();epgRadio();au._t=(au._t||0)+1;rhls
 const epgKey=s=>String(s).normalize('NFD').replace(RX_M,'').toLowerCase().replace(/\+/g,'plus').replace(/\b(fhd|uhd|hd|sd|4k)\b/g,'').replace(RX_NW,'');
 const epgC=new Map();
 const epgLoad=cc=>{const c=cc==='MD'?'RO':cc,b=feedUrl();if(!b||!/^[A-Z]{2}$/.test(c))return Promise.resolve(null);if(!epgC.has(c))epgC.set(c,gz(b+'epg/'+c+'.json.gz').catch(()=>null));return epgC.get(c)};
-async function epgFor(name,cc,radio){const g=await epgLoad(cc);if(!g)return null;const k=epgKey(name),l=(radio?['r:'+k]:[k,k.replace(/^tv|tv$/g,''),k+'tv']).map(x=>Object.hasOwn(g,x)&&g[x]).find(Array.isArray);return l?l.filter(p=>Array.isArray(p)&&(p[0]+p[1])*6e4>Date.now()):null}
+/* programul utilizatorului (XMLTV propriu), păstrat numai pe dispozitiv; are prioritate față de catalog */
+let epgOwn={};
+const epgDb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('ubq_epg',1);o.onupgradeneeded=()=>o.result.createObjectStore('g');o.onerror=()=>no(o.error);o.onsuccess=()=>{const db=o.result,t=db.transaction('g',mode),q=fn(t.objectStore('g'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{db.close();no(t.error)}}});
+const epgReady=new Promise(ok=>{try{epgDb('readonly',s=>s.get('own')).then(g=>{if(g)epgOwn=g;ok()},ok)}catch(e){ok()}});
+function xmltv(x){const ent=s=>s.replace(/&(amp|lt|gt|quot|apos|#\d+);/g,(_,e)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[e]||String.fromCharCode(+e.slice(1))),
+  time=s=>{const m=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)? ?(?:([+-])(\d\d)(\d\d))?/.exec(s);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6]||0)-(m[7]==='-'?-1:1)*((+m[8]||0)*60+(+m[9]||0))*6e4:NaN},
+  ids={},out={},from=Date.now()-6*36e5,to=Date.now()+8*864e5;let m;
+ const rc=/<channel id="([^"]*)"[^>]*>([\s\S]*?)<\/channel>/g,rn=/<display-name[^>]*>([^<]*)</g,rp=/<programme ([^>]*)>([\s\S]*?)<\/programme>/g;
+ while(m=rc.exec(x)){const id=m[1],l=[id.replace(/\.\w\w\d?$/,'').replace(/\./g,' ')];let n;rn.lastIndex=0;while(n=rn.exec(m[2]))l.push(n[1]);ids[id]=l.map(s=>epgKey(ent(s))).filter(Boolean)}
+ while(m=rp.exec(x)){const at=k=>(new RegExp('\\b'+k+'="([^"]*)"').exec(m[1])||[])[1]||'',id=at('channel'),a=time(at('start')),b=time(at('stop'));if(!(b>from&&a<to&&b>a))continue;
+  const t=ent((/<title[^>]*>([^<]*)</.exec(m[2])||[])[1]||'').slice(0,90),c=ent((/<category[^>]*>([^<]*)</.exec(m[2])||[])[1]||'').slice(0,30);if(!t)continue;
+  for(const k of ids[id]||[epgKey(id)])(out[k]||(out[k]=[])).push([Math.round(a/6e4),Math.round((b-a)/6e4),t,c])}
+ for(const k in out)out[k].sort((a,b)=>a[0]-b[0]);return out}
+async function epgImport(blob){if(blob.size>8e7)throw Error('fișier prea mare');let b=new Uint8Array(await new Response(blob).arrayBuffer());
+ if(b[0]===31&&b[1]===139)b=window.DecompressionStream?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):fflate.gunzipSync(b);
+ if(b.length>3e8)throw Error('fișier prea mare');const g=xmltv(new TextDecoder().decode(b)),n=Object.keys(g).length;if(!n)throw Error('nu are programe pentru zilele următoare');
+ epgOwn=g;try{await epgDb('readwrite',s=>s.put(g,'own'))}catch(e){}return n}
+function epgDialog(){const msg=el('p',{role:'status'}),file=el('input',{type:'file',accept:'.xml,.gz,application/xml,text/xml,application/gzip'}),url=el('input',{type:'url',placeholder:'https://…/program.xml.gz',value:store.get('ubq_xmltv','')}),
+  done=async p=>{msg.textContent='Se citește…';try{await epgImport(await p());msg.textContent='Gata: programul a fost încărcat. Redeschide Ghidul TV.'}catch(e){msg.textContent='Nu a mers: '+e.message}},
+  close=()=>d.remove(),d=el('div',{role:'dialog'},el('h3',{textContent:'📥 Programul meu TV (XMLTV)'}),
+   el('p',{textContent:'Catalogul are program doar pentru unele canale (sursa: TVmaze, CC BY-SA 4.0). Dacă ai un fișier XMLTV pe care ai dreptul să îl folosești, încarcă-l; rămâne numai pe acest dispozitiv. Canalele se potrivesc după nume.'}),
+   file,el('p',{},url,el('button',{textContent:'Preia de la adresă',onclick:()=>{store.set('ubq_xmltv',url.value);done(async()=>{const r=await fetch(url.value,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error(r.status);return r.blob()})}})),
+   msg,el('button',{textContent:'Șterge programul meu',onclick:()=>{epgOwn={};epgDb('readwrite',s=>s.delete('own')).catch(()=>{});msg.textContent='Șters.'}}),' ',el('button',{textContent:'✕ Închide',onclick:close}));
+ url.setAttribute('aria-label','Adresa fișierului XMLTV');d.style.cssText='position:fixed;z-index:99999;left:4%;right:4%;top:8%;max-width:36em;margin:auto;max-height:84vh;overflow:auto;background:#111a2e;color:#fff;border:1px solid #889;border-radius:12px;padding:16px';
+ d.onkeydown=e=>{e.stopPropagation();if(e.keyCode===27||e.keyCode===461||e.keyCode===10009)close()};(document.fullscreenElement||document.body).append(d);file.focus();file.onchange=()=>{if(file.files[0])done(async()=>file.files[0])}}
+async function epgFor(name,cc,radio){await epgReady;const k=epgKey(name),ks=radio?['r:'+k]:[k,k.replace(/^tv|tv$/g,''),k+'tv'],pick=g=>ks.map(x=>Object.hasOwn(g,x)&&g[x]).find(Array.isArray);
+ let l=radio?null:pick(epgOwn);if(!l||!l.some(p=>(p[0]+p[1])*6e4>Date.now())){const g=await epgLoad(cc);if(!g)return null;l=pick(g)}return l?l.filter(p=>Array.isArray(p)&&(p[0]+p[1])*6e4>Date.now()):null}
 const hm=m=>new Date(m*6e4).toLocaleTimeString('ro',{hour:'2-digit',minute:'2-digit'});
 const onAir=l=>l?.find(p=>p[0]*6e4<=Date.now());
 const kind=c=>/film/i.test(c)?'🎬 ':/serial/i.test(c)?'📺 ':'';
 let epgN=0,epgT;
 async function epgShow(e){const n=++epgN,box=$('epg');clearInterval(epgT);box.hidden=true;box.replaceChildren();if(e?.kind!=='t')return;
- const draw=async()=>{if(!await epgLoad(e.cc))return;const l=await epgFor(e.row?.[0]||e.name,e.cc);if(n!==epgN)return;const open=box.querySelector('details')?.open,cur=onAir(l),nx=l?.[cur?1:0];box.hidden=false;
+ const draw=async()=>{const l=await epgFor(e.row?.[0]||e.name,e.cc);if(n!==epgN)return;const open=box.querySelector('details')?.open,cur=onAir(l),nx=l?.[cur?1:0];box.hidden=false;
   if(!l?.length)return box.replaceChildren(el('small',{textContent:'Grila de programe nu este disponibilă pentru acest post.'}));
   const line=(p,tag)=>`${tag} ${kind(p[3])}${p[2]} · ${hm(p[0])}–${hm(p[0]+p[1])}${p[3]?' · '+p[3]:''}`;
   let day='';const rows=[];for(const p of l){const d=new Date(p[0]*6e4).toLocaleDateString('ro',{weekday:'long',day:'numeric',month:'long'});if(d!==day)rows.push(el('h4',{textContent:day=d}));rows.push(el('div',{className:p===cur?'now':'',textContent:`${hm(p[0])}  ${kind(p[3])}${p[2]}`}))}
@@ -2464,12 +2490,12 @@ const plTs=window.tsButtons(),plSync=()=>{plTs.hidden=!$('pl').querySelector('vi
 let area;
 const info=el('div',{className:'gi'}),vid=el('video',{playsInline:true,muted:false}),note=el('span',{className:'gnote'}),gcd=testCard(),pv=el('div',{className:'gv'},vid,gcd.el,note),
  cats=el('div',{className:'gc'}),timeline=el('div',{className:'gt'}),rowsBox=el('div',{className:'gr'}),hint=el('div',{className:'gh'});
-hint.textContent='↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
+hint.textContent='Program: TVmaze (CC BY-SA 4.0) sau fișierul tău · ↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
 root.append(pv,el('div',{className:'gtop'},info),el('div',{className:'gmain'},cats,(area=el('div',{className:'gg'},timeline,rowsBox))),hint);
 setInterval(()=>{if(!root.hidden)legible(root,!gcd.on&&vid.videoWidth?vid:null)},1200);
 let groups={},keys=[],cur='RO',list=[],r=0,t0=0,tsel=0,side=false,csel=0,hls=null,playing=null,tmo=0,later=0,tick=0,seq=0,prev=null;
 const id=c=>c.cc+'|'+c.n,now=()=>Math.floor(Date.now()/6e4);
-function index(){if(keys.length||!CAT)return;for(const c of CAT.tv){const u=c[3].filter(usable);if(u.length)(groups[c[1]]||(groups[c[1]]=[])).push({n:c[0],cc:c[1],u,epg:undefined})}
+function index(){if(keys.length||!CAT)return;for(const c of CAT.tv){const u=c[3].filter(usable);if(u.length)(groups[c[1]]||(groups[c[1]]=[])).push({n:c[0],cc:c[1],u,page:/^https?:\/\//i.test(c[5]||'')?c[5]:'',epg:undefined})}
  keys=Object.keys(groups).filter(k=>/^[A-Z]{2}$/.test(k)).sort((a,b)=>land(a).localeCompare(land(b),'ro'));for(const k of keys)groups[k].sort((a,b)=>a.n.localeCompare(b.n,'ro'));keys.unshift('★')}
 const channels=k=>k==='★'?Object.values(groups).reduce((a,g)=>a.concat(g.filter(c=>tvFav.has(id(c)))),[]):groups[k]||[];
 async function setCat(k){const me=++seq;cur=k;csel=Math.max(0,keys.indexOf(k));list=channels(k);r=0;off=null;paint();
@@ -2505,9 +2531,9 @@ function bind(area){area.addEventListener('wheel',e=>{e.preventDefault();const k
 function describe(){const c=list[r];if(!c)return info.replaceChildren();const p=at(c,tsel),nx=c.epg&&p&&c.epg[c.epg.indexOf(p)+1];
  const bar=el('div',{className:'gpr'},el('span'));if(p)bar.firstChild.style.width=Math.max(0,Math.min(100,(now()-p[0])/p[1]*100))+'%';
  info.replaceChildren(...[el('small',{textContent:`${r+1} · ${c.n} · ${land(c.cc)}`}),el('h2',{textContent:p?p[2]:c.n}),
-  el('p',{textContent:p?`${hm(p[0])} – ${hm(p[0]+p[1])} · ${p[1]} min${p[3]?' · '+p[3]:''}`:'Transmisiune în direct'}),p&&p[0]<=now()&&bar,nx&&el('p',{className:'gnx',textContent:`Urmează ${hm(nx[0])}: ${nx[2]}`}),
+  el('p',{textContent:p?`${hm(p[0])} – ${hm(p[0]+p[1])} · ${p[1]} min${p[3]?' · '+p[3]:''}`:'Transmisiune în direct · fără program în catalog'}),p&&p[0]<=now()&&bar,nx&&el('p',{className:'gnx',textContent:`Urmează ${hm(nx[0])}: ${nx[2]}`}),
   p&&p[0]>now()&&el('p',{className:'gnx',textContent:`Începe peste ${p[0]-now()} min. OK deschide canalul în direct.`}),
-  el('div',{},el('button',{textContent:'⛶ Ecran complet',onclick:full}),el('button',{textContent:tvFav.has(id(c))?'★ Scoate din favorite':'☆ Favorit',onclick:star}),el('button',{textContent:'✕ Închide',onclick:close}),...ovButtons(),window.tsButtons())].filter(Boolean))}
+  el('div',{},...[el('button',{textContent:'⛶ Ecran complet',onclick:full}),el('button',{textContent:tvFav.has(id(c))?'★ Scoate din favorite':'☆ Favorit',onclick:star}),c.page&&el('button',{textContent:'🌐 Programul la post',onclick:()=>openPage(c.page,c.n)}),el('button',{textContent:'📥 Programul meu',onclick:epgDialog}),el('button',{textContent:'✕ Închide',onclick:close}),...ovButtons(),window.tsButtons()].filter(Boolean))].filter(Boolean))}
 let gcT=0;const GK='↑ ↓  ·  OK ⛶',gcOff=()=>{clearTimeout(gcT);gcd.hide()};
 function halt(){clearTimeout(tmo);clearTimeout(later);gcOff();if(hls){hls();hls=null}vid.onplaying=vid.onerror=vid.onloadeddata=null;vid.pause();vid.removeAttribute('src');vid.load();playing=null}
 function start(c){

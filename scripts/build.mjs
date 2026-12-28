@@ -2,6 +2,7 @@
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {epg} from './epg.mjs';
+import {tvmaze} from './tvmaze.mjs';
 import {arhive} from './arhive.mjs';
 import * as freetv from './freetv.mjs';
 import {camCountries, stationCountry} from './tari.mjs';
@@ -164,6 +165,7 @@ for (const [k, rows] of Object.entries(data)) {
 }
 // grila de programe din ghiduri TV terțe nu se mai republică implicit (drepturile asupra bazelor de date ale acelor ghiduri)
 if (process.env.EPG === '1') try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
+else try { await tvmaze(data.tv, 'public/catalog/epg'); } catch (e) { console.warn('grila TVmaze indisponibilă:', e.message); }
 try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 // playlisturile autorului: se reîmprospătează zilnic; dacă Suno nu răspunde, rămâne copia din app/date/

@@ -93,6 +93,8 @@ Imaginile și fluxurile aparțin operatorilor lor.
   de mai puțin de 70 de ani – lista Gutenberg le ascunde)
 - Arhive TV publice: Wikimedia Commons, MediathekViewWeb, Open Beelden, NASA, ESO, media.ccc.de (licența fiecărei lucrări aparține sursei)
 - Domeniu public: Wikisource, Project Gutenberg (oglinda Internet Archive), Internet Archive, Wikimedia Commons, NASA, Wellcome Collection, Library of Congress, Openverse
+- Grila de programe: TVmaze, https://www.tvmaze.com (API sub CC BY-SA 4.0), filtrată la canalele din catalog.
+- Utilizatorul își poate încărca propriul fișier XMLTV; rămâne numai pe dispozitivul lui.
 - Grila de programe din ghiduri TV terțe (epgshare01.online, iptv-epg.org) este oprită implicit; se pornește
   numai cu EPG=1 la construirea catalogului.
 
