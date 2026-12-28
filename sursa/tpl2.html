@@ -454,18 +454,17 @@ function reveal(e){for(let d=e&&e.closest('details');d;d=d.parentElement.closest
 let gridDirty=false;
 function badges(){const n=(i,v)=>$('n-'+i).textContent=v?v.toLocaleString('ro'):'';if(!CAT)return;n('places',items.length);n('media',CAT.radio.length+CAT.tv.length);n('films',TROM.length+Object.values(WFILMS).reduce((a,x)=>a+x[1].length,0));
  n('sky',$('skyb').querySelectorAll('button').length);n('discover',$('sec-discover').querySelectorAll('button').length);n('mine',$('mineb').querySelectorAll('button').length);orderByCount()}
-/* categoriile cu număr stau la început, de la cel mai mare la cel mai mic; celelalte își păstrează ordinea */
-/* rubricile stau pe familii, fiecare cu culoarea ei; în familie, cele cu număr sunt primele, descrescător */
-const GRUPE=[['av','Privește și ascultă','media ecoul shows city films videoteca muzica podcasts arhive autosub alarm sounds ptlive'],['loc','Locuri și hărți','places photos pano atlas unesco themes straturi guide near worldclock'],
- ['nat','Cer, vreme și natură','sky skyev spatiu launches radar air health sea alerts nature viata pamant energie'],['cit','Citit și învățat','news science reader books biblio pdomain enciclo invata art timp'],
- ['tar','Țări și date','tari romania portaluri datelive'],['dru','Drum și ajutor','transit parking mobil sos'],['joc','Joacă și timp liber','discover joaca kids sport gusturi'],['al','Ale mele','mine ham']];
+/* rubricile stau pe familii, fiecare cu culoarea ei; ordinea e cea de mai jos, de la cele mai atractive la cele de nișă */
+const GRUPE=[['av','Privește și ascultă','media films shows city videoteca muzica podcasts arhive ptlive sounds autosub alarm ecoul'],['loc','Locuri și hărți','places pano photos atlas unesco guide near themes straturi worldclock'],
+ ['nat','Cer, vreme și natură','sky moon spatiu viata pamant nature skyev launches radar alerts air health sea energie'],['cit','Citit și învățat','news art books enciclo timp biblio science invata pdomain reader'],
+ ['tar','Țări și date','romania tari datelive portaluri'],['dru','Drum și ajutor','traffic transit parking mobil sos'],['joc','Joacă și timp liber','discover joaca gusturi sport kids'],['al','Ale mele','mine ham']];
 const GH=new Map();
-function orderByCount(){const secs=[...document.querySelectorAll('.acc>.sec')],num=d=>{const b=d.querySelector('summary .badge');return b&&+b.textContent.replace(/\D/g,'')||0};
+function orderByCount(){const secs=[...document.querySelectorAll('.acc>.sec')];
  if(!secs.length)return;const want=[],used=new Set();
  for(const[g,t,ids]of GRUPE){const l=ids.split(' ').map(i=>$('sec-'+i)).filter(d=>d&&secs.indexOf(d)>=0);if(g==='al')l.push(...secs.filter(d=>d.id!=='sec-map'&&!used.has(d)&&l.indexOf(d)<0));
   if(!l.length)continue;if(!GH.has(g)){const h=el('div',{className:'grp',textContent:t});h.setAttribute('role','heading');h.setAttribute('aria-level','2');h.style.setProperty('--g',{av:'#e5484d',loc:'#30a46c',nat:'#3b82f6',cit:'#9a5cd0',tar:'#d9a406',dru:'#0d9488',joc:'#f76b15',al:'#8b8d98'}[g]);GH.set(g,h)}
   want.push(GH.get(g));for(const d of l){d.dataset.g=g;used.add(d)}
-  want.push(...l.filter(num).sort((x,y)=>num(y)-num(x)),...l.filter(d=>!num(d)))}
+  want.push(...l)}
  const map_=$('sec-map');if(map_&&secs.indexOf(map_)>=0)want.push(map_);
  const box=secs[0].parentNode,now=[...box.children].filter(d=>want.indexOf(d)>=0);
  if(now.length===want.length&&want.every((d,i)=>d===now[i]))return;const mark=document.createComment('');box.insertBefore(mark,now[0]);for(const d of want)box.insertBefore(d,mark);mark.remove()}
@@ -475,8 +474,10 @@ function render(keep){if(keep!==true)page=60;const sx=keep===true?$('grid').scro
  gridDirty=!$('sec-places').open;if(!gridDirty)$('grid').replaceChildren(...(shown.length>page?[...shown.slice(0,page).map(card),el('button',{textContent:'⬇ Mai multe',onclick:()=>{page+=60;render(true)}})]:shown.length?shown.map(card):[el('p',{textContent:'Nimic găsit. Schimbă filtrele.'})]));
  $('fLive').classList.toggle('on',live);$('fFav').classList.toggle('on',fav);$('grid').scrollLeft=sx;shelfMore($('grid'));draw()}
 function pick(c='',s=''){reveal($('ttl'));sel={cat:c,sub:s};render();$('ttl').scrollIntoView()}
+/* categoriile de locuri, după atractivitate; cele necunoscute rămân la urmă */
+const PLACE_ORD=['Animale','Orașe și piețe','Plaje și coaste','Cer și spațiu','Natură','Munți și schi','Vulcani','Cultură și spiritualitate','Transport','Camere – peisaje','Camere – ape','Camere rutiere','Camere – meteo','Camere – diverse','Camerele mele'],placeRank=c=>(PLACE_ORD.indexOf(c)+1)||99;
 function menu(){const t={};for(const i of items){(t[i.cat]??={})[i.sub]=(t[i.cat][i.sub]||0)+1}
- $('nav').replaceChildren(el('button',{textContent:'🌐 Toate',onclick:()=>pick()}),el('details',{id:'mooncat'},el('summary',{textContent:'🌕 Luna'}),...moonMenu.map(([n,f])=>el('button',{textContent:n,onclick:f}))),...Object.entries(t).map(([c,s])=>el('details',{},el('summary',{textContent:c}),el('button',{textContent:'Tot din categorie',onclick:()=>pick(c)}),...Object.entries(s).sort((x,y)=>y[1]-x[1]).map(([n,k])=>el('button',{textContent:`${n} (${k})`,onclick:()=>pick(c,n)})))));
+ $('nav').replaceChildren(el('button',{textContent:'🌐 Toate',onclick:()=>pick()}),el('details',{id:'mooncat'},el('summary',{textContent:'🌕 Luna'}),...moonMenu.map(([n,f])=>el('button',{textContent:n,onclick:f}))),...Object.entries(t).sort((x,y)=>placeRank(x[0])-placeRank(y[0])).map(([c,s])=>el('details',{},el('summary',{textContent:c}),el('button',{textContent:'Tot din categorie',onclick:()=>pick(c)}),...Object.entries(s).sort((x,y)=>y[1]-x[1]).map(([n,k])=>el('button',{textContent:`${n} (${k})`,onclick:()=>pick(c,n)})))));
  $('stat').textContent=`${items.length} locații · ${Object.keys(t).length} categorii · ${Object.values(t).reduce((a,s)=>a+Object.keys(s).length,0)} subcategorii · ${items.filter(i=>i.yt||i.k).length} cu redare în aplicație`}
 let map,groups={},rpts=[],tpts=[];
 /* „vise fractale”: flăcări fractale (sistem de funcții iterate) care se transformă lent; cod scris de la zero */
