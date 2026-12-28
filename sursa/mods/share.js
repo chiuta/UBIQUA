@@ -71,6 +71,7 @@ function share_css(){if(document.getElementById('share_css'))return;const s=docu
  +'.share_box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 4vw;box-sizing:border-box}.share_ov h2{font-size:1.8rem;margin:.2em 0;color:#fff}.share_ov p,.share_ov li{font-size:1.2rem;margin:.35em 0;max-width:46em;color:#e8ecf5}.share_ov ul{text-align:left;padding-left:1.2em}'
  +'.share_ov svg{flex:none;margin:.4em 0;border-radius:6px}.share_ov p.share_url{font-size:1rem;word-break:break-all;max-height:4.6em;overflow:auto;-webkit-user-select:all;user-select:all}.share_ov button{font-size:1.2rem;margin:5px;padding:.55em 1.2em}.share_ov button:focus{outline:4px solid #fff;outline-offset:2px}.share_ov .share_x{background:#ffb703!important;color:#111!important;font-weight:700}'
  +'.share_toast{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#1d2740;color:#fff;padding:12px;border-radius:10px;text-align:center;font-size:1.1rem}.tvmode .share_tv{display:none!important}';
+ s.textContent+='.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:1em 0}.social a,.social button{min-width:140px;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff55;border-radius:999px;padding:0 18px;background:#1d2740;color:#fff;text-decoration:none;font:inherit;margin:0}.social a:focus,.social button:focus{outline:3px solid #ffb703}';
  document.head.append(s)}
 let share_dlg=null,share_off=null;
 function share_close(){const d=share_dlg;if(!d)return false;share_dlg=null;try{d.close()}catch{}d.remove();share_off();return true}
@@ -81,7 +82,7 @@ function share_key(e){
  if(k===27||k===8||k===4||k===461||k===10009||e.key==='Escape'||e.key==='GoBack'||e.key==='BrowserBack'){share_close();return true}
  if(k===9||k>=112&&k<=123||k===19||k===179||k===415||k===10252)return false; /* Tab, F1–F12, taste media */
  if(e.repeat&&(k===13||k===32))return true;
- const b=Array.from(share_dlg.querySelectorAll('button:not([disabled])')),i=b.indexOf(document.activeElement);
+ const b=Array.from(share_dlg.querySelectorAll('button:not([disabled]),a[href]')),i=b.indexOf(document.activeElement);
  if(k===13||k===32)(b[i]||b[b.length-1])?.click();
  else if(k>=37&&k<=40&&b.length)b[i<0?0:(i+(k<39?-1:1)+b.length)%b.length].focus();
  return true}
@@ -103,6 +104,16 @@ function share_open(title,...kids){share_close();share_css();
  share_dlg=d;share_host().append(d);try{d.showModal()}catch{d.setAttribute('open','')}x.focus()}
 function share_say(t){share_css();const p=el('div',{className:'share_toast',textContent:t});p.setAttribute('role','status');share_host().append(p);setTimeout(()=>p.remove(),9000)}
 
+/* ----- Distribuie pe rețele: numai linkuri obișnuite, fără scripturi sau butoane ale rețelelor ----- */
+function social_open(url,titlu){let u=String(url||'');const app=appUrl();
+ if(u.startsWith(app)&&/^https?:\/\/(localhost|127\.|\[::1\]|appassets\.androidplatform\.net)/.test(app))u='https://ubiqua.fediverse.ro/'+u.slice(app.length);
+ if(!/^https?:\/\//.test(u)){share_open(String(titlu),el('p',{textContent:'Conținutul acesta e numai pe aparatul tău, nu are un link de distribuit.'}));return}
+ const t=titlu+' · UBIQUA',e=encodeURIComponent,info=el('p',{role:'status'});
+ const L=[['WhatsApp','https://wa.me/?text='+e(t+' '+u)],['Telegram','https://t.me/share/url?url='+e(u)+'&text='+e(t)],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(u)],
+  ['X','https://twitter.com/intent/tweet?url='+e(u)+'&text='+e(t)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(u)],['Reddit','https://www.reddit.com/submit?url='+e(u)+'&title='+e(t)],['✉ E-mail','mailto:?subject='+e(t)+'&body='+e(u)]];
+ share_open('📣 '+titlu,el('div',{className:'social'},...L.map(([n,h])=>el('a',{textContent:n,href:h,target:'_blank',rel:'noopener noreferrer'})),
+  el('button',{textContent:'🔗 Copiază linkul',onclick:async()=>{info.textContent=await copy(u)?'✔ Link copiat':'Selectează și copiază linkul de mai jos.'}}),
+  ...(navigator.share?[el('button',{textContent:'📤 Alte aplicații (Mastodon, Signal…)',onclick:()=>navigator.share({title:t,url:u}).catch(()=>{})})]:[])),el('p',{className:'share_url',textContent:u}),info)}
 /* ----- Pe telefon ----- */
 function qr_show(url,titlu){
  let u=String(url||'');const app=appUrl();

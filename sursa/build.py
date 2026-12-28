@@ -222,7 +222,7 @@ def mod_wrap(mid,title,file,names):
 J=lambda x:json.dumps(x,ensure_ascii=False)
 mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/hub.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()
 for m in MODS:mjs+=mod_wrap(m[0],m[1]+' '+m[2],m[6],m[7]+(','+m[8] if m[8] else ''))
-mjs+=mod_wrap('share','',  'share','qr_show,cast_open,share_css')
+mjs+=mod_wrap('share','',  'share','qr_show,cast_open,share_css,social_open')
 mjs+='const MODSEC=[%s];\n'%','.join('{id:%s,ic:%s,t:%s,kw:%s,fn:%s,S:S_%s}'%(J(m[0]),J(m[1]),J(m[2]),J(m[4]),m[7],m[0]) for m in MODS)
 assert t.count('/*@@MODS@@*/')==1
 t=t.replace('/*@@MODS@@*/',mjs)

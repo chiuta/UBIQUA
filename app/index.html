@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gfuBpW0waQRiyZbZMfpRn3n6/XS82+EIpOYCC92R4tE=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="90"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3DK3UMc/QaOrjmvs12bNPFLlwj9LUBmsUazwb3I2X0=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="91"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -5588,7 +5588,23 @@ function openSec(id, cat2) {
   };
   go();
 }
+const radioHash = (s) => "#post=" + (s.cc || "") + "/" + encodeURIComponent(s.name);
 function openPlaceLink() {
+  const p = location.hash.match(/^#post=([A-Z]{2})?\/(.+)$/);
+  if (p) {
+    let n;
+    try {
+      n = decodeURIComponent(p[2]);
+    } catch (e) {
+      return;
+    }
+    const s = CAT && CAT.radio.find((r) => (r[2] || "") === (p[1] || "") && r[0] === n && usable(r[1]));
+    if (!s) return notFound();
+    stopTV();
+    radios = [toRadio(s)];
+    playRadio(0);
+    return;
+  }
   let m = location.hash.match(/^#(radio|televiziune|tara)=([A-Za-z]{2})$/);
   if (m) {
     const cc = m[2].toUpperCase();
@@ -6555,6 +6571,15 @@ $("pc").onclick = () => __async(null, null, function* () {
   const e = vlist[vi];
   if (e && (yield copy(hashOf(e) ? appUrl() + hashOf(e) : e.page || e.urls[0]))) $("pm").textContent = "Link copiat.";
 });
+$("psh").after(el("button", { type: "button", textContent: "📣 Distribuie", onclick: () => {
+  var _a;
+  const e = vlist[vi];
+  if (e) social_open(hashOf(e) && !((_a = e.cam) == null ? void 0 : _a.mine) ? appUrl() + hashOf(e) : e.page || e.urls[0], e.name);
+} }));
+$("rfl").before(el("button", { type: "button", id: "rsoc", textContent: "📣", title: "Distribuie pe rețele", "aria-label": "Distribuie pe rețele", onclick: () => {
+  const s = radios[ri];
+  if (s) social_open(CAT.radio.some((r) => r[0] === s.name && (r[2] || "") === (s.cc || "")) ? appUrl() + radioHash(s) : s.url_resolved, s.name);
+} }));
 $("psh").onclick = () => {
   const e = vlist[vi];
   if (e) shareLink(e.name, appUrl() + hashOf(e), (s) => $("pm").textContent = s);
@@ -33455,7 +33480,7 @@ const { mod_biblioteca } = ((__S) => {
   return { mod_biblioteca: mod_biblioteca2 };
 })(S_biblio);
 const S_share = secCtx("share", "");
-const { qr_show, cast_open, share_css } = ((__S) => {
+const { qr_show, cast_open, share_css, social_open } = ((__S) => {
   let xL2 = null;
   const xT2 = __S.T, xW2 = __S.W, onStop2 = (f) => xW2.push({ destroy: f }), panel2 = __S.panel, start2 = () => {
     xL2 = __S.start();
@@ -33649,6 +33674,7 @@ const { qr_show, cast_open, share_css } = ((__S) => {
     const s = document.createElement("style");
     s.id = "share_css";
     s.textContent = ".share_ov{position:fixed;top:0;left:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:0;overflow:auto;background:#04070f;color:#fff;z-index:2147483646;text-align:center;cursor:auto}.share_ov::backdrop{background:#04070f}.share_box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 4vw;box-sizing:border-box}.share_ov h2{font-size:1.8rem;margin:.2em 0;color:#fff}.share_ov p,.share_ov li{font-size:1.2rem;margin:.35em 0;max-width:46em;color:#e8ecf5}.share_ov ul{text-align:left;padding-left:1.2em}.share_ov svg{flex:none;margin:.4em 0;border-radius:6px}.share_ov p.share_url{font-size:1rem;word-break:break-all;max-height:4.6em;overflow:auto;-webkit-user-select:all;user-select:all}.share_ov button{font-size:1.2rem;margin:5px;padding:.55em 1.2em}.share_ov button:focus{outline:4px solid #fff;outline-offset:2px}.share_ov .share_x{background:#ffb703!important;color:#111!important;font-weight:700}.share_toast{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#1d2740;color:#fff;padding:12px;border-radius:10px;text-align:center;font-size:1.1rem}.tvmode .share_tv{display:none!important}";
+    s.textContent += ".social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:1em 0}.social a,.social button{min-width:140px;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff55;border-radius:999px;padding:0 18px;background:#1d2740;color:#fff;text-decoration:none;font:inherit;margin:0}.social a:focus,.social button:focus{outline:3px solid #ffb703}";
     document.head.append(s);
   }
   let share_dlg = null, share_off = null;
@@ -33674,7 +33700,7 @@ const { qr_show, cast_open, share_css } = ((__S) => {
     }
     if (k === 9 || k >= 112 && k <= 123 || k === 19 || k === 179 || k === 415 || k === 10252) return false;
     if (e.repeat && (k === 13 || k === 32)) return true;
-    const b = Array.from(share_dlg.querySelectorAll("button:not([disabled])")), i = b.indexOf(document.activeElement);
+    const b = Array.from(share_dlg.querySelectorAll("button:not([disabled]),a[href]")), i = b.indexOf(document.activeElement);
     if (k === 13 || k === 32) (_a = b[i] || b[b.length - 1]) == null ? void 0 : _a.click();
     else if (k >= 37 && k <= 40 && b.length) b[i < 0 ? 0 : (i + (k < 39 ? -1 : 1) + b.length) % b.length].focus();
     return true;
@@ -33730,6 +33756,35 @@ const { qr_show, cast_open, share_css } = ((__S) => {
     p.setAttribute("role", "status");
     share_host().append(p);
     setTimeout(() => p.remove(), 9e3);
+  }
+  function social_open2(url, titlu) {
+    let u = String(url || "");
+    const app = appUrl();
+    if (u.startsWith(app) && /^https?:\/\/(localhost|127\.|\[::1\]|appassets\.androidplatform\.net)/.test(app)) u = "https://ubiqua.fediverse.ro/" + u.slice(app.length);
+    if (!/^https?:\/\//.test(u)) {
+      share_open(String(titlu), el("p", { textContent: "Conținutul acesta e numai pe aparatul tău, nu are un link de distribuit." }));
+      return;
+    }
+    const t = titlu + " · UBIQUA", e = encodeURIComponent, info = el("p", { role: "status" });
+    const L2 = [
+      ["WhatsApp", "https://wa.me/?text=" + e(t + " " + u)],
+      ["Telegram", "https://t.me/share/url?url=" + e(u) + "&text=" + e(t)],
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + e(u)],
+      ["X", "https://twitter.com/intent/tweet?url=" + e(u) + "&text=" + e(t)],
+      ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + e(u)],
+      ["Reddit", "https://www.reddit.com/submit?url=" + e(u) + "&title=" + e(t)],
+      ["✉ E-mail", "mailto:?subject=" + e(t) + "&body=" + e(u)]
+    ];
+    share_open("📣 " + titlu, el(
+      "div",
+      { className: "social" },
+      ...L2.map(([n, h]) => el("a", { textContent: n, href: h, target: "_blank", rel: "noopener noreferrer" })),
+      el("button", { textContent: "🔗 Copiază linkul", onclick: () => __async(null, null, function* () {
+        info.textContent = (yield copy(u)) ? "✔ Link copiat" : "Selectează și copiază linkul de mai jos.";
+      }) }),
+      ...navigator.share ? [el("button", { textContent: "📤 Alte aplicații (Mastodon, Signal…)", onclick: () => navigator.share({ title: t, url: u }).catch(() => {
+      }) })] : []
+    ), el("p", { className: "share_url", textContent: u }), info);
   }
   function qr_show2(url, titlu) {
     let u = String(url || "");
@@ -33873,7 +33928,7 @@ const { qr_show, cast_open, share_css } = ((__S) => {
       el("div", { className: "bar" }, B("📱 Pe telefon", () => qr_show2(link2, "UBIQUA pe telefon")), el("button", { textContent: "📺 Trimite pe TV", className: "share_tv", onclick: () => cast_open2($2("pl").querySelector("video")) }))
     );
   }
-  return { qr_show: qr_show2, cast_open: cast_open2, share_css: share_css2 };
+  return { qr_show: qr_show2, cast_open: cast_open2, share_css: share_css2, social_open: social_open2 };
 })(S_share);
 const MODSEC = [{ id: "news", ic: "📰", t: "Ziare din lume", kw: "ziar stiri presa news jurnal", fn: mod_news, S: S_news }, { id: "science", ic: "🔬", t: "Știință deschisă", kw: "stiinta cercetare articol studiu open access eli5", fn: mod_science, S: S_science }, { id: "reader", ic: "📖", t: "Cititor", kw: "kindle articole text ebook", fn: mod_reader, S: S_reader }, { id: "transit", ic: "🚏", t: "Transport public", kw: "autobuz tramvai metrou tren orar", fn: mod_transit, S: S_transit }, { id: "parking", ic: "🅿️", t: "Parcări și benzinării", kw: "parcare benzinarie incarcare masina", fn: mod_parking, S: S_parking }, { id: "near", ic: "🧭", t: "În apropiere", kw: "farmacie spital bancomat toaleta magazin posta politie", fn: mod_near, S: S_near }, { id: "sos", ic: "🆘", t: "SOS", kw: "112 911 urgenta ambulanta pompieri politie", fn: mod_sos, S: S_sos }, { id: "ptlive", ic: "📡", t: "Live pe PeerTube", kw: "peertube live fediverse transmisiune direct", fn: mod_ptlive, S: S_ptlive }, { id: "podcasts", ic: "🎙", t: "Podcasturi", kw: "podcast", fn: mod_podcasts, S: S_podcasts }, { id: "books", ic: "📚", t: "Cărți libere", kw: "carte audio librivox gutenberg", fn: mod_books, S: S_books }, { id: "pdomain", ic: "⚖", t: "Domeniu public", kw: "domeniu public cc0 wikisource gutenberg carte film muzica imagine", fn: mod_pdomain, S: S_pdomain }, { id: "arhive", ic: "📼", t: "Arhive TV publice", kw: "arhiva arhive tv publica ard zdf arte nasa open beelden eso documentar", fn: mod_arhive, S: S_arhive }, { id: "autosub", ic: "💬", t: "Subtitrare automată", kw: "subtitrare subtitrari limba vorbita whisper transcriere traducere", fn: mod_autosub, S: S_autosub }, { id: "alarm", ic: "⏰", t: "Radio deșteptător", kw: "alarma ceas desteptator", fn: mod_alarm, S: S_alarm }, { id: "guide", ic: "🧳", t: "Ghidul locului", kw: "wikivoyage ghid turistic", fn: mod_guide, S: S_guide }, { id: "worldclock", ic: "🕰", t: "Ora în lume", kw: "fus orar apel", fn: mod_worldclock, S: S_worldclock }, { id: "sounds", ic: "🔔", t: "Sunetele locului", kw: "sunet sunete audio aporee peisaj sonor field recording", fn: mod_sounds, S: S_sounds }, { id: "themes", ic: "🧭", t: "Hărți tematice", kw: "harta mapcomplete openstreetmap apa toaleta banca comaps", fn: mod_themes, S: S_themes }, { id: "unesco", ic: "🏛", t: "Patrimoniul Mondial UNESCO", kw: "unesco patrimoniu monument", fn: mod_unesco, S: S_unesco }, { id: "nature", ic: "🌿", t: "Natură în jur", kw: "inaturalist animale plante", fn: mod_nature, S: S_nature }, { id: "art", ic: "🖼", t: "Muzee și artă", kw: "muzeu pictura galerie", fn: mod_art, S: S_art }, { id: "air", ic: "💨", t: "Aerul în jur", kw: "aer poluare pm2.5 pm10 sensor community calitate", fn: mod_air, S: S_air }, { id: "radar", ic: "🌧", t: "Radar de precipitații", kw: "radar ploaie ninsoare meteo", fn: mod_radar, S: S_radar }, { id: "alerts", ic: "🚨", t: "Alerte de urgență", kw: "alerta cutremur furtuna inundatie", fn: mod_alerts, S: S_alerts }, { id: "health", ic: "🌼", t: "Polen și UV", kw: "uv polen alergie", fn: mod_health, S: S_health }, { id: "sea", ic: "🌊", t: "Starea mării și maree", kw: "mare valuri maree plaja", fn: mod_sea, S: S_sea }, { id: "skyev", ic: "🔭", t: "Cerul deasupra ta", kw: "iss eclipsa meteori", fn: mod_skyev, S: S_skyev }, { id: "launches", ic: "🚀", t: "Lansări spațiale", kw: "racheta lansare spatiu", fn: mod_launches, S: S_launches }, { id: "kids", ic: "🧸", t: "Colțul copiilor", kw: "copii pin", fn: mod_kids, S: S_kids }, { id: "ecoul", ic: "🎼", t: "Ecoul Stringurilor", kw: "ecoul stringurilor suno muzica playlist nemurirea immortality alexio", fn: mod_ecoul, S: S_ecoul }, { id: "mine", ic: "⭐", t: "Ale mele", kw: "favorite recente export import", fn: mod_mine, S: S_mine }, { id: "atlas", ic: "🗺", t: "Atlasul lumii", kw: "atlas locuri lume natura cascade lacuri munti vulcani pesteri castele cetati temple poduri turnuri faruri muzee biblioteci observatoare gari harta wikidata", fn: mod_atlas, S: S_atlas }, { id: "tari", ic: "🌍", t: "Țările lumii", kw: "tari tara drapel steag capitala populatie limbi moneda sarbatori curs valutar ue eurostat indicatori continente comparatii", fn: mod_tari, S: S_tari }, { id: "romania", ic: "🇷🇴", t: "România deschisă", kw: "romania judet judete monumente cetati castele manastiri biserici arheologie parc natural pesteri muzeu teatru scriitori sarbatori curs date deschise", fn: mod_romania, S: S_romania }, { id: "portaluri", ic: "🗂", t: "Portaluri de date", kw: "date deschise open data data.gov.ro data.europa.eu portal seturi statistici institutii scoli gradinite licee produse traditionale protejate DOP IGP eAmbrosia", fn: mod_portaluri, S: S_portaluri }, { id: "datelive", ic: "📊", t: "Date în direct", kw: "date deschise statistici grafice electricitate energie curent pret gaz co2 clima temperatura gheata fotbal sah darts hochei economie inflatie somaj pib populatie nasteri internet wikipedia openstreetmap eurostat", fn: mod_datelive, S: S_datelive }, { id: "energie", ic: "🔋", t: "Energie și mediu", kw: "energie electricitate curent solar eolian vant inundatii dunare mediu deseuri reciclare clima", fn: mod_energie, S: S_energie }, { id: "pamant", ic: "🌋", t: "Pământul viu", kw: "vulcan vulcani eruptie lava kilauea hawaii japonia camere inundatii rau rauri dunare debit nivel apa maree flux reflux geamanduri ocean tsunami temperatura mare ghetari gheata arctica zapada clima incalzire calitatea apei oxigen ph", fn: mod_pamant, S: S_pamant }, { id: "viata", ic: "🦋", t: "Lumea vie", kw: "specii animale pasari mamifere reptile amfibieni pesti insecte paianjeni plante ciuperci amenintate iucn romania sunete gbif observatii parc national natural rezervatie arie protejata biodiversitate", fn: mod_viata, S: S_viata }, { id: "spatiu", ic: "🚀", t: "Spațiul", kw: "spatiu cosmos univers nasa planete sistem solar marte luna soare galaxie nebuloasa gaura neagra apollo artemis iss astronaut cosmonaut exoplanete asteroizi comete meteoriti sonde misiuni telescop webb hubble stiri pamant", fn: mod_spatiu, S: S_spatiu }, { id: "straturi", ic: "🧭", t: "Straturi de hartă", kw: "harta straturi strat topografic topografie trasee drumetie munte ciclism bicicleta cai ferate tren nautic marin mare relief batimetrie adancime satelit aerofoto harti vechi istorice usgs nasa emodnet gebco opentopomap incendii zapada", fn: mod_straturi, S: S_straturi }, { id: "timp", ic: "⏳", t: "Mașina timpului", kw: "masina timpului fotografii vechi istorie ziare discuri arhiva trecut", fn: mod_timp, S: S_timp }, { id: "videoteca", ic: "🎞", t: "Videoteca liberă", kw: "video videoteca clip filme documentare natura animale stiinta animatie blender nasa spatiu istorie calatorii tehnica", fn: mod_videoteca, S: S_videoteca }, { id: "muzica", ic: "🎼", t: "Muzică liberă", kw: "muzica clasica folclor jazz blues ambient electronica netlabel instrumente relaxare bach mozart colinde", fn: mod_muzica, S: S_muzica }, { id: "enciclo", ic: "📚", t: "Enciclopedia", kw: "enciclopedie istorie azi nobel inventii descoperiri personalitati dictionar wiktionary wikisource poezie basme carte open library", fn: mod_enciclo, S: S_enciclo }, { id: "invata", ic: "🎓", t: "Învață gratuit", kw: "invata curs cursuri lectii manuale carti scoala universitate video wikibooks wikiversity", fn: mod_invata, S: S_invata }, { id: "gusturi", ic: "🍲", t: "Gusturile lumii", kw: "mancare bucate retete branza paine desert prajitura supa cafea ceai bautura piata magazin produse bere berarie ingrediente alergeni traditional igp dop", fn: mod_gusturi, S: S_gusturi }, { id: "sport", ic: "🏅", t: "Sport", kw: "sport stadion arena fotbal handbal tenis gimnastica olimpiada medalii campioni cluburi fitness piscina", fn: mod_sport, S: S_sport }, { id: "joaca", ic: "🧩", t: "Joacă și învață", kw: "joc jocuri quiz chestionar trivia sah puzzle drapel steag capitala tara camera monument animale socoteli matematica copii invata ghiceste", fn: mod_joaca, S: S_joaca }, { id: "mobil", ic: "🚲", t: "Mobilitate în direct", kw: "bicicleta biciclete trotineta trotinete tren trenuri gara plecari vapor nava nave mobilitate statie gbfs ais", fn: mod_mobil, S: S_mobil }, { id: "pano", ic: "🌐", t: "Panorame 360°", kw: "panorama 360 tur virtual vizita virtuala vr echirectangular strada oras muzeu castel pestera", fn: mod_panorame, S: S_pano }, { id: "biblio", ic: "📖", t: "Biblioteca liberă", kw: "biblioteca carti libere domeniu public wikisource wikibooks manuale poezii basme povesti harti vechi ziare istorice benzi desenate ilustratii", fn: mod_biblioteca, S: S_biblio }];
 function experiences() {
@@ -37782,6 +37837,18 @@ $("sec-city").addEventListener("toggle", () => {
     return { u, n: o ? o.n : "UBIQUA", m: !m.hidden && (m.getAttribute("src") || m.currentSrc) ? m : null, s: (_c = o == null ? void 0 : o.u) == null ? void 0 : _c[0] };
   };
   $("cvt").after(
+    el("button", { textContent: "📣 Distribuie", tabIndex: -1, onclick: () => {
+      const s = share_now(), o = list2()[ix[mode2]];
+      let u = s.u;
+      if (o && mode2 === "radio") {
+        const r = CAT.radio.find((r2) => {
+          var _a;
+          return r2[1] === ((_a = o.u) == null ? void 0 : _a[0]);
+        });
+        if (r) u = appUrl() + radioHash({ cc: r[2], name: r[0] });
+      }
+      social_open(u, s.n);
+    } }),
     el("button", { textContent: "📱 Pe telefon", tabIndex: -1, onclick: () => {
       const s = share_now();
       qr_show(s.u, s.n);

@@ -789,7 +789,10 @@ function tara(cc){const name=land(cc),pos=ccPos(cc),media=m=>openMedia({n:'📍 
    linkBtn('🔗 Trimite unui prieten',()=>'#tara='+cc,()=>name+' în UBIQUA')),
   el('h3',{textContent:'🍲 Restaurante cu bucătăria țării, lângă '+ACASA.n}),out);food();setTara(cc,{map:false});taraMap(cc)}
 function openSec(id,cat){const d=$('sec-'+id);if(!d)return;d.open=true;d.scrollIntoView();if(!cat)return;let n=0;const go=()=>{const b=[...d.querySelectorAll('.hub-cats button')].find(x=>x.dataset.c===cat);if(b){if(!b.classList.contains('on'))b.click()}else if(++n<30)setTimeout(go,300)};go()}
-function openPlaceLink(){let m=location.hash.match(/^#(radio|televiziune|tara)=([A-Za-z]{2})$/);
+const radioHash=s=>'#post='+(s.cc||'')+'/'+encodeURIComponent(s.name);
+function openPlaceLink(){const p=location.hash.match(/^#post=([A-Z]{2})?\/(.+)$/);
+ if(p){let n;try{n=decodeURIComponent(p[2])}catch{return}const s=CAT&&CAT.radio.find(r=>(r[2]||'')===(p[1]||'')&&r[0]===n&&usable(r[1]));if(!s)return notFound();stopTV();radios=[toRadio(s)];playRadio(0);return}
+ let m=location.hash.match(/^#(radio|televiziune|tara)=([A-Za-z]{2})$/);
  if(m){const cc=m[2].toUpperCase();if(!CAT||!land(cc))return;if(m[1]==='tara')return tara(cc);const pos=ccPos(cc);return openMedia({n:'📍 '+land(cc),cc,c:'',la:pos?pos.la:0,lo:pos?pos.lo:0},m[1]==='radio'?'radio':'tv')}
  m=location.hash.match(/^#sec=([a-z]+)(?:\/([\w@-]+))?$/);if(m)openSec(m[1],m[2])}
 function openLink(){const m=location.hash.match(/^#(tv|cam)=(.+)$/);if(!m)return openPlaceLink();let id;try{id=decodeURIComponent(m[2])}catch{return}
@@ -1010,6 +1013,8 @@ $('pip').onclick=()=>{const v=vid();if(!v||!v.requestPictureInPicture){$('pm').t
 $('pb').onclick=()=>$('player').classList.toggle('big');$('dx').addEventListener('click',()=>zap.exit());$('dx').onclick=()=>{hunt=0;stopTV();if(/^#(tv|cam)=/.test(location.hash))setHash('')};
 const copy=async u=>{try{await navigator.clipboard.writeText(u);return true}catch{prompt('Copiază linkul:',u)}};
 $('pc').onclick=async()=>{const e=vlist[vi];if(e&&await copy(hashOf(e)?appUrl()+hashOf(e):e.page||e.urls[0]))$('pm').textContent='Link copiat.'};
+$('psh').after(el('button',{type:'button',textContent:'📣 Distribuie',onclick:()=>{const e=vlist[vi];if(e)social_open(hashOf(e)&&!e.cam?.mine?appUrl()+hashOf(e):e.page||e.urls[0],e.name)}}));
+$('rfl').before(el('button',{type:'button',id:'rsoc',textContent:'📣',title:'Distribuie pe rețele','aria-label':'Distribuie pe rețele',onclick:()=>{const s=radios[ri];if(s)social_open(CAT.radio.some(r=>r[0]===s.name&&(r[2]||'')===(s.cc||''))?appUrl()+radioHash(s):s.url_resolved,s.name)}}));
 $('psh').onclick=()=>{const e=vlist[vi];if(e)shareLink(e.name,appUrl()+hashOf(e),s=>$('pm').textContent=s)};
 function sleep(min){clearTimeout(sleepT);if(min)sleepT=setTimeout(()=>{stopTV();au.pause()},min*60000)}
 for(const id of['sl','rsl'])$(id).onchange=()=>{const v=$(id).value;$('sl').value=$('rsl').value=v;sleep(+v)};
@@ -2413,6 +2418,8 @@ for(const b of document.querySelectorAll('[data-cine]'))b.onclick=()=>open(b.dat
    else u=o.still||o.yt?.replace(/.*list=/,'https://www.youtube.com/playlist?list=')||o.u?.[0]||u}
   return{u,n:o?o.n:'UBIQUA',m:!m.hidden&&(m.getAttribute('src')||m.currentSrc)?m:null,s:o?.u?.[0]}};
  $('cvt').after(
+  el('button',{textContent:'📣 Distribuie',tabIndex:-1,onclick:()=>{const s=share_now(),o=list()[ix[mode]];let u=s.u;
+   if(o&&mode==='radio'){const r=CAT.radio.find(r=>r[1]===o.u?.[0]);if(r)u=appUrl()+radioHash({cc:r[2],name:r[0]})}social_open(u,s.n)}}),
   el('button',{textContent:'📱 Pe telefon',tabIndex:-1,onclick:()=>{const s=share_now();qr_show(s.u,s.n)}}),
   el('button',{textContent:'📺 Trimite pe TV',tabIndex:-1,className:'share_tv',onclick:()=>{const s=share_now();cast_open(s.m,s.s)}}))})();
 setInterval(()=>{if(!$('cine').hidden)$('cclk').textContent=new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})},1000);
