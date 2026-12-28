@@ -156,6 +156,8 @@ for (const [k, rows] of Object.entries(data)) {
     const rest = r[3].slice(1).filter(u => !(h.fails[u] >= 3));
     return rest.length || r[5] ? [[r[0], r[1], r[2], rest, ...r.slice(4)]] : [];
   });
+  // posturile rămase fără flux după verificare primesc și ele canalul YouTube oficial
+  if (k === 'tv') youtube(live, [...read('community/youtube.json', []), ...read('community/youtube-site.json', [])].map(x => [x[0], x[1], x[2], 0]), (u, i) => retras(u, i, RETRASE));
   manifest.counts[k] = live.length;
   manifest.hidden[k] = rows.length - live.length;
   seen[k] = rows.map(r => r[0]).sort();
