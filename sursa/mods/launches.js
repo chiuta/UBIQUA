@@ -19,7 +19,7 @@ function launches_count(l,now){
  return`${l.pr===2?'≈ ':''}${sg} ${d>=86400?Math.floor(d/86400)+' z ':''}${h}`}
 function launches_when(l){const d=new Date(l.t);
  if(l.pr===0||l.pr===1)return d.toLocaleString('ro',{dateStyle:'full',timeStyle:'short'})+' (ora locală)';
- if(l.pr===2)return d.toLocaleString('ro',{dateStyle:'full',hour:'2-digit'})+' (aproximativ, ora locală)';
+ if(l.pr===2)return d.toLocaleDateString('ro',{dateStyle:'full'})+', ora '+d.getHours()+' (aproximativ, ora locală)';
  return'Cel mai devreme estimat: '+d.toLocaleDateString('ro',{dateStyle:'long',timeZone:'UTC'})+' (dată orientativă)'}
 function mod_launches(){start();
  const st=P('Încarc lansările…'),list=el('div',{className:'hamlist'}),q=el('input',{type:'search',placeholder:'Misiune, agenție sau loc de lansare…'});

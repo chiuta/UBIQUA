@@ -1,3 +1,11 @@
+/* Wikimedia și Wikidata refuză rafalele (429): cel mult două cereri o dată pe fiecare gazdă și reîncercare după pauza cerută */
+(()=>{const nativ=window.fetch,busy={},wait={},RX=/^https:\/\/([a-z0-9-]+\.)*(wikimedia|wikipedia|wikidata|wikisource|wikivoyage|wikibooks|wikiversity|wiktionary)\.org\//;
+ const pauza=(ms,sig)=>new Promise((ok,no)=>{if(sig&&sig.aborted)return no(sig.reason||new DOMException('aborted','AbortError'));const t=setTimeout(ok,ms);sig&&sig.addEventListener('abort',()=>{clearTimeout(t);no(sig.reason||new DOMException('aborted','AbortError'))},{once:true})});
+ window.fetch=async function(u,o){if(typeof u!=='string'||!RX.test(u)||o&&o.method&&o.method!=='GET')return nativ.call(window,u,o);
+  const h=u.split('/')[2],sig=o&&o.signal;while((busy[h]||0)>=2)await new Promise(ok=>(wait[h]||(wait[h]=[])).push(ok));busy[h]=(busy[h]||0)+1;
+  try{for(let n=0;;n++){if(sig&&sig.aborted)throw sig.reason||new DOMException('aborted','AbortError');const r=await nativ.call(window,u,o);if(r.status!==429&&r.status!==503||n>=2)return r;
+    const s=+r.headers.get('retry-after');if(s>8)return r;await pauza((s||1.5*(n+1))*1000,sig)}}
+  finally{busy[h]--;const next=wait[h]&&wait[h].shift();next&&next()}}})();
 /* Locul la care te uiți: camera din player, altfel centrul hărții apropiate, altfel cea mai apropiată cameră */
 function placeNow(){const c=camAt(cur1());if(c)return c;if(map&&map.getZoom()>=8){const m=map.getCenter().wrap();return{la:m.lat,lo:m.lng,n:`Centrul hărții (${m.lat.toFixed(2)}, ${m.lng.toFixed(2)})`,c:''}}return hereCam()}
 /* Locul curent: GPS (numai la cerere) sau locul ales în aplicație */
