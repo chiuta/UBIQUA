@@ -189,7 +189,7 @@ MODS=[ # id, icon, titlu, subtitlu, cuvinte de căutare, locul în pagină, fiș
  ('alerts','🚨','Alerte de urgență','Dezastre și vreme severă','alerta cutremur furtuna inundatie','sky','alerts','mod_alerts',''),
  ('health','🌼','Polen și UV','Indicele UV și polenul','uv polen alergie','sky','health','mod_health',''),
  ('sea','🌊','Starea mării și maree','Valuri și temperatura mării','mare valuri maree plaja','sky','sea','mod_sea',''),
- ('skyev','🔭','Cerul deasupra ta','Treceri ISS, eclipse, meteori','iss eclipsa meteori','sky','skyev','mod_skyev','skyev_boot'),
+ ('skyev','🔭','Cerul deasupra ta','Treceri ISS, eclipse, meteori','iss eclipsa meteori','sky','skyev','mod_skyev','skyev_boot,skyev_remBtn'),
  ('launches','🚀','Lansări spațiale','Rachete în următoarele zile','racheta lansare spatiu','sky','launches','mod_launches',''),
  ('kids','🧸','Colțul copiilor','Ecran separat, cu PIN','copii pin','discover','kids','mod_kids','kids_boot,kids_cover'),
  ('ecoul','🎼','Ecoul Stringurilor','Muzica mea: playlisturile de pe Suno','ecoul stringurilor suno muzica playlist nemurirea immortality alexio','media','ecoul','mod_ecoul',''),

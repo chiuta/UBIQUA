@@ -797,7 +797,7 @@ function tara(cc){const name=land(cc),pos=ccPos(cc),media=m=>openMedia({n:'📍 
    B(`📷 Camere (${cams})`,()=>{sel={cat:'',sub:''};$('q').value=name;render();reveal($('grid'));$('grid').scrollIntoView()}),
    B('🗺 Pe hartă',()=>{if(!map)return;taraMap(cc);$('sec-map').scrollIntoView()}),
    w('https://ro.wikipedia.org/wiki/'+encodeURIComponent(name),'📚 Wikipedia'),w('https://ro.wikivoyage.org/w/index.php?search='+encodeURIComponent(name),'🧳 Ghid de călătorie'),
-   linkBtn('🔗 Trimite unui prieten',()=>'#tara='+cc,()=>name+' în UBIQUA')),
+   linkBtn('🔗 Trimite unui prieten',()=>'#tara='+cc,()=>name+' în UBIQUA'),B('📣 Distribuie',()=>social_open(location.origin+location.pathname+'#tara='+cc,name+' în UBIQUA: radio, TV, camere și restaurante'))),
   el('h3',{textContent:'🍲 Restaurante cu bucătăria țării, lângă '+ACASA.n}),out);food();setTara(cc,{map:false});taraMap(cc)}
 function openSec(id,cat){const d=$('sec-'+id);if(!d)return;d.open=true;d.scrollIntoView();if(!cat)return;let n=0;const go=()=>{const b=[...d.querySelectorAll('.hub-cats button')].find(x=>x.dataset.c===cat);if(b){if(!b.classList.contains('on'))b.click()}else if(++n<30)setTimeout(go,300)};go()}
 const radioHash=s=>'#post='+(s.cc||'')+'/'+encodeURIComponent(s.name);
@@ -2664,17 +2664,22 @@ function bind(area){area.addEventListener('wheel',e=>{e.preventDefault();const k
   if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y)){moved=true;drag={x:e.clientX,y:e.clientY};scrollTime(Math.sign(x))}else if(Math.abs(y)>40){moved=true;const n=Math.trunc(y/40);drag={x:e.clientX,y:e.clientY};scrollRows(n)}});
  for(const ev of['pointerup','pointercancel','pointerleave'])area.addEventListener(ev,()=>{drag=null});
  area.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true)}
+/* starea postului, după ce s-a întâmplat pe acest dispozitiv: „a mers azi” */
+const okKey=c=>c.cc+'|'+c.n,okToday=c=>store.get('ubq_ok',{})[okKey(c)]===new Date().toDateString();
+function okMark(c){const d=new Date().toDateString(),o=store.get('ubq_ok',{});if(o[okKey(c)]===d)return;for(const k in o)if(o[k]!==d)delete o[k];o[okKey(c)]=d;store.set('ubq_ok',o)}
+const report=c=>location.href='mailto:alexio@trom.tf?subject='+encodeURIComponent('UBIQUA: nu merge '+c.n)+'&body='+encodeURIComponent(`Postul: ${c.n} (${land(c.cc)})\nLa: ${new Date().toLocaleString('ro')}\nAplicația: https://ubiqua.fediverse.ro/\nCe s-a întâmplat: `);
 function describe(){const c=list[r];if(!c)return info.replaceChildren();const p=at(c,tsel),nx=c.epg&&p&&c.epg[c.epg.indexOf(p)+1];
  const bar=el('div',{className:'gpr'},el('span'));if(p)bar.firstChild.style.width=Math.max(0,Math.min(100,(now()-p[0])/p[1]*100))+'%';
  info.replaceChildren(...[el('small',{textContent:`${r+1} · ${c.n} · ${land(c.cc)}`}),el('h2',{textContent:p?p[2]:c.n}),
   el('p',{textContent:p?`${hm(p[0])} – ${hm(p[0]+p[1])} · ${p[1]} min${p[3]?' · '+p[3]:''}`:'Transmisiune în direct · fără program în catalog'}),p&&p[0]<=now()&&bar,nx&&el('p',{className:'gnx',textContent:`Urmează ${hm(nx[0])}: ${nx[2]}`}),
   p&&p[0]>now()&&el('p',{className:'gnx',textContent:`Începe peste ${p[0]-now()} min. OK deschide canalul în direct.`}),
-  el('div',{},...[el('button',{textContent:'⛶ Ecran complet',onclick:full}),el('button',{textContent:tvFav.has(id(c))?'★ Scoate din favorite':'☆ Favorit',onclick:star}),c.page&&el('button',{textContent:'🌐 Programul la post',onclick:()=>openPage(c.page,c.n)}),el('button',{textContent:'📥 Programul meu',onclick:epgDialog}),el('button',{textContent:'✕ Închide',onclick:close}),...ovButtons(),window.tsButtons()].filter(Boolean))].filter(Boolean))}
+  okToday(c)&&el('p',{className:'gnx',textContent:'🟢 A mers azi pe acest dispozitiv.'}),
+  el('div',{},...[el('button',{textContent:'⛶ Ecran complet',onclick:full}),(q=>q&&skyev_remBtn({id:'tv:'+okKey(c)+':'+q[0],title:`${q[2]} pe ${c.n}`,t:q[0]*6e4,end:(q[0]+q[1])*6e4,at:[(q[0]-5)*6e4]},describe))(p&&p[0]>now()?p:nx),el('button',{textContent:'⚑ Nu merge',onclick:()=>report(c)}),el('button',{textContent:tvFav.has(id(c))?'★ Scoate din favorite':'☆ Favorit',onclick:star}),c.page&&el('button',{textContent:'🌐 Programul la post',onclick:()=>openPage(c.page,c.n)}),el('button',{textContent:'📥 Programul meu',onclick:epgDialog}),el('button',{textContent:'✕ Închide',onclick:close}),...ovButtons(),window.tsButtons()].filter(Boolean))].filter(Boolean))}
 let gcT=0;const GK='↑ ↓  ·  OK ⛶',gcOff=()=>{clearTimeout(gcT);gcd.hide()};
 function halt(){clearTimeout(tmo);clearTimeout(later);gcOff();if(hls){hls();hls=null}vid.onplaying=vid.onerror=vid.onloadeddata=null;vid.pause();vid.removeAttribute('src');vid.load();playing=null}
 function start(c){
  if(gcd.on)gcd.show(c.n,'wait',GK);else{clearTimeout(gcT);gcT=setTimeout(()=>gcd.show(c.n,'wait',GK),1200)}vid.onloadeddata=gcOff;note.textContent='Se încarcă…';
- if(hls)hls();hls=playUrls(vid,c.u,{ok:()=>{gskip=0;gcOff();note.textContent='';if(root.classList.contains('full'))mine_tv(c.n,c.cc)},
+ if(hls)hls();hls=playUrls(vid,c.u,{ok:()=>{gskip=0;gcOff();note.textContent='';okMark(c);if(list[r]===c)describe();if(root.classList.contains('full'))mine_tv(c.n,c.cc)},
   blocked:()=>{gcOff();note.textContent=document.documentElement.classList.contains('tvmode')?'Apasă OK pentru sunet.':'Atinge canalul pentru sunet.'},fail:()=>{note.textContent='Postul nu răspunde acum. Încearcă 🌐 Programul la post.';clearTimeout(gcT);gcd.show(c.n,'fail',GK);if(root.classList.contains('full')&&++gskip<16){clearTimeout(later);later=setTimeout(()=>{row(gdir);banner()},1500)}}})}
 function preview(){const c=list[r];if(!c||playing===c)return;const was=gcd.on;halt();playing=c;note.textContent='';if(was)gcd.show(c.n,'wait',GK);later=setTimeout(()=>start(c),700)}
 function pickRow(i){off=null;const same=i===r&&!side&&playing===list[i];side=false;r=i;if(same)return full();paint();preview()}

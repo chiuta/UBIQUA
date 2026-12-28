@@ -106,8 +106,8 @@ const skyev_match=(r,ev)=>r.id===ev.id||(ev.id.startsWith('iss')&&r.id.startsWit
 function skyev_say(t){let b=$('skyev_note');
  if(!b){b=el('button',{id:'skyev_note',onclick:()=>b.remove()});b.setAttribute('role','alert');
   b.style.cssText='position:fixed;left:8px;right:8px;bottom:64px;z-index:9998;background:#1d3a8a;color:#fff;padding:14px;border-radius:10px;font-size:1.1rem';document.body.append(b)}
- b.textContent='🔭 '+t+' (apasă ca să închizi)';
- if(window.Notification?.permission==='granted')try{new Notification('UBIQUA · cerul',{body:t})}catch{navigator.serviceWorker?.getRegistration?.().then(g=>g?.showNotification('UBIQUA · cerul',{body:t})).catch(()=>{})}}
+ b.textContent='🔔 '+t+' (apasă ca să închizi)';
+ if(window.Notification?.permission==='granted')try{new Notification('UBIQUA · memento',{body:t})}catch{navigator.serviceWorker?.getRegistration?.().then(g=>g?.showNotification('UBIQUA · memento',{body:t})).catch(()=>{})}}
 function skyev_tick(){const now=Date.now(),say=[];let changed=false;
  const all=skyev_list(),l=all.filter(r=>{if(now>=r.end){changed=true;return false}
   if(r.at.some(x=>x<=now)){r.at=r.at.filter(x=>x>now);changed=true;say.push(`${r.title} · ${r.t-now>6e4?'peste '+skyev_dur(r.t-now):'acum'}`)}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MlyPDna7uiOGO7MsE11yFpbxD5Ka0U0V5oKkHit+3jw=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="95"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d5UgGnIzITEc3TUbwfT3J7t+X3A6HvCy7PsVM1xgMOg=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="96"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -5665,7 +5665,8 @@ function tara(cc) {
       }),
       w("https://ro.wikipedia.org/wiki/" + encodeURIComponent(name), "📚 Wikipedia"),
       w("https://ro.wikivoyage.org/w/index.php?search=" + encodeURIComponent(name), "🧳 Ghid de călătorie"),
-      linkBtn("🔗 Trimite unui prieten", () => "#tara=" + cc, () => name + " în UBIQUA")
+      linkBtn("🔗 Trimite unui prieten", () => "#tara=" + cc, () => name + " în UBIQUA"),
+      B("📣 Distribuie", () => social_open(location.origin + location.pathname + "#tara=" + cc, name + " în UBIQUA: radio, TV, camere și restaurante"))
     ),
     el("h3", { textContent: "🍲 Restaurante cu bucătăria țării, lângă " + ACASA.n }),
     out
@@ -21349,7 +21350,7 @@ const { mod_sea } = ((__S) => {
   return { mod_sea: mod_sea2 };
 })(S_sea);
 const S_skyev = secCtx("skyev", "🔭 Cerul deasupra ta");
-const { mod_skyev, skyev_boot } = ((__S) => {
+const { mod_skyev, skyev_boot, skyev_remBtn } = ((__S) => {
   let xL2 = null;
   const xT2 = __S.T, xW2 = __S.W, onStop2 = (f) => xW2.push({ destroy: f }), panel2 = __S.panel, start2 = () => {
     xL2 = __S.start();
@@ -21528,11 +21529,11 @@ const { mod_skyev, skyev_boot } = ((__S) => {
       b.style.cssText = "position:fixed;left:8px;right:8px;bottom:64px;z-index:9998;background:#1d3a8a;color:#fff;padding:14px;border-radius:10px;font-size:1.1rem";
       document.body.append(b);
     }
-    b.textContent = "🔭 " + t + " (apasă ca să închizi)";
+    b.textContent = "🔔 " + t + " (apasă ca să închizi)";
     if (((_a = window.Notification) == null ? void 0 : _a.permission) === "granted") try {
-      new Notification("UBIQUA · cerul", { body: t });
+      new Notification("UBIQUA · memento", { body: t });
     } catch (e) {
-      (_c = (_b = navigator.serviceWorker) == null ? void 0 : _b.getRegistration) == null ? void 0 : _c.call(_b).then((g) => g == null ? void 0 : g.showNotification("UBIQUA · cerul", { body: t })).catch(() => {
+      (_c = (_b = navigator.serviceWorker) == null ? void 0 : _b.getRegistration) == null ? void 0 : _c.call(_b).then((g) => g == null ? void 0 : g.showNotification("UBIQUA · memento", { body: t })).catch(() => {
       });
     }
   }
@@ -21569,7 +21570,7 @@ const { mod_skyev, skyev_boot } = ((__S) => {
     }
     skyev_tick();
   }
-  function skyev_remBtn(ev, done) {
+  function skyev_remBtn2(ev, done) {
     const on = skyev_list().some((r) => skyev_match(r, ev));
     return B(on ? "✅ Memento pus (apasă ca să-l ștergi)" : "🔔 Amintește-mi", () => {
       var _a;
@@ -21630,7 +21631,7 @@ const { mod_skyev, skyev_boot } = ((__S) => {
             "Apare dinspre ".concat(skyev_dir(p.az1)).concat(p.fromShadow ? " (iese din umbra Pământului la ".concat(Math.round(p.h1), "°)") : "", ", dispare spre ").concat(skyev_dir(p.az2)).concat(p.toShadow ? " (intră în umbră la ".concat(Math.round(p.h2), "°)") : ""),
             "Vizibilă circa ".concat(skyev_dur(p.b - p.a), " · cel mai sus ").concat(Math.round(p.max), "°, spre ").concat(skyev_dir(p.azm))
           ],
-          skyev_remBtn({ id: "iss" + Math.round(p.a / 6e4), t: p.a, end: p.b + 6e4, at: [p.a - 6e5], title: "ISS vizibilă la ".concat(skyev_hm(p.a), ", dinspre ").concat(skyev_dir(p.az1), " (maxim ").concat(Math.round(p.max), "°)") }, () => redraw(iss2))
+          skyev_remBtn2({ id: "iss" + Math.round(p.a / 6e4), t: p.a, end: p.b + 6e4, at: [p.a - 6e5], title: "ISS vizibilă la ".concat(skyev_hm(p.a), ", dinspre ").concat(skyev_dir(p.az1), " (maxim ").concat(Math.round(p.max), "°)") }, () => redraw(iss2))
         ))
       );
       if (!l.length) iss2.append(P("Nicio trecere vizibilă în următoarele 10 zile pentru ".concat(at.n, ". ").concat(Math.abs(at.la) > 58 ? "La latitudini mari stația trece jos, iar vara cerul nu se întunecă destul." : "Trecerile din această perioadă sunt ziua sau în umbra Pământului; revino peste câteva zile.")));
@@ -21665,7 +21666,7 @@ const { mod_skyev, skyev_boot } = ((__S) => {
           };
         })
       ].filter((e) => e.end > now).sort((a, b) => a.t - b.t);
-      ecl.replaceChildren(...all.map((e) => card3(e.title, ["".concat(e.t > now ? "Peste " + skyev_dur(e.t - now) : "Acum"), ...e.lines], skyev_remBtn(e, () => redraw(ecl)))));
+      ecl.replaceChildren(...all.map((e) => card3(e.title, ["".concat(e.t > now ? "Peste " + skyev_dur(e.t - now) : "Acum"), ...e.lines], skyev_remBtn2(e, () => redraw(ecl)))));
       if (!all.length) ecl.append(P("Lista 2027–2030 s-a încheiat."));
     }
     function drawMet() {
@@ -21689,7 +21690,7 @@ const { mod_skyev, skyev_boot } = ((__S) => {
             "Luna: ".concat(lit, "% luminată").concat(at ? moonUp ? ", deasupra orizontului la ora aceea" : ", sub orizont la ora aceea" : "").concat(lit > 60 && (!at || moonUp) ? " – lumina ei ascunde meteorii slabi" : ""),
             "Activă: ".concat(m.act)
           ],
-          skyev_remBtn({ id: "met" + m.code + m.yy, title: title2, t: when2, end: Math.max(m.n.morning, when2 + 36e5), at: [m.n.evening] }, () => redraw(met))
+          skyev_remBtn2({ id: "met" + m.code + m.yy, title: title2, t: when2, end: Math.max(m.n.morning, when2 + 36e5), at: [m.n.evening] }, () => redraw(met))
         );
       }));
     }
@@ -21764,7 +21765,7 @@ const { mod_skyev, skyev_boot } = ((__S) => {
     drawMet();
     calc();
   }
-  return { mod_skyev: mod_skyev2, skyev_boot: skyev_boot2 };
+  return { mod_skyev: mod_skyev2, skyev_boot: skyev_boot2, skyev_remBtn: skyev_remBtn2 };
 })(S_skyev);
 const S_launches = secCtx("launches", "🚀 Lansări spațiale");
 const { mod_launches } = ((__S) => {
@@ -35232,7 +35233,7 @@ play = function(i) {
   stamp(i);
   return _play(i);
 };
-const CAT_DATE = "2026-12-28";
+const CAT_DATE = "2026-12-29";
 let catDates = { cams: CAT_DATE, tv: CAT_DATE, radio: CAT_DATE };
 const idb = (mode2, fn) => new Promise((ok, no) => {
   const o = indexedDB.open("ubiqua", 1);
@@ -38927,6 +38928,15 @@ $("cguide").after(...ovButtons().map((b) => {
       }
     }, true);
   }
+  const okKey = (c) => c.cc + "|" + c.n, okToday = (c) => store.get("ubq_ok", {})[okKey(c)] === (/* @__PURE__ */ new Date()).toDateString();
+  function okMark(c) {
+    const d = (/* @__PURE__ */ new Date()).toDateString(), o = store.get("ubq_ok", {});
+    if (o[okKey(c)] === d) return;
+    for (const k in o) if (o[k] !== d) delete o[k];
+    o[okKey(c)] = d;
+    store.set("ubq_ok", o);
+  }
+  const report = (c) => location.href = "mailto:alexio@trom.tf?subject=" + encodeURIComponent("UBIQUA: nu merge " + c.n) + "&body=" + encodeURIComponent("Postul: ".concat(c.n, " (").concat(land(c.cc), ")\nLa: ").concat((/* @__PURE__ */ new Date()).toLocaleString("ro"), "\nAplicația: https://ubiqua.fediverse.ro/\nCe s-a întâmplat: "));
   function describe() {
     const c = list2[r];
     if (!c) return info.replaceChildren();
@@ -38940,7 +38950,8 @@ $("cguide").after(...ovButtons().map((b) => {
       p && p[0] <= now() && bar,
       nx && el("p", { className: "gnx", textContent: "Urmează ".concat(hm(nx[0]), ": ").concat(nx[2]) }),
       p && p[0] > now() && el("p", { className: "gnx", textContent: "Începe peste ".concat(p[0] - now(), " min. OK deschide canalul în direct.") }),
-      el("div", {}, ...[el("button", { textContent: "⛶ Ecran complet", onclick: full }), el("button", { textContent: tvFav.has(id(c)) ? "★ Scoate din favorite" : "☆ Favorit", onclick: star }), c.page && el("button", { textContent: "🌐 Programul la post", onclick: () => openPage(c.page, c.n) }), el("button", { textContent: "📥 Programul meu", onclick: epgDialog }), el("button", { textContent: "✕ Închide", onclick: close }), ...ovButtons(), window.tsButtons()].filter(Boolean))
+      okToday(c) && el("p", { className: "gnx", textContent: "🟢 A mers azi pe acest dispozitiv." }),
+      el("div", {}, ...[el("button", { textContent: "⛶ Ecran complet", onclick: full }), ((q) => q && skyev_remBtn({ id: "tv:" + okKey(c) + ":" + q[0], title: "".concat(q[2], " pe ").concat(c.n), t: q[0] * 6e4, end: (q[0] + q[1]) * 6e4, at: [(q[0] - 5) * 6e4] }, describe))(p && p[0] > now() ? p : nx), el("button", { textContent: "⚑ Nu merge", onclick: () => report(c) }), el("button", { textContent: tvFav.has(id(c)) ? "★ Scoate din favorite" : "☆ Favorit", onclick: star }), c.page && el("button", { textContent: "🌐 Programul la post", onclick: () => openPage(c.page, c.n) }), el("button", { textContent: "📥 Programul meu", onclick: epgDialog }), el("button", { textContent: "✕ Închide", onclick: close }), ...ovButtons(), window.tsButtons()].filter(Boolean))
     ].filter(Boolean));
   }
   let gcT = 0;
@@ -38976,6 +38987,8 @@ $("cguide").after(...ovButtons().map((b) => {
         gskip = 0;
         gcOff();
         note.textContent = "";
+        okMark(c);
+        if (list2[r] === c) describe();
         if (root.classList.contains("full")) mine_tv(c.n, c.cc);
       },
       blocked: () => {
