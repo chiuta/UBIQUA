@@ -11,19 +11,21 @@ export const epgKey = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toL
 const ent = s => s.replace(/&(amp|lt|gt|quot|apos|#\d+);/g, (_, e) => ({amp: '&', lt: '<', gt: '>', quot: '"', apos: "'"})[e] ?? String.fromCodePoint(Math.min(+e.slice(1), 0x10ffff)));
 const time = s => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d) ?([+-])(\d\d)(\d\d)/.exec(s); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) - (m[7] === '-' ? -1 : 1) * (m[8] * 60 + +m[9]) * 60000 : NaN; };
 
-export async function epg(tv, dir, radio = []) {
+// base: programul cu licență (TVmaze), folosit unde sursele terțe nu au canalul; blocat: "CC" sau "CC:cheie"
+export async function epg(tv, dir, radio = [], {base = {}, blocat = []} = {}) {
   mkdirSync(dir, {recursive: true});
   const now = Date.now(), from = now - 6 * 36e5, to = now + 48 * 36e5, index = [];
   const share = f => `https://epgshare01.online/epgshare01/epg_ripper_${f}.xml.gz`;
-  const all = new Set([...Object.keys(FILES), ...EXTRA.map(c => c.toUpperCase())]);
+  const all = new Set([...Object.keys(FILES), ...EXTRA.map(c => c.toUpperCase()), ...Object.keys(base)]);
+  const stop = new Set(blocat.map(String));
   for (const cc of [...all].sort()) {
     const want = new Set(tv.filter(r => r[1] === cc || cc === 'RO' && r[1] === 'MD').map(r => epgKey(r[0])));
     // posturile de radio care apar în ghid (nume identic), sub chei separate
     const wantR = new Set(radio.filter(r => r[2] === cc || cc === 'RO' && r[2] === 'MD').map(r => epgKey(r[0])).filter(k => k.length >= 4));
-    if (!want.size && !wantR.size) continue;
+    if (stop.has(cc) || !want.size && !wantR.size && !base[cc]) continue;
     const out = {};
-    const urls = (FILES[cc] || []).map(share);
-    if (EXTRA.includes(cc.toLowerCase())) urls.push(`https://iptv-epg.org/files/epg-${cc.toLowerCase()}.xml.gz`);
+    const urls = want.size || wantR.size ? (FILES[cc] || []).map(share) : [];
+    if ((want.size || wantR.size) && EXTRA.includes(cc.toLowerCase())) urls.push(`https://iptv-epg.org/files/epg-${cc.toLowerCase()}.xml.gz`);
     for (const url of urls) try {
       const r = await safeFetch(url, {headers: {'user-agent': UA}, timeout: 90000});
       if (!r.ok) throw new Error(r.status);
@@ -48,6 +50,8 @@ export async function epg(tv, dir, radio = []) {
         if (title) for (const k of ks) (out[k] ??= []).push([Math.round(a / 6e4), Math.round((b - a) / 6e4), title, cat]);
       }
     } catch (e) { console.warn(`grila ${url}: ${e.message}`); }
+    for (const [k, l] of Object.entries(base[cc] || {})) out[k] ??= l;
+    for (const k of Object.keys(out)) if (stop.has(`${cc}:${k.replace(/^r:/, '')}`)) delete out[k];
     if (Object.keys(out).length) {
       for (const l of Object.values(out)) l.sort((a, b) => a[0] - b[0]);
       writeFileSync(`${dir}/${cc}.json.gz`, gzipSync(JSON.stringify(out), {level: 9}));

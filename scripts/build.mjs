@@ -1,5 +1,5 @@
 // Construiește catalogul zilnic în public/catalog/ și arhiva în archive/.
-import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {epg} from './epg.mjs';
 import {tvmaze} from './tvmaze.mjs';
@@ -163,9 +163,18 @@ for (const [k, rows] of Object.entries(data)) {
   manifest.added[k] = [...new Set(seen[k].filter(n => !old.has(n)))].slice(0, 200);
   writeFileSync(`public/catalog/${k}.json.gz`, gzipSync(JSON.stringify(live), {level: 9}));
 }
-// grila de programe din ghiduri TV terțe nu se mai republică implicit (drepturile asupra bazelor de date ale acelor ghiduri)
-if (process.env.EPG === '1') try { await epg(data.tv, 'public/catalog/epg', data.radio); } catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
-else try { await tvmaze(data.tv, 'public/catalog/epg'); } catch (e) { console.warn('grila TVmaze indisponibilă:', e.message); }
+// grila: TVmaze (CC BY-SA 4.0), completată cu ghiduri TV terțe (decizia autorului); oprire și eliminări în community/epg.json
+{
+  const cfg = read('community/epg.json', {terti: false, blocat: []}), dir = 'public/catalog/epg';
+  rmSync(dir, {recursive: true, force: true});
+  let base = {};
+  try { base = await tvmaze(data.tv, dir); } catch (e) { console.warn('grila TVmaze indisponibilă:', e.message); }
+  if (cfg.terti === true || cfg.blocat?.length) {
+    rmSync(dir, {recursive: true, force: true}); // blocările se aplică și datelor TVmaze
+    try { await epg(cfg.terti === true ? data.tv : [], dir, cfg.terti === true ? data.radio : [], {base, blocat: cfg.blocat || []}); }
+    catch (e) { console.warn('grila de programe indisponibilă:', e.message); }
+  }
+}
 try { const a = await arhive(); if (a.length) writeFileSync('public/catalog/arhive.json.gz', gzipSync(JSON.stringify(a), {level: 9})); } catch (e) { console.warn('arhive indisponibile:', e.message); }
 writeFileSync('public/catalog/notes.json', JSON.stringify(notes(read('community/notes.json', [])).out));
 // playlisturile autorului: se reîmprospătează zilnic; dacă Suno nu răspunde, rămâne copia din app/date/

@@ -693,7 +693,7 @@ async function epgImport(blob){if(blob.size>8e7)throw Error('fișier prea mare')
 function epgDialog(){const msg=el('p',{role:'status'}),file=el('input',{type:'file',accept:'.xml,.gz,application/xml,text/xml,application/gzip'}),url=el('input',{type:'url',placeholder:'https://…/program.xml.gz',value:store.get('ubq_xmltv','')}),
   done=async p=>{msg.textContent='Se citește…';try{await epgImport(await p());msg.textContent='Gata: programul a fost încărcat. Redeschide Ghidul TV.'}catch(e){msg.textContent='Nu a mers: '+e.message}},
   close=()=>d.remove(),d=el('div',{role:'dialog'},el('h3',{textContent:'📥 Programul meu TV (XMLTV)'}),
-   el('p',{textContent:'Catalogul are program doar pentru unele canale (sursa: TVmaze, CC BY-SA 4.0). Dacă ai un fișier XMLTV pe care ai dreptul să îl folosești, încarcă-l; rămâne numai pe acest dispozitiv. Canalele se potrivesc după nume.'}),
+   el('p',{textContent:'Programul din catalog este neoficial și nu acoperă toate canalele (surse: epgshare01.online, iptv-epg.org, TVmaze CC BY-SA 4.0). Titularii de drepturi pot cere eliminarea la alexio@trom.tf. Dacă ai un fișier XMLTV pe care ai dreptul să îl folosești, încarcă-l; rămâne numai pe acest dispozitiv. Canalele se potrivesc după nume.'}),
    file,el('p',{},url,el('button',{textContent:'Preia de la adresă',onclick:()=>{store.set('ubq_xmltv',url.value);done(async()=>{const r=await fetch(url.value,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error(r.status);return r.blob()})}})),
    msg,el('button',{textContent:'Șterge programul meu',onclick:()=>{epgOwn={};epgDb('readwrite',s=>s.delete('own')).catch(()=>{});msg.textContent='Șters.'}}),' ',el('button',{textContent:'✕ Închide',onclick:close}));
  url.setAttribute('aria-label','Adresa fișierului XMLTV');d.style.cssText='position:fixed;z-index:99999;left:4%;right:4%;top:8%;max-width:36em;margin:auto;max-height:84vh;overflow:auto;background:#111a2e;color:#fff;border:1px solid #889;border-radius:12px;padding:16px';
@@ -2490,7 +2490,7 @@ const plTs=window.tsButtons(),plSync=()=>{plTs.hidden=!$('pl').querySelector('vi
 let area;
 const info=el('div',{className:'gi'}),vid=el('video',{playsInline:true,muted:false}),note=el('span',{className:'gnote'}),gcd=testCard(),pv=el('div',{className:'gv'},vid,gcd.el,note),
  cats=el('div',{className:'gc'}),timeline=el('div',{className:'gt'}),rowsBox=el('div',{className:'gr'}),hint=el('div',{className:'gh'});
-hint.textContent='Program: TVmaze (CC BY-SA 4.0) sau fișierul tău · ↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
+hint.textContent='Program neoficial, poate fi inexact (epgshare01.online, iptv-epg.org, TVmaze CC BY-SA 4.0) · eliminare: alexio@trom.tf · ↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
 root.append(pv,el('div',{className:'gtop'},info),el('div',{className:'gmain'},cats,(area=el('div',{className:'gg'},timeline,rowsBox))),hint);
 setInterval(()=>{if(!root.hidden)legible(root,!gcd.on&&vid.videoWidth?vid:null)},1200);
 let groups={},keys=[],cur='RO',list=[],r=0,t0=0,tsel=0,side=false,csel=0,hls=null,playing=null,tmo=0,later=0,tick=0,seq=0,prev=null;
