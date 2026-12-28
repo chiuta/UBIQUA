@@ -136,7 +136,7 @@ with tempfile.TemporaryDirectory() as d:
     j=json.load(open(d+'/i.out'));cams,radio,tv=j['cams'],j['radio'],j['tv']
 # canalele YouTube declarate ale posturilor TV (community/youtube.json), pentru cele rămase fără flux
 with tempfile.TemporaryDirectory() as d:
-    json.dump({'tv':tv,'lista':json.load(open(REPO+'/community/youtube.json',encoding='utf-8')),'retrase':bl},open(d+'/y.json','w'));subprocess.run(['node',REPO+'/scripts/youtube.mjs',d+'/y.json',d+'/y.out'],check=True)
+    json.dump({'tv':tv,'lista':json.load(open(REPO+'/community/youtube.json',encoding='utf-8'))+json.load(open(REPO+'/community/youtube-motorsport.json',encoding='utf-8')),'retrase':bl},open(d+'/y.json','w'));subprocess.run(['node',REPO+'/scripts/youtube.mjs',d+'/y.json',d+'/y.out'],check=True)
     tv=json.load(open(d+'/y.out'))['tv']
 blob=base64.b64encode(gzip.compress('\n'.join(json.dumps({k:v},ensure_ascii=False,separators=(',',':')) for k,v in (('cams',cams),('radio',radio),('tv',tv))).encode(),9,mtime=0)).decode()
 import datetime

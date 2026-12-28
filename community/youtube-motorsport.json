@@ -1,0 +1,359 @@
+[
+[
+"Formula 1",
+"GB",
+"UCB_qr75-ydFVKSF9Dmo6izg",
+1,
+"sport"
+],
+[
+"F1 Academy",
+"GB",
+"UCNtiHO5dvgowvZScesaKUqA",
+1,
+"sport"
+],
+[
+"Formula E",
+"GB",
+"UC-DuRqsBQOEk_5o1q4Ze-Fg",
+1,
+"sport"
+],
+[
+"FIA WEC",
+"FR",
+"UCwU7U7PiarcJKLjDJTnANjw",
+1,
+"sport"
+],
+[
+"Michelin Le Mans Cup",
+"FR",
+"UCDc_cN2tfvBYmym3D1CeB3g",
+1,
+"sport"
+],
+[
+"GT World Challenge (SRO)",
+"GB",
+"UC-yHapH6mW1ceZ_5PDUf1_g",
+1,
+"sport"
+],
+[
+"DTM",
+"DE",
+"UCwKq447rYMVI5dAQWMmFnfg",
+1,
+"sport"
+],
+[
+"ADAC Motorsport (GT Masters / F4)",
+"DE",
+"UCMehJkatrBnXQnjQ7dWID7A",
+1,
+"sport"
+],
+[
+"BTCC",
+"GB",
+"UCPfVLE1ksDAP9A0Pmo7haHg",
+1,
+"sport"
+],
+[
+"Supercars Australia",
+"AU",
+"UCcCBrelNGfpchXKLFt8gtKg",
+1,
+"sport"
+],
+[
+"NASCAR",
+"US",
+"UCuN9hYw2RpoAW8rZ3VK3isA",
+1,
+"sport"
+],
+[
+"IndyCar",
+"US",
+"UCy1F61QvUUQXAXi2Voa_fUw",
+1,
+"sport"
+],
+[
+"Formula DRIFT",
+"US",
+"UCLqU1MEK55LYkV3M8W8DbhQ",
+1,
+"sport"
+],
+[
+"Asian Le Mans Series",
+"MY",
+"UCYnmhsw6smiACWopUlPAfOg",
+1,
+"sport"
+],
+[
+"Ferrari Challenge / Corse Clienti",
+"IT",
+"UCd8iY-kEHtaB8qt8MH--zGw",
+1,
+"sport"
+],
+[
+"NHRA Drag Racing",
+"US",
+"UCJcErqlzaBzFmAh2uIxeqxQ",
+1,
+"sport"
+],
+[
+"Lamborghini Super Trofeo",
+"IT",
+"UCO2SBo6hz0FewMjl6n5Md-Q",
+1,
+"sport"
+],
+[
+"WSK Karting",
+"IT",
+"UCDtM7arT09ketdTYm8Kilmw",
+1,
+"sport"
+],
+[
+"European Truck Racing (ETRC)",
+"CZ",
+"UC4xwqUZ3zmjB8POJNqA_-kA",
+1,
+"sport"
+],
+[
+"D1 Grand Prix (Japan Drift)",
+"JP",
+"UCs03jIJNvr4_thD4VplJJqw",
+1,
+"sport"
+],
+[
+"World of Outlaws (Dirt)",
+"US",
+"UCld8e8p_u1EUSfqX-b_4JMA",
+1,
+"sport"
+],
+[
+"British GT (archive)",
+"GB",
+"UC1zPq11wTtSBpp5_gq4gwQA",
+1,
+"sport"
+],
+[
+"GB3 Championship (archive)",
+"GB",
+"UCtZHOCtrDBpX4Npdl2fZzTA",
+1,
+"sport"
+],
+[
+"Trans Am (via Racing America)",
+"US",
+"UCgOreeenTlXeZLHFoJCEZ8g",
+1,
+"sport"
+],
+[
+"Super Taikyu",
+"JP",
+"UC8sfQKfk_4_JePSHSupvT4w",
+1,
+"sport"
+],
+[
+"World Time Attack Challenge",
+"US",
+"UCwoF90vggrbBoIzeDhkeatg",
+1,
+"sport"
+],
+[
+"F4 U.S. Championship",
+"US",
+"UC0T52SVSDiw8tF2HQM5AQ4A",
+1,
+"sport"
+],
+[
+"INDY NXT",
+"US",
+"UCSihlA2prskLkYQkHpfrxmA",
+1,
+"sport"
+],
+[
+"USAC Racing",
+"US",
+"UCwiL5whrSY5bSYwAPovKQXg",
+1,
+"sport"
+],
+[
+"PDRA Drag Racing",
+"US",
+"UCf54EOxcgaCZV9lkVClbBzg",
+1,
+"sport"
+],
+[
+"WRC",
+"DE",
+"UC5G6kTnHXDz0WIBC2VGBOqg",
+1,
+"sport"
+],
+[
+"FIA ERC",
+"CH",
+"UCmvH9672W7cW6AsmGqjdwig",
+1,
+"sport"
+],
+[
+"Dakar Rally / W2RC",
+"FR",
+"UCJVKwvv58Xo3Rt4rF3NiL9w",
+1,
+"sport"
+],
+[
+"SCORE International (Baja)",
+"US",
+"UCmSTaHlDxvjpXzY4_DFUVog",
+1,
+"sport"
+],
+[
+"Pikes Peak Hill Climb (archive)",
+"US",
+"UCvcpmyBd9Z-KhHGmFXN6_PQ",
+1,
+"sport"
+],
+[
+"RallyX (Americas & Nordic)",
+"US",
+"UCHsDF27AUJnAa_3AhhfHZLQ",
+1,
+"sport"
+],
+[
+"Best in the Desert",
+"US",
+"UCwEedzJxif-eXsOwG9ubFMQ",
+1,
+"sport"
+],
+[
+"MotoGP",
+"ES",
+"UC8pYaQzbBBXg9GIOHRvTmDQ",
+1,
+"sport"
+],
+[
+"WorldSBK",
+"ES",
+"UCeQf8mZkzUswAL42uQs84iA",
+1,
+"sport"
+],
+[
+"AMA Supercross / SuperMotocross",
+"US",
+"UCkaNo2FUEWips2z4BkOHl6Q",
+1,
+"sport"
+],
+[
+"Speedway GP",
+"DE",
+"UCzpCCilQfSSDee5VFNqg__A",
+1,
+"sport"
+],
+[
+"EnduroGP",
+"FI",
+"UC-mggKi3So6MQota41v3Ngw",
+1,
+"sport"
+],
+[
+"Isle of Man TT",
+"GB",
+"UCSAgputmn7XO1DYp_LN1fTw",
+1,
+"sport"
+],
+[
+"MotoAmerica",
+"US",
+"UCN2Pl_bflnLpy_cdv8lV1gQ",
+1,
+"sport"
+],
+[
+"FIM EWC (Endurance World Championship)",
+"FR",
+"UC-9Xt9VR4Y7mPl6lGp-gojA",
+1,
+"sport"
+],
+[
+"SuperEnduro GP",
+"PL",
+"UCZfKaLO06MQE6fyYUO07anA",
+1,
+"sport"
+],
+[
+"British Superbikes (BSB)",
+"GB",
+"UCzsO3asYBRV-ATarV5jOebA",
+1,
+"sport"
+],
+[
+"24 Hours of Le Mans (archief)",
+"FR",
+"UC8l-eLGgAksanvjmyZGAjzg",
+1,
+"sport"
+],
+[
+"SVRA Vintage Racing",
+"US",
+"UCffa0tNJ2lh9pUH9zTsExxA",
+1,
+"sport"
+],
+[
+"Racesquare",
+"NL",
+"UCqSFgoWJejglBLG_WfWLBSA",
+1,
+"sport"
+],
+[
+"TT Circuit Assen",
+"NL",
+"UC7GNlJvfdLnThvSLzODY23A",
+1,
+"sport"
+]
+]
