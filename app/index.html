@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3DK3UMc/QaOrjmvs12bNPFLlwj9LUBmsUazwb3I2X0=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="91"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BvI6jsDocOCP/+wmw7zsnV5ispYAi9MrVlTUXn9qnnk=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="92"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -2175,6 +2175,27 @@ html.tvmode {
 }
 html.zapping {
   overflow: hidden;
+}
+#cswipe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#cswipe[hidden] {
+  display: none;
+}
+#cvid,
+#cimg,
+#tvg.full,
+#player.zap {
+  touch-action: none;
+}
+#cine,
+#tvg {
+  overscroll-behavior: none;
 }
 #zosd,
 #zlist {
@@ -36215,6 +36236,29 @@ const zap = (() => {
     dir = s;
     go(next(vi, s));
   };
+  function tvOf(cc) {
+    return CAT.tv.filter((c) => c[1] === cc && c[3].some(usable)).map((c) => ({ row: c, iso: c[4], name: c[0], cc: c[1], sub: tvLang(c), kind: "t", urls: c[3].filter(usable), page: c[5] || c[3][0] }));
+  }
+  function country(s) {
+    const e = vlist[vi];
+    if (!e) return;
+    const keys = [...new Set(CAT.tv.filter((c) => c[1] && c[3].some(usable)).map((c) => c[1]))].sort((a, b) => land(a).localeCompare(land(b), "ro"));
+    const cc = keys[(keys.indexOf(e.cc) + s + keys.length) % keys.length], all = tvOf(cc);
+    if (!all.length) return;
+    clearTimeout(pend);
+    clearTimeout(okT);
+    clearTimeout(autoT);
+    vlist = all;
+    const d = dead2();
+    vi = Math.max(0, all.findIndex((x) => !isDead2(x, d)));
+    back = -1;
+    dir = 1;
+    skips = 0;
+    osd(vi);
+    pend = setTimeout(() => {
+      if (active()) play2(vi);
+    }, 350);
+  }
   function drawList() {
     const n = vlist.length, d = dead2();
     zl.replaceChildren(el("button", { className: "auto", textContent: autoLabel(), onclick: (ev) => {
@@ -36369,8 +36413,8 @@ const zap = (() => {
     if (!active() || y0 === null || !zl.hidden) return;
     const dy = ev.changedTouches[0].clientY - y0, dx = ev.changedTouches[0].clientX - x0;
     y0 = null;
-    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
-    else if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) country(dy < 0 ? 1 : -1);
+    else if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     else if (Math.abs(dy) < 10 && Math.abs(dx) < 10) {
       osd(vi);
       list2();
@@ -37124,6 +37168,40 @@ $("sec-city").addEventListener("toggle", () => {
     lastStep = Date.now();
     if (!auto2) show2();
   }
+  function stepCat(d) {
+    const D = load(mode2), n = D.keys.length;
+    if (!n) return;
+    let at = D.keys.indexOf(cc[mode2]), m = 0;
+    do {
+      at = (at + d + n) % n;
+    } while (!D.g[D.keys[at]].some((o) => !o.pg && !dead2.has(o)) && ++m < n);
+    cc[mode2] = D.keys[at];
+    ix[mode2] = Math.max(0, D.g[cc[mode2]].findIndex((o) => !o.pg && !dead2.has(o)));
+    picked = false;
+    fails = 0;
+    dir = 1;
+    play2();
+    show2();
+  }
+  if ("ontouchstart" in window) {
+    const sh = el("div", { id: "cswipe", hidden: true });
+    frame.after(sh);
+    let t = 0, sx = 0, sy = 0;
+    new MutationObserver(() => {
+      sh.hidden = frame.hidden;
+      sh.style.pointerEvents = "";
+    }).observe(frame, { attributes: true, attributeFilter: ["hidden", "src"] });
+    sh.addEventListener("touchstart", (e) => {
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    sh.addEventListener("click", () => {
+      sh.style.pointerEvents = "none";
+      $("cst").textContent = "Atinge din nou pentru butoanele playerului.";
+      clearTimeout(t);
+      t = setTimeout(() => sh.style.pointerEvents = "", 6e3);
+    });
+  }
   function extra(m) {
     return __async(this, null, function* () {
       if (m === "moon") moonClouds(moonRank()).then((n) => {
@@ -37805,8 +37883,10 @@ $("sec-city").addEventListener("toggle", () => {
   root.addEventListener("touchend", (e) => {
     if (!dr.hidden || !cty.hidden || e.target.closest("button,input,select,#cgr,#ctabs,#cty,#calt")) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
-    else if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) {
+      const b = e.target.closest(".cbot");
+      if (!b || b.scrollHeight <= b.clientHeight + 4) stepCat(dy < 0 ? 1 : -1);
+    } else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   }, { passive: true });
   root.addEventListener("wheel", (e) => {
     if (root.hidden || !dr.hidden || e.target.closest("input,select,#cgr,#ctabs,#cty")) return;
@@ -38674,6 +38754,7 @@ $("cguide").after(...ovButtons().map((b) => {
     if (hls2) hls2();
     hls2 = playUrls(vid2, c.u, {
       ok: () => {
+        gskip = 0;
         gcOff();
         note.textContent = "";
         if (root.classList.contains("full")) mine_tv(c.n, c.cc);
@@ -38686,6 +38767,13 @@ $("cguide").after(...ovButtons().map((b) => {
         note.textContent = "Postul nu răspunde acum. Încearcă 🌐 Programul la post.";
         clearTimeout(gcT);
         gcd.show(c.n, "fail", GK);
+        if (root.classList.contains("full") && ++gskip < 16) {
+          clearTimeout(later);
+          later = setTimeout(() => {
+            row(gdir);
+            banner();
+          }, 1500);
+        }
       }
     });
   }
@@ -38738,6 +38826,38 @@ $("cguide").after(...ovButtons().map((b) => {
     }
     paint();
   }
+  let gdir = 1, gskip = 0;
+  function catStep(d) {
+    if (!keys.length) return;
+    let i = (keys.indexOf(cur2) + d + keys.length) % keys.length;
+    if (keys[i] === "★" && !channels("★").length) i = (i + d + keys.length) % keys.length;
+    gdir = 1;
+    gskip = 0;
+    setCat(keys[i]);
+    banner();
+  }
+  let sx = null, sy = 0;
+  root.addEventListener("touchstart", (e) => {
+    sx = null;
+    if (!root.classList.contains("full") || e.touches.length !== 1 || e.target.closest("button,input,select,a")) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (sx === null || !root.classList.contains("full")) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) {
+      e.preventDefault();
+      catStep(dy < 0 ? 1 : -1);
+    } else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      e.preventDefault();
+      gdir = dx < 0 ? 1 : -1;
+      gskip = 0;
+      row(gdir);
+      banner();
+    }
+  });
   function row(d) {
     if (!list2.length) return;
     r = (r + d + list2.length) % list2.length;
