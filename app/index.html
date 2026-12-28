@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jv3vDyjBGnaWgi+9JoLl98zASNQb0smpwpW37fv3uR8=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="86"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pV6aF3k8dWHHQ8tfiAmqbLjUKps8rpemDovhemxVDb4=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="87"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -517,9 +517,12 @@ body.simple .sec.hasfull {
   border-top: 2px solid var(--ac);
   padding: 8px 12px;
 }
-#rn {
+#rnw {
   flex: 1;
   min-width: 140px;
+}
+#radio > #rnw {
+  flex: 1 1 calc(100% - 230px);
 }
 #up {
   bottom: 80px;
@@ -1194,7 +1197,7 @@ article .links > * {
     min-width: 40px;
     padding-inline: 6px;
   }
-  #rn {
+  #rnw {
     order: -1;
   }
   #radio button,
@@ -1220,11 +1223,8 @@ article .links > * {
     min-width: 0 !important;
     width: 100%;
   }
-  #rn {
+  #rnw {
     grid-column: 1/-1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   #au {
     display: none;
@@ -1409,8 +1409,11 @@ article .links > * {
 figcaption small {
   display: block;
 }
-#radio #rn {
-  white-space: normal;
+#radio #rnw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  grid-gap: 2px 12px; gap: 2px 12px;
   overflow-wrap: anywhere;
   line-height: 1.3;
 }
@@ -2112,8 +2115,7 @@ html.tvmode {
 #epg .now {
   font-weight: 700;
 }
-#repg,
-#rnp {
+#repg {
   grid-column: 1/-1;
 }
 #repg {
@@ -2127,9 +2129,8 @@ html.tvmode {
   display: block;
 }
 #rnp {
-  display: block;
-  flex-basis: 100%;
   font-size: .9em;
+  opacity: .85;
 }
 .onair {
   display: block;
@@ -2246,7 +2247,7 @@ html.zapping {
 #player .bar > #dt + span {
   flex: 0 0 0 !important;
 }
-#radio > #rn {
+#radio > #rnw {
   grid-column: 1/-1;
 }
 #autobtn {
@@ -3714,7 +3715,7 @@ body.calm .grp {
 <details class="sec" id="sec-map" open><summary><span class="ic" aria-hidden="true">🗺</span><span class="st"><b role="heading" aria-level="2">Hartă</b><small>Camere, radio și TV pe harta lumii</small></span><span class="badge" id="n-map"></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div id="mw"><div class="bar"><button id="mf">⛶ Hartă pe tot ecranul</button><button id="ms2">🛰 Satelit acum</button><button id="me">📍 Unde sunt</button><button id="mz">🔎 Încadrează rezultatele</button></div><div id="map" role="application" aria-label="Harta navigabilă"></div></div><small id="hint">Roșu: camere și locuri · mov: radio · verde: TV pe țări. Straturile se aleg din colțul hărții.</small></div></details>
 </main>
 <footer><nav aria-label="Aplicații"><h3>📲 Aplicații UBIQUA</h3><ul><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua.apk" target="_blank" rel="noopener noreferrer">Android și Android TV (APK)</a> – se instalează manual</li><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-webos.ipk" target="_blank" rel="noopener noreferrer">LG webOS (IPK)</a> – cere modul dezvoltator</li><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-tizen-nesemnat.zip" target="_blank" rel="noopener noreferrer">Samsung Tizen (ZIP)</a> – trebuie semnat de tine</li><li><a href="https://github.com/chiuta/UBIQUA/tree/main/tv/appletv" target="_blank" rel="noopener noreferrer">Apple TV (cod sursă)</a> – cere Mac și cont Apple</li><li><a href="https://ubiqua.fediverse.ro/" target="_blank" rel="noopener noreferrer">Web / PWA</a> – din meniul browserului: „Adaugă pe ecranul principal”</li><li><a href="https://github.com/chiuta/UBIQUA/tree/main/tv" target="_blank" rel="noopener noreferrer">Instrucțiuni de instalare TV</a></li></ul></nav><p>Fluxurile aparțin operatorilor lor și pot fi oprite sau mutate oricând. Când un flux integrat nu pornește, folosește „Caută live” sau „Hartă webcam”. Surse: radio – Radio Browser; TV – iptv-org; vreme – Open-Meteo; cutremure – USGS; evenimente – NASA EONET; aurore – NOAA SWPC; articole – Wikipedia (CC BY-SA); elemente orbitale – JPL (vezi „Surse și licențe”); imagini satelit – EUMETSAT și NASA GIBS; ISS – wheretheiss.at; camere – Open Webcam Atlas (MIT), cu date © contribuitorii OpenStreetMap (ODbL) și ale operatorilor rutieri și publici. Aplicația nu colectează date; favoritele rămân în browserul tău, dar serverele pe care le accesezi (hartă, posturi, video) îți văd adresa IP. © 2026 Alexio · Apache-2.0</p></footer>
-<div id="radio" hidden><button id="rb" aria-label="Postul anterior">⏮</button><button id="rp" aria-label="Redă sau oprește">⏸</button><button id="rx" aria-label="Postul următor">⏭</button><span id="rn" role="status"></span><span id="rnp" hidden></span><div id="repg" hidden></div><button id="rm" aria-label="Sunet radio">🔊</button><button id="rf" aria-label="Favorit">☆</button><button id="rfl">★ Ale mele</button><button id="rm3">⬇ M3U</button><button id="rext" aria-label="Deschide radioul în alt player">📲</button><button id="rh" aria-label="Caută următorul post care merge">🔎</button><button id="rv" aria-label="Vizualizări fractale" title="Vizualizări">🌀</button><button id="rc" aria-label="Copiază linkul">🔗</button><select id="rsl" aria-label="Temporizator radio"><option value="0">⏲</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><input id="rvol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volum"><button id="rvid" hidden>📺 Imagine</button><button id="rs" aria-label="Închide radioul">✕</button><audio id="au"></audio></div>
+<div id="radio" hidden><button id="rb" aria-label="Postul anterior">⏮</button><button id="rp" aria-label="Redă sau oprește">⏸</button><button id="rx" aria-label="Postul următor">⏭</button><span id="rnw"><span id="rn" role="status"></span><span id="rnp" hidden></span></span><div id="repg" hidden></div><button id="rm" aria-label="Sunet radio">🔊</button><button id="rf" aria-label="Favorit">☆</button><button id="rfl">★ Ale mele</button><button id="rm3">⬇ M3U</button><button id="rext" aria-label="Deschide radioul în alt player">📲</button><button id="rh" aria-label="Caută următorul post care merge">🔎</button><button id="rv" aria-label="Vizualizări fractale" title="Vizualizări">🌀</button><button id="rc" aria-label="Copiază linkul">🔗</button><select id="rsl" aria-label="Temporizator radio"><option value="0">⏲</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><input id="rvol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volum"><button id="rvid" hidden>📺 Imagine</button><button id="rs" aria-label="Închide radioul">✕</button><audio id="au"></audio></div>
 <div id="viz" role="dialog" aria-label="Vizualizare fractală" hidden><canvas id="vzc"></canvas><div class="vzb"><span id="vzn"></span><button id="vznext">⏭ Alt vis</button><button id="vzfs">⛶</button><button id="vzx" aria-label="Închide">✕</button></div></div>
 <div id="player" hidden><div class="bar"><b id="dt"></b><span style="flex:1"></span><button id="pfav" aria-label="Favorit" hidden>☆</button><button id="pb" aria-label="Mărește sau micșorează">⤢</button><button id="dx" aria-label="Închide">✕</button></div><div id="pl"></div><div id="epg" hidden></div>
 <div class="bar"><button id="pv" aria-label="Anterior">⏮</button><button id="pp" aria-label="Redă sau pauză">⏸</button><button id="pn" aria-label="Următor">⏭</button><button id="vm" aria-label="Sunet">🔊</button><input id="vv" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volum video"><button id="pip" aria-label="Imagine în imagine">⧉</button><button id="pf" aria-label="Ecran complet">⛶</button><button id="plb" aria-expanded="false" hidden>☰ Listă</button><button id="vxb" aria-expanded="false" hidden>🎛 Unelte</button><button id="trb" aria-pressed="false" hidden>💬 Traducere</button><select id="trl" aria-label="Limba vorbită la post" hidden></select><select id="trt" aria-label="Limba traducerii" hidden></select></div>
@@ -5058,6 +5059,31 @@ function playUrls(m, urls, { hls: hls2, slow, ok, blocked, fail }) {
     m.onplaying = null;
   };
 }
+const YT_LIVE = /\/embed\/live_stream\?channel=UC([\w-]{22})/;
+document.addEventListener("load", (ev) => {
+  var _a;
+  const f = ev.target;
+  if (f.tagName === "IFRAME" && (YT_LIVE.test(f.src) || /youtube(-nocookie)?\.com\/embed\/videoseries/.test(f.src))) (_a = f.contentWindow) == null ? void 0 : _a.postMessage('{"event":"listening","id":1}', "*");
+}, true);
+addEventListener("message", (ev) => {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(ev.origin)) return;
+  let d;
+  try {
+    d = JSON.parse(ev.data);
+  } catch (e) {
+    return;
+  }
+  if ((d == null ? void 0 : d.event) !== "onError") return;
+  const f = [...document.querySelectorAll("iframe")].find((x) => x.contentWindow === ev.source), m = f && YT_LIVE.exec(f.src);
+  if (f && !m && /videoseries/.test(f.src) && (f.sarite = (f.sarite || 0) + 1) <= 5) f.contentWindow.postMessage('{"event":"command","func":"nextVideo","args":""}', "*");
+  if (!m) return;
+  const live2 = f.src;
+  f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + m[1] + "&autoplay=1" + (/[?&]mute=1/.test(live2) ? "&mute=1" : "") + "&enablejsapi=1";
+  if (f.parentNode === $("pl")) $("pm").replaceChildren("Postul nu e în direct acum: rulează ultimele videoclipuri de pe canalul lui oficial. ", el("button", { textContent: "🔴 Încearcă din nou direct", onclick: () => {
+    $("pm").textContent = "";
+    f.src = live2;
+  } }));
+});
 function ytEmbed(w) {
   let m;
   if (m = /^https:\/\/(?:www\.)?youtube\.com\/channel\/(UC[\w-]{22})(?:\/live)?\/?$/i.exec(w || "")) return "https://www.youtube.com/embed/live_stream?channel=" + m[1] + "&autoplay=1&enablejsapi=1";
@@ -5474,14 +5500,26 @@ function ccPos(cc) {
 function tara(cc) {
   const name = land(cc), pos = ccPos(cc), media = (m) => openMedia({ n: "📍 " + name, cc, c: "", la: pos ? pos.la : 0, lo: pos ? pos.lo : 0 }, m), nR = CAT.radio.filter((x) => x[2] === cc && usable(x[1])).length, nT = CAT.tv.filter((c) => c[1] === cc && (c[5] || c[3].some(usable))).length, cams = items.filter((i) => iso(i) === cc).length, out = el("div", {}, P("Caut restaurante…")), w = (u, t) => el("a", { className: "btn", textContent: t, href: u, target: "_blank", rel: "noopener noreferrer" });
   const food = () => __async(null, null, function* () {
-    const k = BUCATARII[cc], me = ACASA, maps = w("https://www.openstreetmap.org/search?query=" + encodeURIComponent((k || name) + " restaurant București"), "🔎 Caută pe OpenStreetMap");
+    const k = BUCATARII[cc], me = ACASA, maps = w("https://www.openstreetmap.org/search?query=" + encodeURIComponent((k || name) + " restaurant București"), "🔎 Caută pe OpenStreetMap"), gmaps = w("https://www.google.com/maps/search/" + encodeURIComponent((k || name) + " restaurant București"), "📍 Caută în Google Maps");
     if (!k) return out.replaceChildren(P("Nu am o etichetă de bucătărie pentru această țară."), maps);
     try {
-      const cere = () => osmNear(me.la, me.lo, 25e3, ['["cuisine"~"'.concat(k, '"]["amenity"]')]);
-      const l = (yield cere().catch(() => new Promise((ok) => setTimeout(ok, 4e3)).then(cere))).filter((x) => x.t.name);
-      out.replaceChildren(l.length ? el("ul", {}, ...l.slice(0, 12).map((x) => el("li", {}, el("a", { href: dirURL(me, x), target: "_blank", rel: "noopener noreferrer", textContent: x.t.name }), " · ".concat(kmText(x.km)).concat(x.t["addr:street"] ? " · " + x.t["addr:street"] + " " + (x.t["addr:housenumber"] || "") : "")))) : P("OpenStreetMap nu are niciun restaurant marcat cu această bucătărie la cel mult 25 km de ".concat(me.n, ".")), maps, el("small", { innerHTML: " Date " + osmA + "; verifică programul înainte să pleci." }));
+      let l = null;
+      const feed = feedUrl();
+      if (feed) try {
+        const r = yield fetch(feed + "bucatarii.json");
+        if (r.ok) {
+          const re = new RegExp("(^|;) *" + k + " *(;|$)", "i");
+          l = (yield r.json()).filter((x) => re.test(x[2].cuisine || "")).map((x) => ({ la: x[0], lo: x[1], t: x[2], km: km([me.la, me.lo], [x[0], x[1]]) })).sort((m, n) => m.km - n.km);
+        }
+      } catch (e) {
+      }
+      if (!l) {
+        const cere = () => osmNear(me.la, me.lo, 25e3, ['["cuisine"~"'.concat(k, '"]["amenity"]')]);
+        l = (yield cere().catch(() => new Promise((ok) => setTimeout(ok, 4e3)).then(cere))).filter((x) => x.t.name);
+      }
+      out.replaceChildren(l.length ? el("ul", {}, ...l.slice(0, 12).map((x) => el("li", {}, el("a", { href: dirURL(me, x), target: "_blank", rel: "noopener noreferrer", textContent: x.t.name }), " · ".concat(kmText(x.km)).concat(x.t["addr:street"] ? " · " + x.t["addr:street"] + " " + (x.t["addr:housenumber"] || "") : "")))) : P("OpenStreetMap nu are niciun restaurant marcat cu această bucătărie la cel mult 25 km de ".concat(me.n, ".")), maps, gmaps, el("small", { innerHTML: " Date " + osmA + "; verifică programul înainte să pleci." }));
     } catch (e) {
-      out.replaceChildren(P("Sursa de restaurante nu răspunde acum."), B("↻ Încearcă din nou", food), maps);
+      out.replaceChildren(P("Sursa de restaurante nu răspunde acum."), B("↻ Încearcă din nou", food), maps, gmaps);
     }
   });
   panel(
