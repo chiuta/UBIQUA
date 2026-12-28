@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BvI6jsDocOCP/+wmw7zsnV5ispYAi9MrVlTUXn9qnnk=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="92"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2lg0Jk4+osGqUJqq0kqb0gRwZtYwih9CMPDlVWYZTBg=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="93"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -2175,6 +2175,16 @@ html.tvmode {
 }
 html.zapping {
   overflow: hidden;
+}
+.winw {
+  touch-action: none;
+}
+.winw img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #000;
+  min-height: 180px;
 }
 #cswipe {
   position: absolute;
@@ -35693,6 +35703,123 @@ function homeWindow() {
   }).catch(() => {
   });
 }
+let winPool = null, winHist = [];
+function windowWorld(back) {
+  start();
+  if (!winPool) {
+    const by = /* @__PURE__ */ new Map();
+    for (const c2 of imgCams()) {
+      if (!c2.cc || c2.cat === "Camere rutiere") continue;
+      if (!by.has(c2.cc)) by.set(c2.cc, []);
+      by.get(c2.cc).push(c2);
+    }
+    winPool = [...by.values()];
+  }
+  if (!winPool.length) for (const c2 of imgCams()) {
+    winPool.push([c2]);
+  }
+  let c;
+  if (back && winHist.length > 1) {
+    winHist.pop();
+    c = winHist[winHist.length - 1];
+  } else {
+    const sn = sun();
+    for (let t = 0; t < 60; t++) {
+      const g = winPool[Math.random() * winPool.length | 0];
+      c = g && g[Math.random() * g.length | 0];
+      if (!c || elev(c, sn).e > 3) break;
+    }
+    if (c) {
+      winHist.push(c);
+      if (winHist.length > 30) winHist.shift();
+    }
+  }
+  if (!c) {
+    panel("🪟 Fereastră în lume", P("Nicio cameră cu imagine disponibilă."));
+    return;
+  }
+  const info = P("".concat(c.c || "", " · circa ").concat(localHour(c.lo), " (oră solară)")), im = camImg(c), box = el("div", { className: "winw" }, im), note = P("");
+  let tries = 0;
+  im.onerror = () => {
+    if (box.isConnected && ++tries < 2) {
+      winPool.forEach((g) => {
+        const i = g.indexOf(c);
+        if (i >= 0) g.splice(i, 1);
+      });
+      winHist.pop();
+      winPool = winPool.filter((g) => g.length);
+      windowWorld();
+    } else im.alt = "Camera nu răspunde acum";
+  };
+  const listen = () => {
+    if (!tune({ n: c.n, la: c.la, lo: c.lo, cc: c.cc, c: c.c })) note.textContent = "Niciun post de radio găsit în apropiere.";
+  };
+  let x = null, y = 0;
+  box.addEventListener("touchstart", (e) => {
+    x = e.touches[0].clientX;
+    y = e.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    var _a;
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 50) return;
+    e.preventDefault();
+    const on = !$("radio").hidden;
+    windowWorld(Math.abs(dx) > Math.abs(dy) ? dx > 0 : dy > 0);
+    if (on) (_a = document.querySelector("[data-win=listen]")) == null ? void 0 : _a.click();
+  });
+  const lb = B("📻 Ascultă de acolo", listen);
+  lb.dataset.win = "listen";
+  panel("🪟 Fereastră în lume", el("h3", { textContent: c.n }), info, box, el("div", { className: "bar" }, B("⏮ Înapoi", () => windowWorld(true)), lb, B("Alt loc ⏭", () => {
+    var _a;
+    const on = !$("radio").hidden;
+    windowWorld();
+    if (on) (_a = document.querySelector("[data-win=listen]")) == null ? void 0 : _a.click();
+  }), sleepBtn(), B("📣 Distribuie", () => social_open(location.origin + location.pathname + "#fereastra", "Fereastră în lume – UBIQUA"))), note, P("Trage cu degetul pe imagine pentru alt loc. Sunt alese de preferință locuri unde e zi. Camera: " + (c.src || "sursă publică") + "."));
+  forecast(c).then((w) => {
+    if (info.isConnected) info.textContent += " · ".concat(Math.round(w.current.temperature_2m), " °C, ").concat(WMO(w.current.weather_code));
+  }).catch(() => {
+  });
+}
+let slT = 0, slEnd = 0, slI = 0;
+const SL = [0, 15, 30, 60, 90];
+const slText = () => slEnd ? "😴 ".concat(Math.max(1, Math.ceil((slEnd - Date.now()) / 6e4)), " min") : "😴 Somn";
+function sleepNow() {
+  var _a, _b, _c;
+  slEnd = 0;
+  slI = 0;
+  stopTV();
+  stopRadio();
+  $("radio").hidden = true;
+  if (!((_a = $("cine")) == null ? void 0 : _a.hidden)) (_b = $("cexit")) == null ? void 0 : _b.click();
+  for (const m of document.querySelectorAll("video,audio")) m.pause();
+  (_c = window.speechSynthesis) == null ? void 0 : _c.cancel();
+  sleepPaint();
+}
+function sleepPaint() {
+  for (const b of document.querySelectorAll(".slb")) b.textContent = slText();
+}
+function sleepBtn() {
+  const b = B(slText(), () => {
+    slI = (slI + 1) % SL.length;
+    clearTimeout(slT);
+    slEnd = SL[slI] ? Date.now() + SL[slI] * 6e4 : 0;
+    if (slEnd) slT = setTimeout(sleepNow, SL[slI] * 6e4);
+    sleepPaint();
+  });
+  b.classList.add("slb");
+  b.title = "Oprire automată";
+  return b;
+}
+setInterval(() => {
+  if (!slEnd) return;
+  if (Date.now() >= slEnd) {
+    clearTimeout(slT);
+    sleepNow();
+  } else sleepPaint();
+}, 3e4);
 let blindCtx;
 function blind(at) {
   start();
@@ -36039,7 +36166,7 @@ function boot() {
     };
     initX4();
     {
-      const s = el("details", { open: true }, el("summary", { textContent: "✨ Ferestre noi" }), el("div", { className: "bar exp" }, ...[["🏡 Fereastra de acasă", homeWindow], ["🦯 Pentru nevăzători", () => blind()], ["🗣 Limbi rare", rareLanguages], ["🌇 Ora de aur", golden], ["🛰 Atunci și acum", thenNow], ["✍️ Corespondent local", correspondent]].map(([n, f]) => B(n, f))));
+      const s = el("details", { open: true }, el("summary", { textContent: "✨ Ferestre noi" }), el("div", { className: "bar exp" }, ...[["🪟 Fereastră în lume", () => windowWorld()], ["🏡 Fereastra de acasă", homeWindow], ["🦯 Pentru nevăzători", () => blind()], ["🗣 Limbi rare", rareLanguages], ["🌇 Ora de aur", golden], ["🛰 Atunci și acum", thenNow], ["✍️ Corespondent local", correspondent]].map(([n, f]) => B(n, f))));
       s.id = "newwin";
       $("new").before(s);
       if (document.body.classList.contains("simple")) $("home").after(s);
@@ -36054,6 +36181,8 @@ function boot() {
     alarm_boot();
     autoUpdate();
     openLink();
+    $("rfl").before(sleepBtn());
+    if (location.hash === "#fereastra") windowWorld();
     kids_boot();
     booted_();
     setTimeout(morePhotos, 2500);
