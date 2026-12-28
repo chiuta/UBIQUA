@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qaPAIlzN6qFytR4TBNpvUNlOksqQr9Nbq69x+5zlC6U=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="94"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MlyPDna7uiOGO7MsE11yFpbxD5Ka0U0V5oKkHit+3jw=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="95"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -2176,6 +2176,36 @@ html.tvmode {
 html.zapping {
   overflow: hidden;
 }
+#go3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 8px; gap: 8px;
+  margin: 10px 0;
+}
+#go3 button {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-gap: 4px; gap: 4px;
+  padding: 14px 2px;
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#go3 span {
+  font-size: 2rem;
+}
+#go3 small {
+  font-weight: 400;
+  font-size: .72rem;
+  opacity: .75;
+}
+.tvmode #go3,
+.simple #go3,
+.kids #go3 {
+  display: none;
+}
 .winw {
   touch-action: none;
 }
@@ -3672,6 +3702,7 @@ body.calm .grp {
 <header><div class="brand"><h1>🌍 UBIQUA</h1><p class="tag">fii oriunde pe Pământ</p></div>
 <div class="tools"><select id="lg" aria-label="Language"></select><button id="fm" aria-label="A− micșorează textul">A−</button><button id="fp" aria-label="A+ mărește textul">A+</button><button id="th" aria-label="Temă">◐</button></div>
 <div class="search"><input id="q" type="search" placeholder="Caută loc sau țară…" aria-label="Caută"><button id="rnd">🎲 Surprinde-mă</button><button id="favbtn">★ Favorite<b class="favn"></b></button></div>
+<nav id="go3" aria-label="Ce vrei să faci"><button id="go_tv"><span aria-hidden="true">📺</span>Privește<small>televiziune în direct</small></button><button id="go_radio"><span aria-hidden="true">📻</span>Ascultă<small>radio din toată lumea</small></button><button id="go_world"><span aria-hidden="true">🌍</span>Explorează<small>o fereastră în lume</small></button></nav>
 <p id="stat" role="status"></p><div id="home" hidden></div></header>
 <nav id="tvbar" aria-label="Meniu televizor"><button id="tvfav">★ Favorite<b class="favn"></b></button><button id="tvcine" data-cine="">🎬 Cinema</button><button data-tvg>🗓 Ghid TV</button><button id="tvtv">📺 Televiziune</button><button id="tvrad">📻 Radio</button><button id="tvcam">📷 Camere</button><button id="tvmoon">🌕 Luna</button><button id="tvfind">🔎 Căutare</button><button id="tvhou">🏙 Orașe</button><button id="tvshow">📼 Emisiuni</button><button id="tvtraf">✈ Trafic</button></nav>
 <button id="cinebtn" data-cine="">🎬 Mod cinema: TV, Radio, Camere, Filme, Luna pe tot ecranul</button>
@@ -36230,6 +36261,13 @@ function boot() {
     alarm_boot();
     autoUpdate();
     openLink();
+    $("go_tv").onclick = () => window.openCine("tv");
+    $("go_radio").onclick = () => {
+      if (!radioGata) return window.openCine("radio");
+      $("stat").textContent = "Se încarcă radiourile…";
+      radioGata.then(() => window.openCine("radio"));
+    };
+    $("go_world").onclick = () => windowWorld();
     $("rfl").before(sleepBtn());
     if (location.hash === "#fereastra") windowWorld();
     kids_boot();
