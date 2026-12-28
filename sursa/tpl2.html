@@ -129,6 +129,7 @@ html.tvmode{font-size:125%;scroll-behavior:auto}.tvmode :focus{outline:4px solid
 #tvg .gg{flex:1;display:flex;flex-direction:column;min-width:0;padding:0 6px}#tvg .gt{display:flex;height:2.2em;align-items:center}#tvg .gt b{width:22%;min-width:8em;flex:none}#tvg .gax{flex:1;position:relative;height:100%}#tvg .gax span{position:absolute;top:.5em;opacity:.75;border-left:1px solid #3a4870;padding-left:6px}
 #tvg .gg{touch-action:none;user-select:none;-webkit-user-select:none}#tvg .gt b button{background:#1d2945;padding:.1em .7em;margin-right:4px}#tvg .gr{flex:1;overflow:hidden}#tvg .grow{display:flex;height:58px;margin-bottom:4px}#tvg .gch{width:22%;min-width:8em;flex:none;display:flex;align-items:center;gap:.5em;text-align:left;overflow:hidden;background:#111b34;margin-right:4px}#tvg .gch i{font-style:normal;opacity:.6;min-width:2em;text-align:right}#tvg .gch span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tvg .grow.hl .gch{background:#2b3c66;font-weight:700}
 #tvg .gl{flex:1;position:relative;overflow:hidden}#tvg .gp{position:absolute;top:0;bottom:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;padding:0 .6em;background:#16213d;box-shadow:inset 0 0 0 1px #0a1020}#tvg .gp.sel,#tvg .gc .sel{background:#fff;color:#0a1020;font-weight:700}#tvg .gl em{position:absolute;top:0;bottom:0;width:2px;background:#ff4d4f}
+#tvg .gsrc{flex:none;padding:3px 0;font-size:.8em;line-height:1.3;opacity:.75}
 #tvg .gh{padding:.4em 1vw;opacity:.65;font-size:.85em;white-space:nowrap;overflow:hidden}
 @media(max-width:700px){#tvg .gtop{height:44%}#tvg:not(.full) .gv{bottom:auto;height:24%}#tvg:not(.full) .gtop{padding-top:24vh}#tvg .gi{flex:1;background:rgba(6,10,24,.94)}#tvg .gc{min-width:5.5em}#tvg .gch,#tvg .gt b{width:34%;min-width:6em}#tvg .gch i,#tvg .gh{display:none}}
 #cepg{display:block;margin:.3em 0}#cepg[hidden]{display:none}#cepg b{display:block}#cepg i{display:block;height:4px;max-width:30em;background:rgba(255,255,255,.25);margin:.3em 0}#cepg u{display:block;height:100%;background:#4ea1ff}#cepg small{opacity:.75}
@@ -2490,8 +2491,8 @@ const plTs=window.tsButtons(),plSync=()=>{plTs.hidden=!$('pl').querySelector('vi
 let area;
 const info=el('div',{className:'gi'}),vid=el('video',{playsInline:true,muted:false}),note=el('span',{className:'gnote'}),gcd=testCard(),pv=el('div',{className:'gv'},vid,gcd.el,note),
  cats=el('div',{className:'gc'}),timeline=el('div',{className:'gt'}),rowsBox=el('div',{className:'gr'}),hint=el('div',{className:'gh'});
-hint.textContent='Program neoficial, poate fi inexact (epgshare01.online, iptv-epg.org, TVmaze CC BY-SA 4.0) · eliminare: alexio@trom.tf · ↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
-root.append(pv,el('div',{className:'gtop'},info),el('div',{className:'gmain'},cats,(area=el('div',{className:'gg'},timeline,rowsBox))),hint);
+hint.textContent='↑↓ canal · ← → program / țări · OK ecran complet · CH± pagină · rotiță / trage: derulează · albastru: transparență · roșu: țara următoare · galben: favorit · Înapoi: închide';
+root.append(pv,el('div',{className:'gtop'},info),el('div',{className:'gmain'},cats,(area=el('div',{className:'gg'},timeline,rowsBox,el('div',{className:'gsrc',textContent:'Program neoficial, poate fi inexact (epgshare01.online, iptv-epg.org, TVmaze CC BY-SA 4.0) · eliminare: alexio@trom.tf'})))),hint);
 setInterval(()=>{if(!root.hidden)legible(root,!gcd.on&&vid.videoWidth?vid:null)},1200);
 let groups={},keys=[],cur='RO',list=[],r=0,t0=0,tsel=0,side=false,csel=0,hls=null,playing=null,tmo=0,later=0,tick=0,seq=0,prev=null;
 const id=c=>c.cc+'|'+c.n,now=()=>Math.floor(Date.now()/6e4);
