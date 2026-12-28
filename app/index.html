@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jn78LAoEjW3XBfIznfd8T1PZ/+JSt5t79FMJa6Ku0Xc=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="89"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gfuBpW0waQRiyZbZMfpRn3n6/XS82+EIpOYCC92R4tE=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="90"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -4745,6 +4745,7 @@ function loadRadio(i, cc) {
 const names = new Intl.DisplayNames(DL, { type: "region" });
 $("cc").replaceChildren(el("option", { value: "", textContent: "Toate țările" }), ...[...new Set(Object.values(ISO))].sort((a, b) => names.of(a).localeCompare(names.of(b), "ro")).map((c) => el("option", { value: c, textContent: names.of(c) })));
 function openMedia(i, m) {
+  if (iso(i)) setTara(iso(i), { map: false });
   cityF = null;
   cur = i;
   mode = m;
@@ -5569,6 +5570,7 @@ function tara(cc) {
     out
   );
   food();
+  setTara(cc, { map: false });
   taraMap(cc);
 }
 function openSec(id, cat2) {
@@ -6639,6 +6641,7 @@ $("tt").onclick = () => {
 };
 $("cc").onchange = () => {
   cityF = null;
+  setTara($("cc").value);
   refresh();
 };
 $("tc").onchange = list;
@@ -7642,7 +7645,70 @@ function moon(date) {
   const d = date / 864e5 - 10957.5, L2 = (218.316 + 13.176396 * d) * RD, M = (134.963 + 13.064993 * d) * RD, F = (93.272 + 13.22935 * d) * RD, l = L2 + 6.289 * RD * Math.sin(M), b = 5.128 * RD * Math.sin(F);
   return __spreadValues({ n: "Luna" }, ecl2eq(Math.cos(b) * Math.cos(l), Math.cos(b) * Math.sin(l), Math.sin(b)));
 }
-const hereCam = () => camAt(cur1()) || (map && !neales() ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : ACASA);
+let SEL = null, selT = 0;
+const camSel = () => {
+  const c = camAt(cur1());
+  return c && (!SEL || iso(c) === SEL.cc) ? c : null;
+};
+const inSel = (c) => {
+  var _a;
+  const b = (_a = CADRE[SEL.cc]) == null ? void 0 : _a.split(",").map(Number);
+  return !!b && c.lat >= b[0] && c.lat <= b[2] && c.lng >= b[1] && c.lng <= b[3];
+};
+function setTara(cc, o = {}) {
+  cc = /^[A-Z]{2}$/.test(cc || "") && cc !== "RO" ? cc : "";
+  if (cc === (SEL ? SEL.cc : "") && !o.force) return;
+  const city = CITIES.find((c) => c[0] === cc), p = cc && (city ? { la: city[2], lo: city[3] } : ccPos(cc)), name = cc ? land(cc) : "";
+  if (cc && !p) return;
+  SEL = cc ? { n: city ? city[1] + ", " + name : name, c: Object.keys(ISO).find((k) => ISO[k] === cc) || name, cc, la: p.la, lo: p.lo } : null;
+  const sel2 = $("gtara");
+  if (sel2) {
+    sel2.value = cc || "RO";
+    $("gtara0").hidden = !cc;
+  }
+  if (o.map !== false) taraMap(cc || "RO");
+  if (!$("media").hidden && $("cc").value !== (cc || "RO")) {
+    $("cc").value = cc || "RO";
+    cityF = null;
+    refresh();
+  }
+  const q = $("q");
+  if (cc) {
+    q.value = name;
+    q.dataset.tara = name;
+    sel2 && render();
+  } else if (q.value === q.dataset.tara) {
+    q.value = "";
+    render();
+  }
+  const f = $("filmbox").querySelector("select");
+  if (f && WFILMS[cc || "RO"]) {
+    f.value = cc || "RO";
+    f.onchange();
+  }
+  store.set("ubq_gcat", cc || "RO");
+  clearTimeout(selT);
+  selT = setTimeout(() => {
+    var _a;
+    for (const m of MODSEC) {
+      const d = $("sec-" + m.id);
+      if (!(d == null ? void 0 : d.open) || !m.S.live) continue;
+      if ([...((_a = m.S.box) == null ? void 0 : _a.querySelectorAll("audio,video")) || []].some((v) => !v.paused)) continue;
+      m.S.stop();
+      runMod(m);
+    }
+    if (o.map !== false) for (const t of [1500, 4500]) setTimeout(() => {
+      if ((SEL ? SEL.cc : "") === cc) taraMap(cc || "RO");
+    }, t);
+  }, 600);
+}
+function taraBar() {
+  const sel2 = el("select", { id: "gtara", "aria-label": "Țara pentru tot conținutul" }, ...[...$("cc").options].filter((o) => o.value).map((o) => el("option", { value: o.value, textContent: o.textContent })));
+  sel2.value = "RO";
+  sel2.onchange = () => setTara(sel2.value);
+  $("q").closest(".search").after(el("div", { className: "bar" }, el("span", { textContent: "🌍 Tot conținutul pentru:" }), sel2, el("button", { type: "button", id: "gtara0", hidden: true, textContent: "📍 Înapoi la București", onclick: () => setTara("") })));
+}
+const hereCam = () => camSel() || SEL || (map && !neales() ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : ACASA);
 function lightTime() {
   start();
   const i = camAt(cur1()) || (map && !neales() ? hereCam() : pick1(items.filter(playable))), info = P("");
@@ -8017,7 +8083,7 @@ for (const l in LNAMES) if (!I18N[l]) {
   });
 }
 const T = (n) => I18N[lang][n];
-const pt = () => camAt(cur1()) || (map && map.getZoom() >= 5 ? ((c) => ({ n: "".concat(c.lat.toFixed(2), ", ").concat(c.lng.toFixed(2)), c: "", la: c.lat, lo: c.lng, cc: "" }))(map.getCenter().wrap()) : ACASA);
+const pt = () => camSel() || (map && map.getZoom() >= 5 && (!SEL || inSel(map.getCenter().wrap())) ? ((c) => ({ n: "".concat(c.lat.toFixed(2), ", ").concat(c.lng.toFixed(2)), c: "", la: c.lat, lo: c.lng, cc: (SEL == null ? void 0 : SEL.cc) || "" }))(map.getCenter().wrap()) : SEL || ACASA);
 const gibsDay = (layer, i, h, date) => satURL(GIBS, layer, i.la, i.lo, h, date);
 function sources() {
   start();
@@ -9422,6 +9488,7 @@ function modWire() {
   }
   share_bar();
   shelvesInit();
+  taraBar();
 }
 function share_bar() {
   share_css();
@@ -9506,9 +9573,9 @@ function shelvesInit() {
   };
 })();
 function placeNow() {
-  const c = camAt(cur1());
+  const c = camSel();
   if (c) return c;
-  if (map && map.getZoom() >= 8) {
+  if (map && map.getZoom() >= 8 && (!SEL || inSel(map.getCenter().wrap()))) {
     const m = map.getCenter().wrap();
     return { la: m.lat, lo: m.lng, n: "Centrul hărții (".concat(m.lat.toFixed(2), ", ").concat(m.lng.toFixed(2), ")"), c: "" };
   }
@@ -9517,7 +9584,7 @@ function placeNow() {
 function whereAmI() {
   return new Promise((ok) => {
     const alt = () => {
-      const c = camAt(cur1()) || (map ? hereCam() : null);
+      const c = camSel() || (map ? hereCam() : null);
       ok(c && Number.isFinite(+c.la) ? { la: +c.la, lo: +c.lo, n: c.n, gps: false } : null);
     };
     if (!navigator.geolocation) return alt();
@@ -14065,7 +14132,7 @@ const { mod_podcasts } = ((__S) => {
     } catch (e) {
     }
     if (here2 === "UK") here2 = "GB";
-    let cc = st.cc || here2 || "RO", lang2 = podcasts_LANG.includes(st.lang) ? st.lang : "", req2 = 0, radioOff;
+    let cc = (SEL == null ? void 0 : SEL.cc) || st.cc || here2 || "RO", lang2 = podcasts_LANG.includes(st.lang) ? st.lang : "", req2 = 0, radioOff;
     const names2 = (type) => {
       let d;
       try {
@@ -36309,7 +36376,7 @@ const zap = (() => {
     for (const k of ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "ChannelUp", "ChannelDown", "ColorF1Green", "ColorF0Red", "1", "2", "3", "4", "5", "6", "7"]) tizen.tvinputdevice.registerKey(k);
   } catch (e) {
   }
-  const SEL = "button,a[href],select,input:not([type=hidden]),summary,textarea";
+  const SEL2 = "button,a[href],select,input:not([type=hidden]),summary,textarea";
   const scope = () => !$("viz").hidden ? $("viz") : document.querySelector("dialog[open]") || document.fullscreenElement || document;
   const shut = (e) => {
     for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) if (!d.open) {
@@ -36318,7 +36385,7 @@ const zap = (() => {
     }
     return false;
   };
-  const list2 = () => [...scope().querySelectorAll(SEL)].filter((e) => !e.disabled && e.offsetParent && !e.closest("#map") && !shut(e));
+  const list2 = () => [...scope().querySelectorAll(SEL2)].filter((e) => !e.disabled && e.offsetParent && !e.closest("#map") && !shut(e));
   const inView = (e) => {
     const r = e.getBoundingClientRect();
     return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
@@ -36427,7 +36494,7 @@ const zap = (() => {
     s.open = true;
     moonHome();
     s.scrollIntoView();
-    (_a = s.querySelector(SEL.replace("summary,", ""))) == null ? void 0 : _a.focus();
+    (_a = s.querySelector(SEL2.replace("summary,", ""))) == null ? void 0 : _a.focus();
   };
   setTimeout(() => {
     $("tvcine").focus({ preventScroll: true });

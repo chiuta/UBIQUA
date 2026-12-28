@@ -8,7 +8,7 @@ function mod_podcasts(){
  const st=load();
  let here='';try{here=iso(hereCam()).toUpperCase()}catch{}
  if(here==='UK')here='GB';
- let cc=st.cc||here||'RO',lang=podcasts_LANG.includes(st.lang)?st.lang:'',req=0,radioOff;
+ let cc=SEL?.cc||st.cc||here||'RO',lang=podcasts_LANG.includes(st.lang)?st.lang:'',req=0,radioOff;
  const names=type=>{let d;try{d=new Intl.DisplayNames(DL,{type})}catch{}return c=>{try{return d.of(c)||c}catch{return c}}};
  const cName_=names('region'),lName=names('language');
  const msg=el('p',{role:'status'}),list=el('div',{className:'podlist'}),now=el('div'),recent=el('div',{className:'bar'}),src=el('p');

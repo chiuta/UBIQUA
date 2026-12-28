@@ -594,7 +594,7 @@ function loadRadio(i,cc){const all=CAT.radio.filter(s=>usable(s[1])&&(!cc||s[2]=
  return i?all.sort((a,b)=>(b.near||0)-(a.near||0)):all}
 const names=new Intl.DisplayNames(DL,{type:'region'});
 $('cc').replaceChildren(el('option',{value:'',textContent:'Toate țările'}),...[...new Set(Object.values(ISO))].sort((a,b)=>names.of(a).localeCompare(names.of(b),'ro')).map(c=>el('option',{value:c,textContent:names.of(c)})));
-function openMedia(i,m){cityF=null;cur=i;mode=m;$('media').hidden=false;$('cc').value=iso(i);$('mq').value='';map?.closePopup();reveal($('media'));$('media').scrollIntoView();refresh()}
+function openMedia(i,m){if(iso(i))setTara(iso(i),{map:false});cityF=null;cur=i;mode=m;$('media').hidden=false;$('cc').value=iso(i);$('mq').value='';map?.closePopup();reveal($('media'));$('media').scrollIntoView();refresh()}
 /* limbile declarate de iptv-org (coduri ISO 639-3) */
 const DIAL={arz:'arabă egipteană',apc:'arabă levantină',ary:'arabă marocană',acm:'arabă irakiană',cmn:'chineză mandarină',prs:'dari',pes:'persană',azj:'azeră',als:'albaneză',ekk:'estonă',lvs:'letonă',swh:'swahili',zsm:'malaeză',khk:'mongolă',uzn:'uzbecă',npi:'nepaleză',ory:'oriya'};
 let langDN;const langMemo=new Map(),langName=s=>langMemo.get(s)??(langMemo.set(s,langName_(s)),langMemo.get(s)),langName_=s=>s?[...new Set(s.split(',').map(c=>{if(DIAL[c])return DIAL[c];try{return(langDN??=new Intl.DisplayNames(DL,{type:'language'})).of(c)}catch{return c}}))].join(', '):'limbă nedeclarată';
@@ -787,7 +787,7 @@ function tara(cc){const name=land(cc),pos=ccPos(cc),media=m=>openMedia({n:'📍 
    B('🗺 Pe hartă',()=>{if(!map)return;taraMap(cc);$('sec-map').scrollIntoView()}),
    w('https://ro.wikipedia.org/wiki/'+encodeURIComponent(name),'📚 Wikipedia'),w('https://ro.wikivoyage.org/w/index.php?search='+encodeURIComponent(name),'🧳 Ghid de călătorie'),
    linkBtn('🔗 Trimite unui prieten',()=>'#tara='+cc,()=>name+' în UBIQUA')),
-  el('h3',{textContent:'🍲 Restaurante cu bucătăria țării, lângă '+ACASA.n}),out);food();taraMap(cc)}
+  el('h3',{textContent:'🍲 Restaurante cu bucătăria țării, lângă '+ACASA.n}),out);food();setTara(cc,{map:false});taraMap(cc)}
 function openSec(id,cat){const d=$('sec-'+id);if(!d)return;d.open=true;d.scrollIntoView();if(!cat)return;let n=0;const go=()=>{const b=[...d.querySelectorAll('.hub-cats button')].find(x=>x.dataset.c===cat);if(b){if(!b.classList.contains('on'))b.click()}else if(++n<30)setTimeout(go,300)};go()}
 function openPlaceLink(){let m=location.hash.match(/^#(radio|televiziune|tara)=([A-Za-z]{2})$/);
  if(m){const cc=m[2].toUpperCase();if(!CAT||!land(cc))return;if(m[1]==='tara')return tara(cc);const pos=ccPos(cc);return openMedia({n:'📍 '+land(cc),cc,c:'',la:pos?pos.la:0,lo:pos?pos.lo:0},m[1]==='radio'?'radio':'tv')}
@@ -1022,7 +1022,7 @@ $('rm3').onclick=()=>{if(!rfav.length){$('rn').textContent='Adaugă întâi post
 au.onplay=()=>$('rp').textContent='⏸';au.onpause=()=>$('rp').textContent='▶';
 $('rp').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();$('rx').onclick=()=>{rhunt=10;rdir=1;playRadio(ri+1)};$('rb').onclick=()=>{rhunt=10;rdir=-1;playRadio(ri-1)};$('rvol').oninput=()=>au.volume=$('rvol').value;$('rs').onclick=()=>{stopRadio();$('radio').hidden=true};
 {const shareL=linkBtn('🔗 Partajează lista',()=>{const c=$('cc').value;return c?'#'+(mode==='radio'?'radio':'televiziune')+'='+c:'#sec=media'},()=>(mode==='radio'?'Radio':'TV')+' · '+(land($('cc').value)||'UBIQUA'));$('tt').after(shareL,el('button',{type:'button',textContent:'🌍 Tot despre țară',onclick:()=>{const c=$('cc').value;if(c)tara(c);else $('cc').focus()}}))}
-$('tr').onclick=()=>{mode='radio';refresh()};$('tt').onclick=()=>{mode='tv';refresh()};$('cc').onchange=()=>{cityF=null;refresh()};$('tc').onchange=list;let mqT;$('mq').oninput=()=>{clearTimeout(mqT);mqT=setTimeout(()=>{more=200;list()},180)};$('mx').onclick=()=>{stopTV();$('media').hidden=true};
+$('tr').onclick=()=>{mode='radio';refresh()};$('tt').onclick=()=>{mode='tv';refresh()};$('cc').onchange=()=>{cityF=null;setTara($('cc').value);refresh()};$('tc').onchange=list;let mqT;$('mq').oninput=()=>{clearTimeout(mqT);mqT=setTimeout(()=>{more=200;list()},180)};$('mx').onclick=()=>{stopTV();$('media').hidden=true};
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{render();search()},250)};$('q').onkeydown=e=>{if(e.keyCode===13){e.preventDefault();clearTimeout(tm);render();search(true)}};$('q').onfocus=()=>setTimeout(searchIndex,50);$('fLive').onclick=()=>{live=!live;render()};$('fFav').onclick=()=>{fav=!fav;render()};
 $('rnd').onclick=()=>{const l=items.filter(i=>i.yt||i.k==='h');play(l[Math.random()*l.length|0])};
 $('add').onclick=()=>{const n=prompt('Numele locului:');if(!n)return;const u=(prompt('Link YouTube sau pagina camerei (https://…):')||'').trim();if(!/^https:\/\//.test(u)){alert('Linkul trebuie să înceapă cu https://');return}
@@ -1242,7 +1242,28 @@ function ecl2eq(x,y,z){const e=23.43928*RD,Y=y*Math.cos(e)-z*Math.sin(e),Z=y*Mat
 function planets(date){const T=(date/864e5-10957.5)/36525,E=helio('Pamant',T);return Object.keys(EL).filter(n=>n!=='Pamant').map(n=>{const p=helio(n,T);return{n,...ecl2eq(p[0]-E[0],p[1]-E[1],p[2]-E[2])}})}
 function moon(date){const d=date/864e5-10957.5,L=(218.316+13.176396*d)*RD,M=(134.963+13.064993*d)*RD,F=(93.272+13.22935*d)*RD,l=L+6.289*RD*Math.sin(M),b=5.128*RD*Math.sin(F);return{n:'Luna',...ecl2eq(Math.cos(b)*Math.cos(l),Math.cos(b)*Math.sin(l),Math.sin(b))}}
 /* ===== Val 3 ===== */
-const hereCam=()=>camAt(cur1())||(map&&!neales()?nearest(map.getCenter().wrap().lat,map.getCenter().wrap().lng)[0]:ACASA);
+/* țara aleasă, comună tuturor modulelor; null = locul implicit (București) */
+let SEL=null,selT=0;
+const camSel=()=>{const c=camAt(cur1());return c&&(!SEL||iso(c)===SEL.cc)?c:null};
+const inSel=c=>{const b=CADRE[SEL.cc]?.split(',').map(Number);return!!b&&c.lat>=b[0]&&c.lat<=b[2]&&c.lng>=b[1]&&c.lng<=b[3]};
+function setTara(cc,o={}){cc=/^[A-Z]{2}$/.test(cc||'')&&cc!=='RO'?cc:'';if(cc===(SEL?SEL.cc:'')&&!o.force)return;
+ const city=CITIES.find(c=>c[0]===cc),p=cc&&(city?{la:city[2],lo:city[3]}:ccPos(cc)),name=cc?land(cc):'';if(cc&&!p)return;
+ SEL=cc?{n:city?city[1]+', '+name:name,c:Object.keys(ISO).find(k=>ISO[k]===cc)||name,cc,la:p.la,lo:p.lo}:null;
+ const sel=$('gtara');if(sel){sel.value=cc||'RO';$('gtara0').hidden=!cc}
+ if(o.map!==false)taraMap(cc||'RO');
+ /* lista de posturi, locurile, filmele și ghidul TV */
+ if(!$('media').hidden&&$('cc').value!==(cc||'RO')){$('cc').value=cc||'RO';cityF=null;refresh()}
+ const q=$('q');if(cc){q.value=name;q.dataset.tara=name;sel&&render()}else if(q.value===q.dataset.tara){q.value='';render()}
+ const f=$('filmbox').querySelector('select');if(f&&WFILMS[cc||'RO']){f.value=cc||'RO';f.onchange()}
+ store.set('ubq_gcat',cc||'RO');
+ /* modulele deschise se reîncarcă pentru noul loc; cele închise îl citesc când sunt deschise */
+ clearTimeout(selT);selT=setTimeout(()=>{for(const m of MODSEC){const d=$('sec-'+m.id);if(!d?.open||!m.S.live)continue;if([...(m.S.box?.querySelectorAll('audio,video')||[])].some(v=>!v.paused))continue;m.S.stop();runMod(m)}
+  /* unele module mută harta când se reîncarcă: rămâne încadrată pe țară */
+  if(o.map!==false)for(const t of[1500,4500])setTimeout(()=>{if((SEL?SEL.cc:'')===cc)taraMap(cc||'RO')},t)},600)}
+function taraBar(){const sel=el('select',{id:'gtara','aria-label':'Țara pentru tot conținutul'},...[...$('cc').options].filter(o=>o.value).map(o=>el('option',{value:o.value,textContent:o.textContent})));
+ sel.value='RO';sel.onchange=()=>setTara(sel.value);
+ $('q').closest('.search').after(el('div',{className:'bar'},el('span',{textContent:'🌍 Tot conținutul pentru:'}),sel,el('button',{type:'button',id:'gtara0',hidden:true,textContent:'📍 Înapoi la București',onclick:()=>setTara('')})))}
+const hereCam=()=>camSel()||SEL||(map&&!neales()?nearest(map.getCenter().wrap().lat,map.getCenter().wrap().lng)[0]:ACASA);
 /* 1 distanța la viteza luminii */
 function lightTime(){start();const i=camAt(cur1())||(map&&!neales()?hereCam():pick1(items.filter(playable))),info=P('');let me={la:ACASA.la,lo:ACASA.lo},label='București';
  const f=s=>s<1?(s*1000).toFixed(1)+' ms':s<120?s.toFixed(1)+' s':s<7200?(s/60).toFixed(1)+' min':(s/3600).toFixed(2)+' ore';
@@ -1331,7 +1352,7 @@ de:['De','Überrasch mich','Weltkarte','Radio','Fernsehen','Mehr','Einfache Ansi
 hu:['Hu','Lepj meg','Világtérkép','Rádió','Televízió','Több','Egyszerű képernyő','Források és licencek','Minden egy helyről','Tegnap és ma','A bolygó éjjel','Merre mennek a felhők','ISS-átvonulások','Rádiókatalógus','TV-katalógus','Felfedezés','Hely vagy ország keresése…','Kedvencek','Lejátszható','Kamera hozzáadása']};
 let lang=UL;for(const l in LNAMES)if(!I18N[l]){const d=TRD.v[l];I18N[l]=I18N.ro.map((r,n)=>{const k=TRD.k.indexOf(r);return n===0?l:k>=0?d.split('|')[k]:I18N.en[n]})}
 const T=n=>I18N[lang][n];
-const pt=()=>camAt(cur1())||(map&&map.getZoom()>=5?(c=>({n:`${c.lat.toFixed(2)}, ${c.lng.toFixed(2)}`,c:'',la:c.lat,lo:c.lng,cc:''}))(map.getCenter().wrap()):ACASA);
+const pt=()=>camSel()||(map&&map.getZoom()>=5&&(!SEL||inSel(map.getCenter().wrap()))?(c=>({n:`${c.lat.toFixed(2)}, ${c.lng.toFixed(2)}`,c:'',la:c.lat,lo:c.lng,cc:SEL?.cc||''}))(map.getCenter().wrap()):SEL||ACASA);
 const gibsDay=(layer,i,h,date)=>satURL(GIBS,layer,i.la,i.lo,h,date);
 function sources(){start();const L1=[['Radio Browser','https://www.radio-browser.info/','director comunitar de posturi radio'],['Open Beelden','https://www.openbeelden.nl/','arhivă audiovizuală liberă'],['NASA','https://images.nasa.gov/','biblioteca video'],['ESO','https://www.eso.org/public/videos/','video CC BY 4.0'],['media.ccc.de','https://media.ccc.de/','conferințe'],['MediathekViewWeb','https://mediathekviewweb.de/','căutare în mediateci publice germane'],['iptv-org','https://github.com/iptv-org/iptv','lista canalelor TV publice'],['Open Webcam Atlas','https://github.com/jaydenbarnescs-tech/open-webcam-atlas','camere; date ODbL (catalogul de camere UBIQUA rămâne sub ODbL), cod MIT'],['Free-TV/IPTV','https://github.com/Free-TV/IPTV','posturi oferite oficial gratuit'],['EOxCloudless','https://cloudless.eox.at','imagine satelit: Sentinel-2 cloudless 2016 © EOX, CC BY 4.0, date Copernicus modificate'],['EOX Maps','https://maps.eox.at','etichete pe satelit, date OpenStreetMap'],['SondeHub','https://sondehub.org/','radiosonde, CC BY-SA 2.0'],['iNaturalist','https://www.inaturalist.org/','observații; numai imagini cu licență Creative Commons, cu autor'],['Wikimedia Commons','https://commons.wikimedia.org/','imagini și înregistrări; licența fiecăreia e afișată'],['Wikidata','https://www.wikidata.org/','CC0'],['GDELT','https://www.gdeltproject.org/','titluri de presă (cel mult 120 de caractere)'],['Pétrolette','https://framagit.org/yphil/petrolette','lista de fluxuri, GPL-3.0'],['Apple Podcasts / fyyd','https://fyyd.de/','topuri și căutare de podcasturi'],['Project Gutenberg / LibriVox','https://www.gutenberg.org/','cărți din domeniul public'],['Overpass (OSM)','https://overpass.private.coffee/','locuri din apropiere, © OpenStreetMap'],['Transitous','https://transitous.org/sources/','orare de transport public'],['OpenStreetMap','https://www.openstreetmap.org/copyright','© contribuitori, ODbL'],['EUMETSAT','https://view.eumetsat.int/','© EUMETSAT'],['NASA GIBS','https://earthdata.nasa.gov/gibs','imagini satelitare'],['RainViewer','https://www.rainviewer.com/','radar de precipitații; uz personal și educativ'],['Nager.Date','https://date.nager.at/','sărbători legale'],['Exchange Rate API','https://www.exchangerate-api.com','cursuri valutare'],['Open-Meteo','https://open-meteo.com/','vreme, CC BY 4.0; serviciul gratuit: uz necomercial'],['USGS','https://earthquake.usgs.gov/','cutremure'],['NASA EONET','https://eonet.gsfc.nasa.gov/','evenimente naturale'],['NOAA SWPC','https://www.swpc.noaa.gov/','aurore'],['wheretheiss.at','https://wheretheiss.at/','poziția și orbita ISS'],['Wikipedia','https://ro.wikipedia.org/','CC BY-SA'],['Leaflet','https://leafletjs.com/','hartă'],['hls.js','https://github.com/video-dev/hls.js','redare video'],['CelesTrak','https://celestrak.org/','orbitele sateliților strălucitori'],['Banca Mondială','https://data.worldbank.org/','indicatori pe țări, CC BY 4.0'],['satellite.js','https://github.com/shashwatak/satellite-js','calcul orbital']];
  panel('📜 '+T(7),P('Codul aplicației: Apache-2.0, © 2026 Alexio. Datele și fluxurile au licențele și condițiile proprietarilor lor. Fluxurile sunt redate direct de la operatori; UBIQUA nu găzduiește și nu retransmite conținut.'),P('Ai drepturi asupra unui post, unei camere sau imagini și vrei să fie scos? Scrie la github.com/chiuta/UBIQUA/issues sau alexio@trom.tf; se scoate la următoarea actualizare a catalogului.'),el('p',{},el('a',{textContent:'Licențele complete (NOTICE)',href:'https://github.com/chiuta/UBIQUA/blob/main/NOTICE',target:'_blank',rel:'noopener'}),' · ',el('a',{textContent:'Cod sursă',href:'https://github.com/chiuta/UBIQUA',target:'_blank',rel:'noopener'})),P('Biblioteci: Leaflet (BSD-2), fflate (MIT), hls.js (Apache-2.0), dash.js (BSD-3), mpegts.js (Apache-2.0), satellite.js (MIT), WebTorrent (MIT), Transformers.js (Apache-2.0), ONNX Runtime (MIT), Whisper (MIT).'),el('ul',{},...L1.map(([n,u,d])=>el('li',{},el('a',{textContent:n,href:u,target:'_blank',rel:'noopener'}),' – '+d))),P('Confidențialitate: nu există cont sau statistici; favoritele rămân în browser. Serverele accesate îți văd adresa IP, iar unele funcții trimit coordonatele locului ales. Cadrele YouTube, ADS-B Exchange și VesselFinder pot folosi cookie-urile lor.'))}
@@ -1685,7 +1706,7 @@ function secCtx(id,title){let box=null,layer=null;const T=[],W=[],S={live:false,
 function runMod(m){const fail=e=>{console.error(e);const b=m.S.box;if(b)b.append(P('Modulul nu a putut porni. Închide și deschide din nou secțiunea.'))};try{const r=m.fn();if(r&&r.catch)r.catch(fail)}catch(e){fail(e)}}
 function openSec(id){const m=MODSEC.find(x=>x.id===id),s=$('sec-'+id);if(!s)return;s.open=true;if(m&&!m.S.live)runMod(m);s.scrollIntoView({block:'start'})}
 function modWire(){for(const m of MODSEC){const s=$('sec-'+m.id),go=()=>{if(s.open){if(!m.S.live)runMod(m)}else if(m.S.live){const b=m.S.box;if(b)b.querySelectorAll('video').forEach(v=>v.pause());if(!b||![...b.querySelectorAll('audio')].some(v=>!v.paused))m.S.stop()}};s.addEventListener('toggle',go);if(s.open)go()}
- share_bar();shelvesInit()}
+ share_bar();shelvesInit();taraBar()}
 function share_bar(){share_css();$('psh').after(el('button',{textContent:'📱 Pe telefon',onclick:()=>{const e=vlist[vi];if(e)qr_show(hashOf(e)&&!e.cam?.mine?appUrl()+hashOf(e):e.page||e.urls[0],e.name)}}),el('button',{textContent:'📺 Trimite pe TV',className:'share_tv',onclick:()=>cast_open(vid(),vlist[vi]?.urls[0])}))}
 /* rânduri laterale (implicit) sau grilă; rotița verticală derulează lateral rândurile care se pot derula */
 let moreIO=null;

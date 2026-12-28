@@ -7,9 +7,9 @@
     const s=+r.headers.get('retry-after');if(s>8)return r;await pauza((s||1.5*(n+1))*1000,sig)}}
   finally{busy[h]--;const next=wait[h]&&wait[h].shift();next&&next()}}})();
 /* Locul la care te uiți: camera din player, altfel centrul hărții apropiate, altfel cea mai apropiată cameră */
-function placeNow(){const c=camAt(cur1());if(c)return c;if(map&&map.getZoom()>=8){const m=map.getCenter().wrap();return{la:m.lat,lo:m.lng,n:`Centrul hărții (${m.lat.toFixed(2)}, ${m.lng.toFixed(2)})`,c:''}}return hereCam()}
+function placeNow(){const c=camSel();if(c)return c;if(map&&map.getZoom()>=8&&(!SEL||inSel(map.getCenter().wrap()))){const m=map.getCenter().wrap();return{la:m.lat,lo:m.lng,n:`Centrul hărții (${m.lat.toFixed(2)}, ${m.lng.toFixed(2)})`,c:''}}return hereCam()}
 /* Locul curent: GPS (numai la cerere) sau locul ales în aplicație */
-function whereAmI(){return new Promise(ok=>{const alt=()=>{const c=camAt(cur1())||(map?hereCam():null);ok(c&&Number.isFinite(+c.la)?{la:+c.la,lo:+c.lo,n:c.n,gps:false}:null)};
+function whereAmI(){return new Promise(ok=>{const alt=()=>{const c=camSel()||(map?hereCam():null);ok(c&&Number.isFinite(+c.la)?{la:+c.la,lo:+c.lo,n:c.n,gps:false}:null)};
  if(!navigator.geolocation)return alt();
  navigator.geolocation.getCurrentPosition(p=>ok({la:p.coords.latitude,lo:p.coords.longitude,acc:p.coords.accuracy,n:'Poziția ta',gps:true}),alt,{enableHighAccuracy:true,timeout:8000,maximumAge:60000})})}
 /* Puncte din OpenStreetMap (Overpass), sortate după distanță; spre server pleacă poziția rotunjită la circa 100 m */
