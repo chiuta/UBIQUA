@@ -85216,5 +85216,1845 @@
   "lang": "eng",
   "page": "https://zimnetradio.net/",
   "web": "https://zimnetradio.net/"
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Inuvik",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041042/ES_R1MNN/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Edmonton",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041041/ES_R1MED/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Regina",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041053/ES_R1SRE/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Yellowknife",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041043/ES_R1MNS/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Kitchener Waterloo",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040995/ES_R1EKW/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Victoria",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041051/ES_R1PVI/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Saskatoon",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041054/ES_R1SSA/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Kelowna",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041047/ES_R1PKE/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Kamloops",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041048/ES_R1PKP/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Whitehorse",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041052/ES_R1PWH/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Winnipeg",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040991/ES_R1CWP/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Windsor",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041038/ES_R1EWD/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Prince George",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041049/ES_R1PPR/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Iqaluit",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040993/ES_R1EIQ/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Sudbury",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041034/ES_R1ESU/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Thunder Bay",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041035/ES_R1ETH/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Quebec City",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041031/ES_R1EQQ/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Arirang UN",
+  "country": "KR",
+  "url": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Grand Falls",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041046/ES_R1NGN/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Charlottetown",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040985/ES_R1ACH/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Nord Quebec",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040992/ES_R1ECB/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Saint John",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040988/ES_R1ASB/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Moncton",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040989/ES_R1AMC/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Fredericton",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040986/ES_R1AFR/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Kingston",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040994/ES_R1EKI/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "ATV Antwerpen",
+  "country": "BE",
+  "url": "https://live.zendzend.com/cmaf/29375_107244/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "ROB TV",
+  "country": "BE",
+  "url": "https://live.zendzend.com/cmaf/29375_395477/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Ottawa",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041037/ES_R1ETT/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: St John's",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2037435/ES_R1NSN/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Peterborough",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041033/ES_R1ERI1/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Corner Brook",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041044/ES_R1NCR/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Music: Central",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041056/ES_R2CWP/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Barrie",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2041032/ES_R1ERI/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Kenora",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2097862/ES_R1CKN/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "TV Oost",
+  "country": "BE",
+  "url": "https://live.zendzend.com/cmaf/29375_399410/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Mouv'",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/mouv/mouv.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "ICI RCFM",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fbfrequenzamora/fbfrequenzamora.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Jazz",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipjazz/fipjazz.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "CBC Radio One: Sydney",
+  "country": "CA",
+  "url": "https://cbcradiolive.akamaized.net/hls/live/2040990/ES_R1ASY/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "franceinfo",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/franceinfo/franceinfo.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "TVL",
+  "country": "BE",
+  "url": "https://live.zendzend.com/cmaf/29375_395474/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Reggae",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipreggae/fipreggae.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Hip-Hop",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fiphiphop/fiphiphop.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Pop",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fippop/fippop.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Nouveautés",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipnouveautes/fipnouveautes.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Monde",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipworld/fipworld.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Electro",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipelectro/fipelectro.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Arirang World",
+  "country": "KR",
+  "url": "https://amdlive-ch01-g-ctnd-com.akamaized.net/arirang_1gch/smil:arirang_1gch.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Groove",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipgroove/fipgroove.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Arirang Radio",
+  "country": "KR",
+  "url": "https://amdlive-ch03-ctnd-com.akamaized.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "FIP Metal",
+  "country": "FR",
+  "url": "https://stream.radiofrance.fr/fipmetal/fipmetal.m3u8?id=radiofrance",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Arirang Korea",
+  "country": "KR",
+  "url": "https://amdlive-ch01-g-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Montreal Greek TV",
+  "country": "CA",
+  "url": "https://live.greektv.ca/hls1/greektv.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Canal Alpha",
+  "country": "CH",
+  "url": "https://canalalpha.vedge.infomaniak.com/livecast/ik:canalalpha/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Africa 24",
+  "country": "FR",
+  "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Antenne Réunion",
+  "country": "RE",
+  "url": "https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Beat Blender",
+  "country": "US",
+  "url": "https://ice1.somafm.com/beatblender-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Black Rock FM",
+  "country": "US",
+  "url": "https://ice1.somafm.com/brfm-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Boot Liquor",
+  "country": "US",
+  "url": "https://ice1.somafm.com/bootliquor-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Bossa Beyond",
+  "country": "US",
+  "url": "https://ice1.somafm.com/bossa-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Chillits Radio",
+  "country": "US",
+  "url": "https://ice1.somafm.com/chillits-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Christmas Lounge",
+  "country": "US",
+  "url": "https://ice1.somafm.com/christmas-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Christmas Rocks!",
+  "country": "US",
+  "url": "https://ice1.somafm.com/xmasrocks-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM cliqhop idm",
+  "country": "US",
+  "url": "https://ice1.somafm.com/cliqhop-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Covers",
+  "country": "US",
+  "url": "https://ice1.somafm.com/covers-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM The Dark Zone",
+  "country": "US",
+  "url": "https://ice1.somafm.com/darkzone-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM DEF CON Radio",
+  "country": "US",
+  "url": "https://ice1.somafm.com/defcon-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Deep Space One",
+  "country": "US",
+  "url": "https://ice1.somafm.com/deepspaceone-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Department Store Christmas",
+  "country": "US",
+  "url": "https://ice1.somafm.com/deptstore-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Doomed",
+  "country": "US",
+  "url": "https://ice1.somafm.com/doomed-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Drone Zone",
+  "country": "US",
+  "url": "https://ice1.somafm.com/dronezone-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Digitalis",
+  "country": "US",
+  "url": "https://ice1.somafm.com/digitalis-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Drone Zone 2",
+  "country": "US",
+  "url": "https://ice1.somafm.com/dz2-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Dub Step Beyond",
+  "country": "US",
+  "url": "https://ice1.somafm.com/dubstep-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Fluid",
+  "country": "US",
+  "url": "https://ice1.somafm.com/fluid-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Folk Forward",
+  "country": "US",
+  "url": "https://ice1.somafm.com/folkfwd-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Groove Salad 2",
+  "country": "US",
+  "url": "https://ice1.somafm.com/groovesalad2-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Groove Salad Classic",
+  "country": "US",
+  "url": "https://ice1.somafm.com/gsclassic-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Heavyweight Reggae",
+  "country": "US",
+  "url": "https://ice1.somafm.com/reggae-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Illinois Street Lounge",
+  "country": "US",
+  "url": "https://ice1.somafm.com/illstreet-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Seven Inch Soul",
+  "country": "US",
+  "url": "https://ice1.somafm.com/7soul-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM The In-Sound",
+  "country": "US",
+  "url": "https://ice1.somafm.com/insound-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Indie Pop Rocks!",
+  "country": "US",
+  "url": "https://ice1.somafm.com/indiepop-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Jolly Ol' Soul",
+  "country": "US",
+  "url": "https://ice1.somafm.com/jollysoul-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Left Coast 70s",
+  "country": "US",
+  "url": "https://ice1.somafm.com/seventies-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Lush",
+  "country": "US",
+  "url": "https://ice1.somafm.com/lush-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Metal Detector",
+  "country": "US",
+  "url": "https://ice1.somafm.com/metal-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Mission Control",
+  "country": "US",
+  "url": "https://ice1.somafm.com/missioncontrol-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM n5MD Radio",
+  "country": "US",
+  "url": "https://ice1.somafm.com/n5md-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM PopTron",
+  "country": "US",
+  "url": "https://ice1.somafm.com/poptron-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Secret Agent",
+  "country": "US",
+  "url": "https://ice1.somafm.com/secretagent-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM SF 10-33",
+  "country": "US",
+  "url": "https://ice1.somafm.com/sf1033-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM SF in SF",
+  "country": "US",
+  "url": "https://ice1.somafm.com/sfinsf-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM SomaFM Specials",
+  "country": "US",
+  "url": "https://ice1.somafm.com/specials-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM SomaFM Live",
+  "country": "US",
+  "url": "https://ice1.somafm.com/live-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM SF Police Scanner",
+  "country": "US",
+  "url": "https://ice1.somafm.com/scanner-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Sonic Universe",
+  "country": "US",
+  "url": "https://ice1.somafm.com/sonicuniverse-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Space Station Soma",
+  "country": "US",
+  "url": "https://ice1.somafm.com/spacestation-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "ATV+",
+  "country": "PE",
+  "url": "https://ddycmnicl95kp.cloudfront.net/live/32nynqn38go4/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Suburbs of Goa",
+  "country": "US",
+  "url": "https://ice1.somafm.com/suburbsofgoa-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Synphaera Radio",
+  "country": "US",
+  "url": "https://ice1.somafm.com/synphaera-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM ThistleRadio",
+  "country": "US",
+  "url": "https://ice1.somafm.com/thistle-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Tiki Time",
+  "country": "US",
+  "url": "https://ice1.somafm.com/tikitime-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM The Trip",
+  "country": "US",
+  "url": "https://ice1.somafm.com/thetrip-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Underground 80s",
+  "country": "US",
+  "url": "https://ice1.somafm.com/u80s-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Vaporwaves",
+  "country": "US",
+  "url": "https://ice1.somafm.com/vaporwaves-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "SomaFM Xmas in Frisko",
+  "country": "US",
+  "url": "https://ice1.somafm.com/xmasinfrisko-128-mp3",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P1",
+  "country": "SE",
+  "url": "https://live1.sr.se/p1-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P2",
+  "country": "SE",
+  "url": "https://live1.sr.se/p2-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P3",
+  "country": "SE",
+  "url": "https://live1.sr.se/p3-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P2 Musik",
+  "country": "SE",
+  "url": "https://live1.sr.se/p2musik-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P6",
+  "country": "SE",
+  "url": "https://live1.sr.se/p6-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P3 Din gata",
+  "country": "SE",
+  "url": "https://live1.sr.se/dingata-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Göteborg",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4gbg-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Malmöhus",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4malm-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Blekinge",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4blek-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Gotland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4gotl-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Dalarna",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4dala-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Gävleborg",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4gavl-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Halland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4hall-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Jämtland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4jmtl-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Jönköping",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4jkpg-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Kalmar",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4kalm-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Kristianstad",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4krist-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Kronoberg",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4kron-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Skaraborg",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4skbg-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Radio 24 TV",
+  "country": "IT",
+  "url": "https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/stream/master.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "WOS Televisie",
+  "country": "NL",
+  "url": "https://ms7.mx-cd.net/tv/99-660295/WOS.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Sörmland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4sorm-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio FM4",
+  "country": "AT",
+  "url": "https://orf-live-fm4.mdn.ors.at/out/u/fm4/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Värmland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4vrml-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Burgenland",
+  "country": "AT",
+  "url": "https://orf-live-bgl.mdn.ors.at/out/u/bgl/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Oberösterreich",
+  "country": "AT",
+  "url": "https://orf-live-ooe.mdn.ors.at/out/u/ooe/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Steiermark",
+  "country": "AT",
+  "url": "https://orf-live-stm.mdn.ors.at/out/u/stm/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Salzburg",
+  "country": "AT",
+  "url": "https://orf-live-sbg.mdn.ors.at/out/u/sbg/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Tirol",
+  "country": "AT",
+  "url": "https://orf-live-tir.mdn.ors.at/out/u/tir/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Kärnten",
+  "country": "AT",
+  "url": "https://orf-live-ktn.mdn.ors.at/out/u/ktn/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Niederösterreich",
+  "country": "AT",
+  "url": "https://orf-live-noe.mdn.ors.at/out/u/noe/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio Vorarlberg",
+  "country": "AT",
+  "url": "https://orf-live-vbg.mdn.ors.at/out/u/vbg/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Ö1 Campus",
+  "country": "AT",
+  "url": "https://orf-live-campus.mdn.ors.at/out/u/campus/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "ORF Slovenski spored / radio AGORA",
+  "country": "AT",
+  "url": "https://orf-live-slo.mdn.ors.at/out/u/slo/q4a/manifest.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Väst",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4vast-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Västerbotten",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4vbtn-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Västernorrland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4vnrl-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Västmanland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4vstm-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Östergötland",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4ostg-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Stockholm",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4sth-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Sveriges Radio P4 Örebro",
+  "country": "SE",
+  "url": "https://live1.sr.se/p4oreb-aac-96",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Deutschlandfunk",
+  "country": "DE",
+  "url": "https://st01.sslstream.dlf.de/dlf/01/high/aac/stream.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Deutschlandfunk Kultur",
+  "country": "DE",
+  "url": "https://st02.sslstream.dlf.de/dlf/02/high/aac/stream.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Deutschlandfunk Nova",
+  "country": "DE",
+  "url": "https://st03.sslstream.dlf.de/dlf/03/high/aac/stream.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE 2 DANCE",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilove2dance_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE RADIO",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_iloveradio_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE BASS BY HBZ",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovebass_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE CHILLHOP",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovechillhop_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE DANCE HISTORY",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovedancehistory_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE DEUTSCHRAP BESTE",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovedeutschrapbeste_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE HARDSTYLE",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovehardstyle_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE DEUTSCHRAP FIRST!",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovedeutschrapfirst_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE HIP HOP HISTORY",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovehiphophistory_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE HIP HOP",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovehiphop_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE GREATEST HITS",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovegreatesthits_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE HITS HISTORY",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovehitshistory_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE MAINSTAGE",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovemainstagemadness_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE MASHUP",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovemashup_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "tv",
+  "name": "Focus & WTV",
+  "country": "BE",
+  "url": "https://hls-origin01-focus-wtv.cdn01.rambla.be/main/adliveorigin-focus-wtv/_definst_/ARXpX7.smil/playlist.m3u8",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE MUSIC&CHILL",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovemusicandchill_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE PARTY HARD",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovepartyhard_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE THE BEACH",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovethebeach_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE TRASHPOP",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovetrashpop_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE THE SUN",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovethesun_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE WORKOUT",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_iloveworkout_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE X-MAS",
+  "country": "DE",
+  "url": "https://ilm.stream35.radiohost.de/ilm_ilovexmas_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE THE TOP 100 CHARTS",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_ilovetop100charts_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "I LOVE US ONLY RAP RADIO",
+  "country": "DE",
+  "url": "https://ilm.stream18.radiohost.de/ilm_iloveusonlyrapradio_mp3-192",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "ZUN rádio 1",
+  "country": "CZ",
+  "url": "https://stream.zunradio.cz/zun1.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "ZUN rádio 2",
+  "country": "CZ",
+  "url": "https://stream.zunradio.cz/zun2.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio 2 Unwind",
+  "country": "BE",
+  "url": "https://icecast.vrtcdn.be/radio2_unwind.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "Radio 2 Bene Bene",
+  "country": "BE",
+  "url": "https://icecast.vrtcdn.be/radio2_benebene.aac",
+  "cats": [],
+  "lang": "",
+  "page": "",
+  "web": ""
+ },
+ {
+  "tip": "radio",
+  "name": "RTL",
+  "country": "FR",
+  "url": "https://icecast.rtl.fr/rtl-1-44-64",
+  "cats": [],
+  "lang": "",
+  "page": "https://www.rtl.fr/",
+  "web": "https://www.rtl.fr/"
+ },
+ {
+  "tip": "radio",
+  "name": "Campus & City Radio St. Pölten",
+  "country": "AT",
+  "url": "https://stream.cr944.at/cr944-high",
+  "cats": [],
+  "lang": "",
+  "page": "https://www.cr944.at/",
+  "web": "https://www.cr944.at/"
+ },
+ {
+  "tip": "radio",
+  "name": "France Musique",
+  "country": "FR",
+  "url": "https://icecast.radiofrance.fr/francemusiqueclassiquelove-hifi.aac",
+  "cats": [],
+  "lang": "",
+  "page": "https://www.radiofrance.fr/francemusique",
+  "web": "https://www.radiofrance.fr/francemusique"
+ },
+ {
+  "tip": "radio",
+  "name": "Primorski  val",
+  "country": "SI",
+  "url": "https://stream.primorskival.si/",
+  "cats": [],
+  "lang": "",
+  "page": "https://www.primorskival.si/",
+  "web": "https://www.primorskival.si/"
+ },
+ {
+  "tip": "radio",
+  "name": "France Culture",
+  "country": "FR",
+  "url": "https://icecast.radiofrance.fr/franceculture-lofi.mp3",
+  "cats": [],
+  "lang": "",
+  "page": "https://www.radiofrance.fr/franceculture",
+  "web": "https://www.radiofrance.fr/franceculture"
  }
 ]
