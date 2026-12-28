@@ -83,7 +83,7 @@ async function tv() {
   const lista2 = new Set(freetv.parse(lista).map(e => e.url).concat(read('community/tv.json', []).map(x => x.url), adreseTv(ofc)));
   const pagini = new Map(ch.filter(c => okUrl(c.website)).map(c => [freetv.key(c.name, c.country === 'UK' ? 'GB' : c.country), c.website]));
   const gata = curata(verifica(rows.filter(r => !interzis(r[0], r[1], r[3])), r => pagini.get(freetv.key(r[0], r[1])), lista2)).filter(r => !retras(r[3].concat(r[5] || []), r[1] + '|' + r[0], RETRASE));
-  youtube(gata, read('community/youtube.json', []), (u, k) => retras(u, k, RETRASE));
+  youtube(gata, [...read('community/youtube.json', []), ...read('community/youtube-site.json', []).map(x => [...x, 0])], (u, k) => retras(u, k, RETRASE));
   return gata.sort((a, b) => a[0].toLowerCase() < b[0].toLowerCase() ? -1 : a[0].toLowerCase() > b[0].toLowerCase() ? 1 : 0);
 }
 async function radio() {

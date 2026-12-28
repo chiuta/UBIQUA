@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LP1IZQQ98PQrYr06V+ZCqi1OnB2kYJtFOffGn19U/oA=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="83"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fbSV6zuQIgcKT0ROp/58V6XsmQVHti0aW2PcN/FNZec=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="84"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -36462,6 +36462,11 @@ $("sec-city").addEventListener("toggle", () => {
     const b = $("calt");
     b.replaceChildren();
     if (o) {
+      if (o.u && o.u.length || o.yt) b.append(B("↻ Încearcă din nou", () => {
+        dead2.delete(o);
+        fails = 0;
+        play2();
+      }));
       if (o.w) b.append(B("🌐 Pagina oficială", () => openPage(o.w, o.n)));
       if (o.u && o.u[0]) b.append(B("📲 Alt player", () => extOpen(o.u[0], o.n, "video")));
     }
@@ -36504,10 +36509,11 @@ $("sec-city").addEventListener("toggle", () => {
     }
     dead2.add(o);
     root.classList.remove("load");
-    mc.show(o.n, "fail", KEYS);
+    const why2 = o.u && o.u.length || o.yt ? "Postul nu răspunde acum." : "Nu avem un flux oficial pentru acest post.";
+    mc.show(o.n, "fail", KEYS, why2);
     if ((o.m || mode2) === "tv") alt(o);
     if (picked && o.w) {
-      $("cst").textContent = "Postul nu răspunde acum. Încearcă pagina oficială.";
+      $("cst").textContent = why2 + " Încearcă pagina oficială.";
       show2();
       return;
     }
@@ -36516,7 +36522,7 @@ $("sec-city").addEventListener("toggle", () => {
       show2();
       return;
     }
-    $("cst").textContent = "Postul nu răspunde acum.";
+    $("cst").textContent = why2;
     later = setTimeout(() => step(dir, true), 1600);
   }
   function needTap(m) {
@@ -38309,7 +38315,7 @@ $("cguide").after(...ovButtons().map((b) => {
         note.textContent = document.documentElement.classList.contains("tvmode") ? "Apasă OK pentru sunet." : "Atinge canalul pentru sunet.";
       },
       fail: () => {
-        note.textContent = "Postul nu răspunde acum.";
+        note.textContent = "Postul nu răspunde acum. Încearcă 🌐 Programul la post.";
         clearTimeout(gcT);
         gcd.show(c.n, "fail", GK);
       }
