@@ -162,7 +162,7 @@ html.tvmode{font-size:125%;scroll-behavior:auto}.tvmode :focus{outline:4px solid
 #player.zap{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;z-index:2147483000;background:#000;overflow:hidden}
 #player.zap>*:not(#pl):not(#zosd):not(#zlist){display:none!important}#player.zap #pl,#player.zap #pl>*{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-height:none!important;margin:0;object-fit:contain;background:#000}
 #player.zap #pl>*{pointer-events:none}html.zapping{overflow:hidden}
-#go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}#go3 button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 2px;font-size:.98rem;font-weight:700;line-height:1.2}#go3 span{font-size:2rem}#go3 small{font-weight:400;font-size:.72rem;opacity:.75}.tvmode #go3,.simple #go3,.kids #go3{display:none}
+header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}#go3 button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 2px;font-size:.98rem;font-weight:700;line-height:1.2}#go3 span{font-size:2rem}#go3 small{font-weight:400;font-size:.72rem;opacity:.75}.tvmode #go3,.simple #go3,.kids #go3{display:none}
 .winw{touch-action:none}.winw img{width:100%;max-height:60vh;object-fit:contain;background:#000;min-height:180px}
 #cswipe{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none}#cswipe[hidden]{display:none}#cvid,#cimg,#tvg.full,#player.zap{touch-action:none}#cine,#tvg{overscroll-behavior:none}
 #zosd,#zlist{position:absolute;z-index:2;color:#fff;background:rgba(0,0,0,.8);border-radius:12px;padding:10px 16px}#zosd{left:4%;right:4%;bottom:6%;font-size:2.6vw;font-size:clamp(16px,2.6vw,34px)}#zosd>*{display:block}#zlist{left:4%;top:5%;width:640px;width:min(92%,640px)}#zlist button{display:block;width:100%;text-align:left;background:none;color:#fff;border:0;padding:6px 10px;font-size:2.2vw;font-size:clamp(15px,2.2vw,30px)}#zlist button.auto{border-bottom:1px solid #888;font-weight:700}#zlist button.sel{background:#fff;color:#000;border-radius:8px}#player:not(.zap)>#zosd,#player:not(.zap)>#zlist{display:none}
@@ -263,6 +263,8 @@ html.nogap #pli>*+*{margin-top:2px}html.nogap #bigwin>*+*{margin-top:8px}
 #cine #cdr button{font-size:.78rem;line-height:1.2;margin:2px 1px;padding:6px;white-space:normal}
 #tvg .gt{height:auto;min-height:2.8em}#tvg .gt b{font-size:.75em;line-height:1.3}#tvg .gc{min-width:6.3em}#tvg .gc button{font-size:.8em;word-break:break-word}
 header{grid-template-columns:minmax(0,1fr)}header>.tools{grid-column:1/-1}#cine .ctop,.ubqov #cine .ctop{padding-right:118px}}
+/* telefon: butonul de ecran complet ocupă loc numai în dreptul titlului; restul folosește toată lățimea */
+@media(max-width:700px){header,.ubqov header{padding-right:12px}header .brand{grid-column:1/-1;padding-right:92px}header>.tools{grid-column:1/-1;display:flex;gap:8px}header>.tools select{flex:1;width:auto;max-width:none;min-width:0}header>.tools button{flex:0 0 auto;min-width:3.2em}header>#go3{grid-column:1/-1}#gtbar{flex-wrap:wrap}#gtbar>span,#gtbar>select{flex:1 1 100%;max-width:none}}
 /* pe televizor filele din cinema se schimbă din telecomandă: fără bară de derulare */
 #ctabs{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
 #ctabs::-webkit-scrollbar{height:6px}#ctabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:3px}
@@ -1278,7 +1280,7 @@ function setTara(cc,o={}){cc=/^[A-Z]{2}$/.test(cc||'')&&cc!=='RO'?cc:'';if(cc===
   if(o.map!==false)for(const t of[1500,4500])setTimeout(()=>{if((SEL?SEL.cc:'')===cc)taraMap(cc||'RO')},t)},600)}
 function taraBar(){const sel=el('select',{id:'gtara','aria-label':'Țara pentru tot conținutul'},...[...$('cc').options].filter(o=>o.value).map(o=>el('option',{value:o.value,textContent:o.textContent})));
  sel.value='RO';sel.onchange=()=>setTara(sel.value);
- $('q').closest('.search').after(el('div',{className:'bar'},el('span',{textContent:'🌍 Tot conținutul pentru:'}),sel,el('button',{type:'button',id:'gtara0',hidden:true,textContent:'📍 Înapoi la București',onclick:()=>setTara('')})))}
+ $('q').closest('.search').after(el('div',{className:'bar',id:'gtbar'},el('span',{textContent:'🌍 Tot conținutul pentru:'}),sel,el('button',{type:'button',id:'gtara0',hidden:true,textContent:'📍 Înapoi la București',onclick:()=>setTara('')})))}
 const hereCam=()=>camSel()||SEL||(map&&!neales()?nearest(map.getCenter().wrap().lat,map.getCenter().wrap().lng)[0]:ACASA);
 /* 1 distanța la viteza luminii */
 function lightTime(){start();const i=camAt(cur1())||(map&&!neales()?hereCam():pick1(items.filter(playable))),info=P('');let me={la:ACASA.la,lo:ACASA.lo},label='București';

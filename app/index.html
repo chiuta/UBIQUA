@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d5UgGnIzITEc3TUbwfT3J7t+X3A6HvCy7PsVM1xgMOg=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="98"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RxA5gPoySayedY7607Rl9pmGb8SWfV2ehKPhLHRHXWM=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="99"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -2176,6 +2176,9 @@ html.tvmode {
 html.zapping {
   overflow: hidden;
 }
+header > #go3 {
+  grid-column: 1/-1;
+}
 #go3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3532,6 +3535,42 @@ html.ubok #ubold {
   #cine .ctop,
   .ubqov #cine .ctop {
     padding-right: 118px;
+  }
+}
+@media (max-width: 700px) {
+  header,
+  .ubqov header {
+    padding-right: 12px;
+  }
+  header .brand {
+    grid-column: 1/-1;
+    padding-right: 92px;
+  }
+  header > .tools {
+    grid-column: 1/-1;
+    display: flex;
+    grid-gap: 8px; gap: 8px;
+  }
+  header > .tools select {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+  header > .tools button {
+    flex: 0 0 auto;
+    min-width: 3.2em;
+  }
+  header > #go3 {
+    grid-column: 1/-1;
+  }
+  #gtbar {
+    flex-wrap: wrap;
+  }
+  #gtbar > span,
+  #gtbar > select {
+    flex: 1 1 100%;
+    max-width: none;
   }
 }
 #ctabs {
@@ -7840,7 +7879,7 @@ function taraBar() {
   const sel2 = el("select", { id: "gtara", "aria-label": "Țara pentru tot conținutul" }, ...[...$("cc").options].filter((o) => o.value).map((o) => el("option", { value: o.value, textContent: o.textContent })));
   sel2.value = "RO";
   sel2.onchange = () => setTara(sel2.value);
-  $("q").closest(".search").after(el("div", { className: "bar" }, el("span", { textContent: "🌍 Tot conținutul pentru:" }), sel2, el("button", { type: "button", id: "gtara0", hidden: true, textContent: "📍 Înapoi la București", onclick: () => setTara("") })));
+  $("q").closest(".search").after(el("div", { className: "bar", id: "gtbar" }, el("span", { textContent: "🌍 Tot conținutul pentru:" }), sel2, el("button", { type: "button", id: "gtara0", hidden: true, textContent: "📍 Înapoi la București", onclick: () => setTara("") })));
 }
 const hereCam = () => camSel() || SEL || (map && !neales() ? nearest(map.getCenter().wrap().lat, map.getCenter().wrap().lng)[0] : ACASA);
 function lightTime() {
