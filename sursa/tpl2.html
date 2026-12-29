@@ -263,6 +263,8 @@ html.nogap #pli>*+*{margin-top:2px}html.nogap #bigwin>*+*{margin-top:8px}
 #cine #cdr button{font-size:.78rem;line-height:1.2;margin:2px 1px;padding:6px;white-space:normal}
 #tvg .gt{height:auto;min-height:2.8em}#tvg .gt b{font-size:.75em;line-height:1.3}#tvg .gc{min-width:6.3em}#tvg .gc button{font-size:.8em;word-break:break-word}
 header{grid-template-columns:minmax(0,1fr)}header>.tools{grid-column:1/-1}#cine .ctop,.ubqov #cine .ctop{padding-right:118px}}
+/* cinema pe telefon ținut drept: lista pornește sub butoane și ajunge până jos; taburile de sus nu se mai repetă peste listă */
+@media(orientation:portrait) and (max-width:700px){#cine #cdr{top:var(--ct,96px);align-items:stretch}#cine #cdr>div{justify-content:flex-start}#cine #ctabs{scrollbar-width:none}#ctabs::-webkit-scrollbar{display:none}#cine #ctabs button{padding:.5em .85em;margin:2px}#cine.lista #ctabs{visibility:hidden}#cine #calt{left:4px;right:4px;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}#cine #calt button{flex:none;margin:2px;padding:.55em .7em;font-size:.82rem}#tvg .gi div>button{padding:.35em .55em;margin:4px 4px 0 0;font-size:.82rem}#tvg .gi h2{font-size:1.3em}#tvg .gi p{margin:.2em 0}}
 /* telefon: butonul de ecran complet ocupă loc numai în dreptul titlului; restul folosește toată lățimea */
 @media(max-width:700px){header,.ubqov header{padding-right:12px}header .brand{grid-column:1/-1;padding-right:92px}header>.tools{grid-column:1/-1;display:flex;gap:8px}header>.tools select{flex:1;width:auto;max-width:none;min-width:0}header>.tools button{flex:0 0 auto;min-width:3.2em}header>#go3{grid-column:1/-1}#gtbar{flex-wrap:wrap}#gtbar>span,#gtbar>select{flex:1 1 100%;max-width:none}}
 /* pe televizor filele din cinema se schimbă din telecomandă: fără bară de derulare */
@@ -2382,8 +2384,9 @@ window.cineContrast=contrast;setInterval(contrast,1200);stage.addEventListener('
 /* listă în două coloane: țări și posturi; se desenează doar rândurile vizibile, ca să meargă fluid pe televizor */
 let nr=8;
 /* câte rânduri încap sub bara de sus, după înălțimea reală a unui rând */
-const fitRows=()=>{const top=root.querySelector('.ctop'),c=$('cch'),n=c.children.length,h=n&&c.offsetHeight?c.offsetHeight/n:61;
- return Math.max(3,Math.min(8,Math.floor((innerHeight-2*(top&&top.offsetHeight||100))/h)-2))};
+const fitRows=()=>{const top=root.querySelector('.ctop'),c=$('cch'),n=c.children.length,row=c.querySelector('button:not(.pg)'),h=row&&row.offsetHeight?row.offsetHeight+4:61;
+ const tall=innerWidth<=700&&innerHeight>innerWidth,T=top&&top.offsetHeight||100;/* telefon ținut drept: lista folosește toată înălțimea */
+ return Math.max(3,Math.min(tall?20:8,Math.floor((innerHeight-(tall?1:2)*T)/h)-2))};
 function column(box,all,cur,label,pick,active){const n=nr,from=Math.max(0,Math.min(cur-(n>>1),all.length-n));
  const page=(d,txt)=>el('button',{className:'pg',textContent:txt,tabIndex:-1,onclick:()=>{const c=box.id==='cch'?1:box.id==='ccc'?0:-1;col=c;move(d)}});
  box.onwheel=e=>{e.preventDefault();col=box.id==='cch'?1:box.id==='ccc'?0:-1;move(e.deltaY>0?3:-3)};
