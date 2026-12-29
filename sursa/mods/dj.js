@@ -43,7 +43,7 @@ function mod_dj(){start();
   lista.start=i+2;lista.replaceChildren(...q.slice(i+1,i+11).map((x,k)=>el('li',{},B(x.t+(x.who?' · '+x.who:''),()=>pune(i+1+k,false)))));
   if('mediaSession'in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:s.who,album:'UBIQUA DJ'});navigator.mediaSession.setActionHandler('nexttrack',()=>pune(i+1,true))}catch(e){}}};
  const pune=(k,lin)=>{if(!q[k]){completeaza(true);return}gata();const vechi=a[activ],cu=lin&&fade&&mix>0&&!vechi.paused;i=k;
-  if(cu){activ=1-activ}else vechi.pause();const x=a[activ];x.src=q[i].src;x.volume=cu?0:1;canta(x);
+  if(cu){activ=1-activ}else vechi.pause();const x=a[activ];x.crossOrigin='anonymous';x.src=q[i].src;x.volume=cu?0:1;canta(x);
   if(cu){const t0=Date.now();trece={vechi,iv:setInterval(()=>{const r=Math.min(1,(Date.now()-t0)/(mix*1000));x.volume=r;vechi.volume=1-r;if(r>=1)gata()},100)};xT.push(trece.iv)}
   arata();if(q.length-i<4)completeaza(false)};
  const completeaza=async porneste=>{if(umple||!cerere)return;umple=true;const c=nr;try{const l=await dj_tura(cerere,vazute);if(c!==nr)return;const k=q.length;q.push(...l);if(porneste&&l.length)pune(k,true);else arata()}
@@ -61,7 +61,7 @@ function mod_dj(){start();
  for(const x of a){x.ontimeupdate=()=>{if(x!==a[activ])return;bara.value=x.duration?x.currentTime/x.duration*1000:0;timp.textContent=mmss(x.currentTime)+' / '+mmss(x.duration);
     if(!trece&&fade&&mix>0&&x.duration>mix*3&&x.duration-x.currentTime<=mix&&q[i+1])pune(i+1,true)};
   x.onended=()=>{if(x===a[activ])pune(i+1,false)};x.onplaying=()=>{if(x===a[activ]){erori=0;bp.textContent='⏸ Pauză'}};x.onpause=()=>{if(x===a[activ]&&!x.ended)bp.textContent='▶ Redă'};
-  x.onerror=()=>{if(x===a[activ]&&x.getAttribute('src')&&++erori<5)pune(i+1,false)}}
+  x.onerror=()=>{if(!x.getAttribute('src'))return;if(x.crossOrigin){x.removeAttribute('crossorigin');const u=x.getAttribute('src');x.src=u;if(x===a[activ])canta(x);return}if(x===a[activ]&&++erori<5)pune(i+1,false)}}
  bara.oninput=()=>{const x=a[activ];if(x.duration){gata();x.currentTime=bara.value/1000*x.duration}};
  /* dacă pornește alt sunet din aplicație, DJ-ul se oprește */
  const altul=e=>{if(!a.includes(e.target)&&!e.target.muted){gata();a.forEach(x=>x.pause())}};document.addEventListener('play',altul,true);xW.push({destroy:()=>{gata();document.removeEventListener('play',altul,true)}});
@@ -69,5 +69,5 @@ function mod_dj(){start();
  panel('🎧 DJ · muzică la cerere',P('Cere un gen, un instrument, o stare sau un artist. Numai muzică cu licență liberă (netlabeluri și Musopen), nu hituri comerciale.'),
   el('div',{className:'bar'},inp,B('▶ Pune acum',()=>cereText(false)),B('➕ După piesa asta',()=>cereText(true))),
   el('div',{className:'bar'},...dj_STARI.map(([n,e])=>B(n,()=>cere(n,['subject:('+e+')'],3,false)))),
-  stare,acum,info,bara,timp,el('div',{className:'bar'},bp,B('⏭ Următoarea',()=>{if(i>=0)pune(i+1,true)}),fade?sel:''),el('h4',{textContent:'Urmează'}),lista,
+  stare,acum,info,bara,timp,el('div',{className:'bar'},bp,B('⏭ Următoarea',()=>{if(i>=0)pune(i+1,true)}),fade?sel:''),el('div',{className:'bar'},B('🌌 Fractali pe ritm',()=>{const u=fx_open(()=>i<0?null:a[activ],{next:()=>{if(i>=0)pune(i+1,true)}});xW.push({destroy:()=>{if(fx_inchide===u)u()}})})),el('h4',{textContent:'Urmează'}),lista,
   el('div',{className:'bar'},B('🎼 Piesele mele (Ecoul Stringurilor)',()=>openSec('ecoul'))),...a)}

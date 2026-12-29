@@ -58,7 +58,7 @@ function mod_ecoul(){start();
   const fisiere=el('input',{type:'file',accept:'audio/*',multiple:true});
   fisiere.onchange=()=>{for(const f of fisiere.files)mele.set(ecoul_cheie(f.name),f);list_()};
   box.replaceChildren(P('Muzica mea, compusă cu ajutorul AI. Alege o piesă; apoi urmează automat celelalte.'),el('div',{className:'bar'},sel),
-   el('div',{className:'bar'},B('⏮ Anterioara',()=>play(cur<0?0:cur-1)),B('⏭ Următoarea',()=>play(cur+1)),ba,bp,bf,bs),now,player,timp,scena,
+   el('div',{className:'bar'},B('🌌 Fractali pe ritm',()=>fx_open(()=>cur>=0&&player.contains(audio)?audio:null,{next:()=>play(cur+1)}))),el('div',{className:'bar'},B('⏮ Anterioara',()=>play(cur<0?0:cur-1)),B('⏭ Următoarea',()=>play(cur+1)),ba,bp,bf,bs),now,player,timp,scena,
    el('details',{},el('summary',{textContent:'💾 Redare cu fișierele mele (efecte pe ritm)'}),P('Alege fișierele audio descărcate de pe Suno (numele ca titlul piesei). Rămân pe dispozitiv. Trecerea la următoarea și efectele urmează atunci sunetul real.'),fisiere),
    songs,el('a',{className:'btn',textContent:'🌐 Profilul pe Suno',href:ecoul_PROFIL,target:'_blank',rel:'noopener noreferrer'}));
   list_();const iv=setInterval(()=>{if(!box.isConnected){clearInterval(iv);audio.pause();return}tick()},1000);raf=requestAnimationFrame(draw)};

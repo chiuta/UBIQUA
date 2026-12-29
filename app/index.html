@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9pLoD9/plzapVX5IrSxakZa584tubBJwDfzy6HLR0EM=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="102"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IqOND33uO+5symMHc2dVL4MaRGKMsdl+m9Vd25R1Y3Y=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="103"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
+<meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
@@ -10497,6 +10498,190 @@ for (const [n, h, f] of [["Sintel", "08ada5a7a6183aae1e09d831df6748d566095a10", 
       openText(s);
     }
   });
+}
+const fx_FS = "precision highp float;uniform vec2 r,c,f,l;uniform float t,z,k,m,o;\nvec3 pal(float x){return .5+.5*cos(6.2831*(x+o+vec3(0.,.33,.62)));}\nvec2 mul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}\nvec3 julia(vec2 u,float d){float s=.45*pow(l.x,-d),a=-l.y*d;vec2 p=f+mul(vec2(cos(a),sin(a)),u)*s;\n float n=0.,trap=9.;for(int i=0;i<150;i++){p=mul(p,p)+c;trap=min(trap,abs(length(p)-.6));n+=1.;if(dot(p,p)>64.)break;}\n float v=n-log2(max(1.,log2(max(2.,dot(p,p)))));return pal(v*.028+t*.02)*(n>149.?.08:.25+.75*smoothstep(0.,26.,v))+pal(v*.05+.5)*.28*exp(-trap*14.)*(1.+k);}\nvoid main(){vec2 u=(2.*gl_FragCoord.xy-r)/min(r.x,r.y);u/=1.+.09*k;vec3 q;\n if(m<2.5){float d=fract(z*.45);float w=smoothstep(.65,1.,d);q=mix(julia(u,d),julia(u,d-1.),w);}\n else if(m<3.5){float R=max(length(u),.001),a=atan(u.y,u.x);float x=log(R)*.9-z*.8;\n  vec2 p=vec2(abs(fract(x)*2.-1.),abs(fract(a*6./6.2831+t*.02)*2.-1.));float g=0.,h=9.;\n  for(int i=0;i<6;i++){p=abs(p)/clamp(dot(p,p),.12,1.4)-vec2(.86+.1*sin(t*.11),.72+.08*cos(t*.07));g+=exp(-6.*abs(p.x*p.y));h=min(h,abs(p.y));}\n  q=pal(g*.13+x*.12)*(.12+g*.2)+pal(h+.4)*exp(-h*22.)*(.7+.8*k);q*=smoothstep(0.,.12,R);}\n else{float ph=mod(z*.55,18.);float e=9.-abs(ph-9.);float s=1.6*exp(-e),a=t*.04;vec2 p0=vec2(-.743643887,.131825904)+mul(vec2(cos(a),sin(a)),u)*s,p=vec2(0.);float n=0.;\n  for(int i=0;i<220;i++){p=mul(p,p)+p0;n+=1.;if(dot(p,p)>64.)break;}float v=n-log2(max(1.,log2(max(2.,dot(p,p)))));\n  q=n>219.?vec3(0.):pal(sqrt(v)*.19+t*.015)*(.35+.65*smoothstep(0.,14.,v))*(.9+.25*k);}\n gl_FragColor=vec4(q*(1.-.18*dot(u,u)*.35),1.);}";
+const fx_NUME = ["✨ Automat", "🌀 Spirale Julia", "❄ Dendrite", "🔮 Caleidoscop infinit", "🌌 Abisul Mandelbrot"];
+let fx_AC = null, fx_inchide = null;
+function fx_open(audio, o) {
+  o = o || {};
+  if (fx_inchide) fx_inchide();
+  const cv = el("canvas"), nota = el("span"), ov = el("div", { className: "fx-ov" });
+  ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:#000";
+  cv.style.cssText = "width:100%;height:100%;display:block";
+  const gl = cv.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
+  let mod = +store.get("ubq_fx_mod", 0);
+  if (!(mod >= 0 && mod < 5)) mod = 0;
+  const bm = B(fx_NUME[mod], () => {
+    mod = (mod + 1) % 5;
+    store.set("ubq_fx_mod", mod);
+    bm.textContent = fx_NUME[mod];
+  }), bx = B("✕ Închide", () => inchide());
+  const bar = el("div", { className: "bar" }, bx, bm, o.next ? B("⏭ Următoarea", o.next) : "", nota);
+  bar.style.cssText = "position:absolute;left:8px;bottom:8px;right:8px;margin:0;color:#fff;text-shadow:0 0 4px #000;transition:opacity .6s";
+  ov.append(cv, bar);
+  let prog = null;
+  if (gl) {
+    const sh = (ty, s) => {
+      const x = gl.createShader(ty);
+      gl.shaderSource(x, s);
+      gl.compileShader(x);
+      return x;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fx_FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null;
+  }
+  if (!prog) {
+    nota.textContent = "Televizorul sau browserul acesta nu poate desena fractalii.";
+  }
+  let U = {};
+  if (prog) {
+    gl.useProgram(prog);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    for (const n of ["r", "c", "f", "l", "t", "z", "k", "m", "o"]) U[n] = gl.getUniformLocation(prog, n);
+  }
+  const fix = (cx, cy, n) => {
+    const x = 0.25 - cx, y = -cy, R = Math.hypot(x, y), sx = Math.sqrt((R + x) / 2), sy = Math.sign(y || 1) * Math.sqrt((R - x) / 2), fx = 0.5 - sx, fy = -sy, g = n * Math.atan2(fy, fx);
+    return { c: [cx, cy], f: [fx, fy], l: [Math.pow(2 * Math.hypot(fx, fy), n), Math.atan2(Math.sin(g), Math.cos(g))] };
+  }, J = [fix(-0.8, 0.156, 6), fix(0, 1, 3)];
+  let an = null, sursa = null, elem = null, bins = null, medie = 0, kick = 0, z = 0, hue = 0, t0 = performance.now(), last = t0, raf = 0, scala = 0.7, lent = 0;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (C) {
+      fx_AC = fx_AC || new C();
+      fx_AC.resume();
+    }
+  } catch (e) {
+  }
+  const leaga = (x) => {
+    if (x === elem && sursa && x.currentSrc === sursa.u) return;
+    if (sursa) {
+      sursa.n.disconnect();
+      sursa = null;
+    }
+    elem = x;
+    an = null;
+    if (!x || !x.captureStream || !fx_AC || x.paused || x.readyState < 3) return;
+    try {
+      const s = x.captureStream();
+      if (!s.getAudioTracks().length) return;
+      an = fx_AC.createAnalyser();
+      an.fftSize = 512;
+      an.smoothingTimeConstant = 0.5;
+      bins = new Uint8Array(an.frequencyBinCount);
+      const n = fx_AC.createMediaStreamSource(s);
+      n.connect(an);
+      sursa = { n, u: x.currentSrc };
+    } catch (e) {
+      an = null;
+    }
+  };
+  const desen = (acum) => {
+    raf = requestAnimationFrame(desen);
+    const dt = Math.min(0.1, (acum - last) / 1e3), t = (acum - t0) / 1e3;
+    last = acum;
+    const x = audio();
+    leaga(x);
+    let e = 0, real = false;
+    if (an) {
+      an.getByteFrequencyData(bins);
+      for (let i = 1; i < 9; i++) e += bins[i] / 255;
+      e /= 8;
+      real = e > 0;
+    }
+    if (real) {
+      medie += (e - medie) * Math.min(1, dt * 2.5);
+      const h2 = Math.max(0, e - medie * 1.04) * 6;
+      kick = Math.max(Math.min(1, h2), kick - dt * 3.2);
+    } else {
+      e = 0.35;
+      const b = t * (112 / 60) % 1;
+      kick = x && x.paused ? 0 : Math.exp(-b * 6) * 0.75;
+    }
+    const txt = real ? "Zoom pe ritmul piesei" : "Puls simulat (sunetul nu poate fi analizat aici)";
+    if (prog && nota.textContent !== txt) nota.textContent = txt;
+    z += dt * (0.16 + e * 0.35 + kick * 1.5);
+    hue += dt * (0.01 + kick * 0.05);
+    if (!prog) return;
+    if (dt > 0.045) {
+      if (++lent > 20 && scala > 0.3) {
+        scala -= 0.1;
+        lent = 0;
+      }
+    } else lent = 0;
+    const w = Math.max(1, cv.clientWidth * scala | 0), h = Math.max(1, cv.clientHeight * scala | 0);
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    const m = mod || 1 + (t / 28 | 0) % 4, j = J[m === 2 ? 1 : 0];
+    gl.uniform2f(U.r, w, h);
+    gl.uniform2fv(U.c, j.c);
+    gl.uniform2fv(U.f, j.f);
+    gl.uniform2fv(U.l, j.l);
+    gl.uniform1f(U.t, t);
+    gl.uniform1f(U.z, z);
+    gl.uniform1f(U.k, kick);
+    gl.uniform1f(U.m, m);
+    gl.uniform1f(U.o, hue);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  let ascunde = 0;
+  const arata = () => {
+    bar.style.opacity = 1;
+    clearTimeout(ascunde);
+    ascunde = setTimeout(() => {
+      if (!bar.contains(document.activeElement)) bar.style.opacity = 0;
+    }, 4e3);
+  };
+  const tasta = (e) => {
+    arata();
+    if (e.key === "Escape" || e.keyCode === 10009 || e.keyCode === 461) {
+      e.preventDefault();
+      e.stopPropagation();
+      inchide();
+    }
+  };
+  const fs2 = () => {
+    if (!document.fullscreenElement && intrat) inchide();
+  };
+  let intrat = false;
+  const inchide = () => {
+    fx_inchide = null;
+    cancelAnimationFrame(raf);
+    clearTimeout(ascunde);
+    document.removeEventListener("keydown", tasta, true);
+    document.removeEventListener("fullscreenchange", fs2);
+    if (sursa) sursa.n.disconnect();
+    if (document.fullscreenElement === ov) document.exitFullscreen();
+    ov.remove();
+    const l = gl && gl.getExtension("WEBGL_lose_context");
+    l && l.loseContext();
+  };
+  fx_inchide = inchide;
+  ov.onpointermove = ov.onclick = arata;
+  document.addEventListener("keydown", tasta, true);
+  (document.fullscreenElement || document.body).append(ov);
+  if (ov.requestFullscreen && !document.fullscreenElement) {
+    const p = ov.requestFullscreen();
+    if (p && p.then) p.then(() => {
+      intrat = true;
+      document.addEventListener("fullscreenchange", fs2);
+    }).catch(() => {
+    });
+  }
+  bx.focus();
+  arata();
+  raf = requestAnimationFrame(desen);
+  return inchide;
 }
 const S_news = secCtx("news", "📰 Ziare din lume");
 const { mod_news } = ((__S) => {
@@ -22811,6 +22996,7 @@ const { mod_ecoul } = ((__S) => {
       box.replaceChildren(
         P("Muzica mea, compusă cu ajutorul AI. Alege o piesă; apoi urmează automat celelalte."),
         el("div", { className: "bar" }, sel2),
+        el("div", { className: "bar" }, B("🌌 Fractali pe ritm", () => fx_open(() => cur2 >= 0 && player.contains(audio) ? audio : null, { next: () => play2(cur2 + 1) }))),
         el("div", { className: "bar" }, B("⏮ Anterioara", () => play2(cur2 < 0 ? 0 : cur2 - 1)), B("⏭ Următoarea", () => play2(cur2 + 1)), ba, bp, bf, bs),
         now,
         player,
@@ -29668,6 +29854,7 @@ const { mod_dj } = ((__S) => {
         activ = 1 - activ;
       } else vechi.pause();
       const x = a[activ];
+      x.crossOrigin = "anonymous";
       x.src = q[i].src;
       x.volume = cu ? 0 : 1;
       canta(x);
@@ -29763,7 +29950,15 @@ const { mod_dj } = ((__S) => {
         if (x === a[activ] && !x.ended) bp.textContent = "▶ Redă";
       };
       x.onerror = () => {
-        if (x === a[activ] && x.getAttribute("src") && ++erori < 5) pune(i + 1, false);
+        if (!x.getAttribute("src")) return;
+        if (x.crossOrigin) {
+          x.removeAttribute("crossorigin");
+          const u = x.getAttribute("src");
+          x.src = u;
+          if (x === a[activ]) canta(x);
+          return;
+        }
+        if (x === a[activ] && ++erori < 5) pune(i + 1, false);
       };
     }
     bara.oninput = () => {
@@ -29803,6 +29998,14 @@ const { mod_dj } = ((__S) => {
       el("div", { className: "bar" }, bp, B("⏭ Următoarea", () => {
         if (i >= 0) pune(i + 1, true);
       }), fade ? sel2 : ""),
+      el("div", { className: "bar" }, B("🌌 Fractali pe ritm", () => {
+        const u = fx_open(() => i < 0 ? null : a[activ], { next: () => {
+          if (i >= 0) pune(i + 1, true);
+        } });
+        xW2.push({ destroy: () => {
+          if (fx_inchide === u) u();
+        } });
+      })),
       el("h4", { textContent: "Urmează" }),
       lista,
       el("div", { className: "bar" }, B("🎼 Piesele mele (Ecoul Stringurilor)", () => openSec("ecoul"))),
@@ -38630,10 +38833,16 @@ setInterval(() => {
 }
 for (const s of document.querySelectorAll("details.sec")) {
   const b = s.querySelector(".body"), id = s.id.slice(4);
-  if (b) b.before(linkBtn("🔗 Link", () => {
-    const c = s.querySelector(".hub-cats button.on");
-    return "#sec=" + id + (c ? "/" + c.dataset.c : "");
-  }, () => "UBIQUA · " + s.querySelector("summary b").textContent));
+  if (b) {
+    const bt = el("button", { type: "button", textContent: "🔗 Link", onclick: () => {
+      const c = s.querySelector(".hub-cats button.on"), k = c ? c.dataset.c : "";
+      setHash("#sec=" + id + (k ? "/" + k : ""));
+      shareLink("UBIQUA · " + s.querySelector("summary b").textContent, "https://ubiqua.fediverse.ro/s/" + id + "/" + (k ? "?c=" + encodeURIComponent(k) : ""), (x) => {
+        bt.textContent = "✔ " + x;
+      });
+    } });
+    b.before(bt);
+  }
 }
 for (const s of document.querySelectorAll("details.sec")) {
   if (!s.requestFullscreen) break;

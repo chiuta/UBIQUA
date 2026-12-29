@@ -221,7 +221,7 @@ def mod_wrap(mid,title,file,names):
     src=open('mods/%s.js'%file,encoding='utf-8').read()
     return ("const S_%s=secCtx(%s,%s);\nconst{%s}=(__S=>{let xL=null;const xT=__S.T,xW=__S.W,onStop=f=>xW.push({destroy:f}),panel=__S.panel,start=()=>{xL=__S.start()},$=i=>i==='xb'?__S.box:document.getElementById(i);\n%s\nreturn{%s}})(S_%s);\n")%(mid,json.dumps(mid),json.dumps(title,ensure_ascii=False),names,src,names,mid)
 J=lambda x:json.dumps(x,ensure_ascii=False)
-mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/hub.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()
+mjs=open('mods/shared.js',encoding='utf-8').read()+open('mods/hub.js',encoding='utf-8').read()+open('mods/powder.js',encoding='utf-8').read()+open('mods/fractal.js',encoding='utf-8').read()
 for m in MODS:mjs+=mod_wrap(m[0],m[1]+' '+m[2],m[6],m[7]+(','+m[8] if m[8] else ''))
 mjs+=mod_wrap('share','',  'share','qr_show,cast_open,share_css,social_open')
 mjs+='const MODSEC=[%s];\n'%','.join('{id:%s,ic:%s,t:%s,kw:%s,fn:%s,S:S_%s}'%(J(m[0]),J(m[1]),J(m[2]),J(m[4]),m[7],m[0]) for m in MODS)
