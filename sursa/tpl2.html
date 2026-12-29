@@ -964,7 +964,7 @@ const roHere=e=>e.cc==='RO'||e.cc==='MD'||String(e.iso||'').split(',').some(x=>t
 const sureLang=e=>{if(roHere(e))return'ro';const c=tag2(String(e.iso||'').split(',')[0].trim());return c&&!['mul','mis','zxx'].includes(c)?c:/rom[âa]n(ia|esc|ească)|moldova|\bTVR\b|[șț]/i.test(e.name||'')?'ro':''};
 const TRK='ubq_trl',TTK='ubq_trt';
 function trStop(){const s=trn;if(!s)return;trn=null;$('trb').setAttribute('aria-pressed','false');s.off.forEach(f=>{try{f()}catch{}})}
-async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;const s=trn={off:[]},live=()=>trn===s,say=m=>{if(live())$('pm').textContent=m},to=lang||'ro';
+async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;window.ccOff?.();const s=trn={off:[]},live=()=>trn===s,say=m=>{if(live())$('pm').textContent=m},to=lang||'ro';
  if($('trl').dataset.u!==e.urls[0]){$('trl').value='';$('trl').dataset.u=e.urls[0]}
  $('trb').setAttribute('aria-pressed','true');
  const fail=m=>{say(m);trStop()};
