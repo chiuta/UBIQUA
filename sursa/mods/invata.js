@@ -80,7 +80,7 @@ const invata_PHET=(slug,t)=>[t,'Simulări interactive, în română',slug?'https
 
 function mod_invata(){start();
  const wb='en.wikibooks.org',wv='en.wikiversity.org',ro='ro.wikibooks.org';
- panel('🎓 Învață gratuit',hub({key:'ubq_invata',
+ panel('🎓 Învață gratuit · cursuri video',hub({key:'ubq_invata',
   intro:'Cărți, cursuri și lecții video gratuite, pe materii și niveluri. Româna are prioritate; celelalte sunt mai ales în engleză și franceză.',
   cats:[
    {id:'ro',ic:'🇷🇴',n:'În română',subs:[
@@ -89,6 +89,18 @@ function mod_invata(){start();
     invata_cat('eng','Engleză',ro,'Categorie:Engleză','Wikibooks'),
     invata_cat('eco','Economie',ro,'Categorie:Economie','Wikibooks'),
     invata_cauta('wb','Caută în Wikibooks',ro,'Wikibooks','curs')]},
+   {id:'video',ic:'🎥',n:'Cursuri video gratuite',subs:[
+    invata_linkuri('of','Surse oficiale',[
+     ['Harvard CS50 · Informatică','Curs complet cu lecții filmate (engleză)','https://cs50.harvard.edu/x/','CC BY-NC-SA 4.0 · numai link'],
+     ['Harvard CS50 · Python','Programare în Python (engleză)','https://cs50.harvard.edu/python/','licența pe pagina cursului · numai link'],
+     ['MIT OpenCourseWare · cu lecții video','Cursurile MIT care au filmări (engleză)','https://ocw.mit.edu/search/?f=Lecture%20Videos','CC BY-NC-SA 4.0 · numai link'],
+     ['Open Yale Courses','Prelegeri Yale filmate (engleză)','https://oyc.yale.edu/courses','în mare parte CC BY-NC-SA 3.0 · numai link'],
+     ['Khan Academy în română','Lecții video și exerciții pentru școală','https://ro.khanacademy.org/','CC BY-NC-SA · numai link']],
+     'Gratuite pentru învățat. Licența interzice de regulă folosirea comercială, de aceea aici sunt doar linkuri spre paginile oficiale.'),
+    invata_linkuri('yt','Canale YouTube oficiale',[
+     ['MIT OpenCourseWare','Prelegeri MIT','https://www.youtube.com/@mitocw'],
+     ['CS50','Cursurile de informatică de la Harvard','https://www.youtube.com/@cs50'],
+     ['YaleCourses','Prelegeri Yale','https://www.youtube.com/@YaleCourses']].map(a=>a.concat('condițiile YouTube și ale autorului · numai link')))]},
    {id:'wb',ic:'📘',n:'Manuale Wikibooks (engleză)',subs:[['mat','Matematică','Mathematics'],['inf','Informatică','Computing'],['sti','Științe','Science'],['ing','Inginerie','Engineering'],['lim','Limbi străine','Languages'],['uman','Științe umaniste','Humanities'],['soc','Științe sociale','Social sciences']].map(([id,n,c])=>invata_cat(id,n,wb,'Category:Subject:'+c,'Wikibooks'))
      .concat(invata_cat('top','Cărți recomandate',wb,'Category:Featured books','Wikibooks'),invata_cauta('cau','Căutare',wb,'Wikibooks','introduction'))},
    {id:'wv',ic:'🧑‍🏫',n:'Cursuri Wikiversity (engleză)',subs:[['mat','Matematică','Mathematics'],['fiz','Fizică','Physics'],['chi','Chimie','Chemistry'],['bio','Biologie','Biology'],['inf','Informatică','Computer science'],['ist','Istorie','History'],['psi','Psihologie','Psychology'],['eco','Economie','Economics']].map(([id,n,c])=>invata_cat(id,n,wv,'Category:'+c,'Wikiversity'))
