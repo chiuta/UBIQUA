@@ -133,6 +133,9 @@ function autosub_clean(t){
  t=out.join(' ');
  return t.length>220?'…'+t.slice(-200).replace(/^\S*\s/,''):t}
 
+/* „și originalul” lângă traducere */
+const autosub_orig=()=>{try{return localStorage.getItem('ubq_cc_orig')==='1'}catch{return false}};
+
 /* ---------- ce poate dispozitivul ---------- */
 function autosub_why(){
  if(/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent)||document.documentElement.classList.contains('tvmode'))return'Detectarea limbii din sunet nu merge pe televizor (nu are destulă putere pentru model).';
@@ -223,7 +226,7 @@ async function autosub_run(o){
  off.push(()=>{cap.stop();autosub_idle()});
  const dst=target==='-'?'':target,dec=forced?null:autosub_decider(hint);
  let lang=forced||'',other='',warn='',slow=0,errs=0,asked='';
- const status=()=>say((lang?(forced?'Limba aleasă: ':'Limba detectată: ')+langName(lang)+'. '+(dst?dst===lang?'Pentru o a doua linie alege altă limbă la traducere. ':'Dedesubt: traducerea în '+langName(dst)+'. ':'')+'Textul automat poate greși.'
+ const status=()=>say((lang?(forced?'Limba aleasă: ':'Limba detectată: ')+langName(lang)+'. '+(dst?dst===lang?'':'Traducere în '+langName(dst)+'. ':'')+'Textul automat poate greși.'
    :'Ascult ca să aflu limba…')+(other?' Aud și '+langName(other)+'; aștept confirmarea înainte să schimb limba.':'')+(warn?' '+warn:'')+(slow>=4?' Dispozitivul ține greu pasul: subtitrarea vine cu întârziere.':''));
  /* traducerea: câte un traducător pe limbă-sursă; dacă browserul cere un clic ca să descarce, apare butonul */
  const trs={};off.push(()=>Object.values(trs).forEach(s=>s.t&&s.t.destroy&&s.t.destroy()));
@@ -260,9 +263,11 @@ async function autosub_run(o){
   status();
   if(!text)return;
   const second=tr?await tr.translate(text).catch(()=>''):'';if(!live())return;
-  if(o.sink)return o.sink(second&&second!==text?text+'\n'+second:text);
+  /* implicit se vede numai traducerea; originalul se adaugă deasupra doar la cerere */
+  const shown=second&&second!==text?(autosub_orig()?text+'\n'+second:second):text;
+  if(o.sink)return o.sink(shown);
   out.mode='showing';clear();
-  out.addCue(new VTTCue(Math.max(0,v.currentTime-.5),v.currentTime+Math.max(7,secs+3),second&&second!==text?text+'\n'+second:text))};
+  out.addCue(new VTTCue(Math.max(0,v.currentTime-.5),v.currentTime+Math.max(7,secs+3),shown))};
  let busy=false;const since=Date.now();
  const timer=setInterval(async()=>{
   if(busy||!live())return;
@@ -289,7 +294,7 @@ function mod_autosub(){
   box.replaceChildren(...(rows.length?rows:[P('Niciun model descărcat.')]))};
  panel('💬 Subtitrare automată',
   P('Ascultă postul, află ce limbă se vorbește și scrie ce se spune în acea limbă, fără să traducă. Dedesubt pune traducerea (implicit în română), dacă browserul traduce pe dispozitiv (Chrome sau Edge recent).'),
-  P('Peste tot: când se aude ceva, butonul „💬 CC” scrie ce se spune, în limba vorbită (TV, radio, filme, emisiuni). Nu merge pe televizor, pe iPhone, în playerele încorporate sau la posturile al căror server nu permite preluarea sunetului.'),
+  P('Peste tot: când se aude ceva, butonul „💬 CC” scrie ce se spune și îl traduce (implicit în română), pe TV, radio, filme și emisiuni. Nu merge pe televizor, pe iPhone, în playerele încorporate sau la posturile al căror server nu permite preluarea sunetului.'),
   P('Pentru traducere: pornește un post TV sau un film, apasă „💬 Traducere” și alege la limba vorbită „🎧 Detectare automată (din sunet)”.'),
   why?P('⚠ '+why):el('label',{},'Model preferat ',sel),
   box,msg,
@@ -297,8 +302,8 @@ function mod_autosub(){
  draw()}
 
 /* ---------- subtitrări live peste tot ----------
-   Un singur buton „💬 CC” pentru orice sunet redat de aplicație (TV, radio, filme, emisiuni, muzică): text în limba vorbită,
-   fără traducere. Playerele încorporate (YouTube etc.) nu dau acces la sunet: acolo se cer subtitrările lor. */
+   Un singur buton „💬 CC” pentru orice sunet redat de aplicație (TV, radio, filme, emisiuni, muzică): text ca la YouTube,
+   tradus (implicit în română). Playerele încorporate (YouTube etc.) nu dau acces la sunet: acolo se cer subtitrările lor. */
 (()=>{
  const P_=window.HTMLMediaElement&&HTMLMediaElement.prototype;if(!P_||!document.body)return;
  if(/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent)||document.documentElement.classList.contains('tvmode'))return;
@@ -310,15 +315,24 @@ function mod_autosub(){
  const sd=Object.getOwnPropertyDescriptor(P_,'src');
  if(sd&&sd.set)Object.defineProperty(P_,'src',{configurable:true,enumerable:sd.enumerable,get:sd.get,set(u){if(this._ccUrl&&u!==this._ccUrl){this._ccUrl='';this.removeAttribute('crossorigin')}sd.set.call(this,u)}});
 
- const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#cctext{display:inline-block;background:#000d;color:#fff;font-size:clamp(1.05rem,2.6vw,1.7rem);line-height:1.35;padding:6px 12px;border-radius:8px;white-space:pre-line}#cctext:empty,#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:4px;font-size:.8rem;color:#fff}#ccline,#ccbar select{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
+ const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#cctext{display:block;width:fit-content;max-width:min(100%,32em);margin:0 auto;text-align:left;pointer-events:none;color:#fff;font:400 clamp(1.05rem,2.6vw,1.9rem)/1.5 Roboto,"YouTube Noto",Arial,sans-serif}#cctext span{background:rgba(8,8,8,.75);padding:.06em .25em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}#cctext:empty,#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
  document.head.append(st);
- const fab=el('button',{id:'ccfab',textContent:'💬 CC',title:'Subtitrări live în limba vorbită',hidden:true}),
+ const fab=el('button',{id:'ccfab',textContent:'💬 CC',title:'Subtitrări live, cu traducere',hidden:true}),
   text=el('div',{id:'cctext'}),line=el('span',{id:'ccline',role:'status'}),
   sel=el('select',{'aria-label':'Limba vorbită'},el('option',{value:'',textContent:'🎧 Limbă: automat'}),...'ro en es fr de it pt nl pl hu bg sr el tr ru uk cs sk hr da sv no fi he ar fa hi id vi th zh ja ko am sw'.split(' ').map(c=>el('option',{value:c,textContent:langName(c)}))),
-  box=el('div',{id:'ccbox',hidden:true},text,el('div',{id:'ccbar'},line,sel));
+  tsel=el('select',{'aria-label':'Traducere în'},el('option',{value:'-',textContent:'Fără traducere'}),...[...sel.options].slice(1).map(x=>el('option',{value:x.value,textContent:'Traducere: '+x.textContent}))),
+  orig=el('input',{type:'checkbox',checked:autosub_orig()}),
+  box=el('div',{id:'ccbox',hidden:true},text,el('div',{id:'ccbar'},line,sel,tsel,el('label',{},orig,' și originalul')));
+ const wanted=()=>{let v='';try{v=store.get('ubq_trt','')}catch{}return v||lang||'ro'};
+ tsel.value=wanted();if(tsel.selectedIndex<0)tsel.value='ro';
  fab.setAttribute('aria-pressed','false');document.body.append(box,fab);
  const say=t=>{line.textContent=t};
- const show=t=>{text.textContent=t;clearTimeout(hideT);hideT=setTimeout(()=>{text.textContent=''},12000)};
+ let dimT=0;
+ const show=t=>{text.replaceChildren(el('span',{textContent:t}));clearTimeout(hideT);hideT=setTimeout(()=>{text.textContent=''},12000);
+  if(!dimT)dimT=setTimeout(()=>{if(!line.querySelector('button')&&!/Nu pot|nu există/.test(line.textContent))box.classList.add('quiet')},6000)};
+ /* subtitrările stau peste imagine, în partea de jos a videoului */
+ const place=m=>{const r=m&&m.tagName==='VIDEO'?m.getBoundingClientRect():null,ok=r&&r.width>240&&r.bottom>120&&r.top<innerHeight;
+  box.style.left=ok?r.left+r.width/2+'px':'';box.style.width=ok?r.width*.94+'px':'';box.style.bottom=ok?Math.max(8,innerHeight-r.bottom+r.height*.04)+'px':''};
  const end=()=>{const s=ses;if(!s)return;ses=null;s.off.forEach(f=>{try{f()}catch{}})};
  const off=()=>{on=false;end();box.hidden=true;text.textContent='';line.textContent='';fab.setAttribute('aria-pressed','false')};
  const audible=m=>!m.paused&&!m.ended&&!m.muted&&m.volume>0;
@@ -331,19 +345,20 @@ function mod_autosub(){
   if((m.currentSrc||m.src)!==u)return false;
   m._ccUrl=u;m.crossOrigin='anonymous';m.src=u;await m.play().catch(()=>{});return true};
  const begin=async m=>{
-  end();const s=ses={off:[],m,key:''},live=()=>ses===s&&on;text.textContent='';box.hidden=false;say('Pornesc subtitrările…');
+  end();const s=ses={off:[],m,key:''},live=()=>ses===s&&on;text.textContent='';clearTimeout(dimT);dimT=0;box.classList.remove('quiet');box.hidden=false;say('Pornesc subtitrările…');
   trStop();
   const why=autosub_why();if(why){say(why+' Poți încerca „Live Caption” din Chrome sau Android.');return}
   const ok=await readable(m).catch(()=>false);if(!live())return;
   s.key=m.currentSrc;
   if(!ok){say('Serverul acestui post nu lasă browserul să-i preia sunetul. Poți încerca „Live Caption” din Chrome sau Android.');return}
-  autosub_run({video:m,forced,hint:'',target:'-',live,off:s.off,host:line,sink:show,stop:()=>{s.off.splice(0).forEach(f=>{try{f()}catch{}})}})};
+  autosub_run({video:m,forced,hint:'',target:tsel.value,live,off:s.off,host:line,sink:show,stop:()=>{s.off.splice(0).forEach(f=>{try{f()}catch{}})}})};
  const tick=()=>{
   const cine=$('cine'),m=current(),f=m?null:frameNow();
   fab.hidden=!(on||m||f);fab.classList.toggle('incine',!!cine&&!cine.hidden);
   const fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
   if(fab.parentNode!==home)home.append(box,fab);
   if(!on)return;
+  place(m);
   if(m){
    const key=m.currentSrc;
    if(ses&&ses.m===m&&(ses.key===key||!ses.key))return;
@@ -351,11 +366,14 @@ function mod_autosub(){
    if(waitKey!==key){waitKey=key;waitAt=Date.now();text.textContent='';return}
    if(Date.now()-waitAt>=900)begin(m);return}
   if(f){end();box.hidden=false;text.textContent='';
-   if(/youtube(-nocookie)?\.com\/embed\//.test(f.src)){if(!/cc_load_policy=1/.test(f.src))f.src+=(f.src.includes('?')?'&':'?')+'cc_load_policy=1';say('Player YouTube: am cerut subtitrările lui; dacă nu apar, apasă „CC” în player (nu toate emisiunile au).')}
+   if(/youtube(-nocookie)?\.com\/embed\//.test(f.src)){if(!/cc_load_policy=1/.test(f.src)){const to=tsel.value==='-'?'':'&cc_lang_pref='+tsel.value+'&hl='+tsel.value;f.src+=(f.src.includes('?')?'&':'?')+'cc_load_policy=1'+to}say('Player YouTube: am cerut subtitrările lui; dacă nu apar, apasă „CC” în player (nu toate emisiunile au).')}
    else say('Player încorporat: aplicația nu are acces la sunet. Folosește subtitrările playerului sau „Live Caption”.')}};
  fab.onclick=()=>{if(on)return off();on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey='';
   autosub_ac().resume().catch(()=>{});const m=current();if(m)begin(m);else{say('Pornește un post sau un film.');tick()}};
  sel.onchange=()=>{forced=sel.value;const m=current();if(on&&m)begin(m)};
+ const again=()=>{const m=current();if(on&&m)begin(m)};
+ tsel.onchange=()=>{store.set('ubq_trt',tsel.value);again()};
+ orig.onchange=()=>{try{localStorage.setItem('ubq_cc_orig',orig.checked?'1':'')}catch{}again()};
  window.ccOff=off;
  setInterval(tick,700);
 })();

@@ -284,6 +284,7 @@ header{grid-template-columns:minmax(0,1fr)}header>.tools{grid-column:1/-1}#cine 
 @media(min-width:600px) and (max-width:1099px){.acc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1100px){.acc{grid-template-columns:repeat(2,minmax(0,1fr)) var(--side);column-gap:10px}.acc>*{grid-column:1/3}.acc>.sec[data-g]:not([open]){grid-column:auto}.acc>#sec-map{grid-column:3}}
 .sec[data-g]:not([open]){position:relative}.sec[data-g]:not([open])>summary{height:100%;box-sizing:border-box;min-height:60px;padding:10px 8px;gap:8px}.sec[data-g]:not([open])>summary .ic{width:34px;height:34px;border-radius:10px;font-size:1.15rem}.sec[data-g]:not([open])>summary .st b{font-size:.95rem;line-height:1.2}.sec[data-g]:not([open])>summary .st small,.sec[data-g]:not([open])>summary .chev{display:none}.sec[data-g]:not([open])>summary .badge{position:absolute;top:2px;right:4px;font-size:.65rem;padding:0 6px}}
+video::cue{background:rgba(8,8,8,.75);color:#fff;font-family:Roboto,"YouTube Noto",Arial,sans-serif}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -978,7 +979,7 @@ async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;window.ccOff
  const codes=[...new Set([guess,...'ar bg cs da de el en es fa fi fr he hi hr hu id it ja ko nl no pl pt ro ru sk sr sv th tr uk vi zh'.split(' ')].filter(Boolean))];
  sel.replaceChildren(el('option',{value:'',textContent:guess?'Vorbită: '+langName(guess):'Alege limba vorbită…'}),...(auto?[el('option',{value:'auto',textContent:'🎧 Detectare automată (din sunet)'})]:[]),...codes.map(c=>el('option',{value:c,textContent:langName(c)})));sel.value=picked&&(codes.includes(picked)||picked==='auto'&&auto)?picked:'';sel.hidden=false;
  sel.onchange=()=>{const x=sel.value,m=store.get(TRK,{});if(x)m[e.urls[0]]=x;else delete m[e.urls[0]];const k=Object.keys(m);if(k.length>200)delete m[k[0]];store.set(TRK,m);trStop();sel.value=x;trStart()};
- /* a doua linie: traducerea, implicit în limba utilizatorului (româna) */
+ /* traducerea, implicit în limba utilizatorului (româna) */
  const tsel=$('trt'),want=store.get(TTK,'')||to;
  tsel.replaceChildren(el('option',{value:'-',textContent:'Fără traducere'}),...[...new Set([to,...codes])].map(c=>el('option',{value:c,textContent:'Traducere: '+langName(c)})));tsel.value=want;if(tsel.selectedIndex<0)tsel.value=to;tsel.hidden=false;
  tsel.onchange=()=>{store.set(TTK,tsel.value);trStop();trStart()};
@@ -988,7 +989,7 @@ async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;window.ccOff
  if(!subsTrack&&auto&&(picked==='auto'||!from||!SR?.available))return listen(picked&&picked!=='auto'?picked:'');
  if(!from)return fail('Nu știu sigur ce limbă se vorbește aici. Alege limba vorbită din listă; o țin minte pentru acest post.');
  let tr=null,noTr='';
- /* prima linie rămâne mereu în limba vorbită; traducerea se adaugă dedesubt */
+ /* se vede traducerea; originalul numai la cerere (bifa „și originalul”) */
  const target=tsel.value==='-'?from:tsel.value;
  if(from!==target){if(!window.Translator)noTr=' Traducerea nu există în acest browser.';
   else{say('Pregătesc traducerea (prima dată se descarcă un model)…');
@@ -996,9 +997,9 @@ async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;window.ccOff
    if(!live())return tr?.destroy?.();if(tr)s.off.push(()=>tr.destroy?.())}}
  const out=v._tr??=v.addTextTrack('subtitles','Traducere',target);out.mode='showing';
  const clear=()=>{while(out.cues?.length)out.removeCue(out.cues[0])};s.off.push(()=>{clear();out.mode='disabled'});
- let n=0;const show_=async text=>{const k=++n;try{const x=tr?await tr.translate(text).catch(()=>''):'';if(!live()||k!==n)return;out.mode='showing';clear();out.addCue(new VTTCue(Math.max(0,v.currentTime-.5),v.currentTime+6,x&&x!==text?text+'\n'+x:text))}catch{}};
+ let n=0;const show_=async text=>{const k=++n;try{const x=tr?await tr.translate(text).catch(()=>''):'';if(!live()||k!==n)return;out.mode='showing';clear();out.addCue(new VTTCue(Math.max(0,v.currentTime-.5),v.currentTime+6,x&&x!==text?(autosub_orig()?text+'\n'+x:x):text))}catch{}};
  if(subsTrack){const prev=subsTrack.mode;subsTrack.mode='hidden';const on=()=>{const x=[...subsTrack.activeCues||[]].map(c=>c.text.replace(/<[^>]*>/g,'')).join(' ').trim();if(x)show_(x)};
-  subsTrack.addEventListener('cuechange',on);s.off.push(()=>{subsTrack.removeEventListener('cuechange',on);subsTrack.mode=prev});on();return say(tr?`Afișez subtitrările în ${langName(from)}, cu traducerea în ${langName(target)} dedesubt.`:`Afișez subtitrările în ${langName(from)}.${noTr}`)}
+  subsTrack.addEventListener('cuechange',on);s.off.push(()=>{subsTrack.removeEventListener('cuechange',on);subsTrack.mode=prev});on();return say(tr?`Traduc subtitrările (${langName(from)} → ${langName(target)}).`:`Afișez subtitrările în ${langName(from)}.${noTr}`)}
  if(!SR?.available||!cap)return fail('Postul nu are subtitrări, iar recunoașterea vocală pe dispozitiv nu există în acest browser. Merge în Chrome sau Edge recent, pe calculator.');
  const opt={langs:[from==='ro'?'ro-RO':from],processLocally:true};
  try{let a=await SR.available(opt);if(a!=='available'){say('Se descarcă modelul de recunoaștere vocală…');if(a==='unavailable'||!await SR.install(opt))return auto?listen(from):fail(`Recunoașterea vocală pe dispozitiv nu știe limba „${langName(from)}”.`)}}catch{return auto&&live()?listen(from):fail('Recunoașterea vocală nu a putut porni.')}
@@ -1011,7 +1012,7 @@ async function trStart(){const v=vid(),e=vlist[vi];if(!v||!e)return;window.ccOff
  rec.onend=()=>{if(!live())return;if(errs>3)return fail('Recunoașterea vocală s-a oprit.');try{rec.start(track)}catch{fail('Recunoașterea vocală s-a oprit.')}};
  s.off.push(()=>{rec.onend=null;rec.abort()});
  try{rec.start(track)}catch{return fail('Recunoașterea vocală nu a putut porni.')}
- say(tr?`Transcriu în ${langName(from)} și traduc dedesubt în ${langName(target)}. Textul automat poate greși.`:`Transcriu în ${langName(from)}, fără traducere. Transcrierea automată poate greși.${noTr}`)}
+ say(tr?`Ascult și traduc (${langName(from)} → ${langName(target)}). Textul automat poate greși.`:`Transcriu în ${langName(from)}, fără traducere. Transcrierea automată poate greși.${noTr}`)}
 $('ropg').ontoggle=()=>{if($('ropl').firstChild)return;const P_=[["1TV","MD","https://1tv.md/"],["Acasa TV","MD","https://acasatv.md/"],["Albasat TV","MD","https://albasat.md/"],["ATV","MD","https://atv.md/"],["AVA TV","MD","https://ava.md/"],["Axial TV","MD","https://axialtv.md/"],["Canal Regional","MD","https://canalregionaltv.md/"],["Elita TV","MD","http://voceata.md/elitatv/"],["GRT","MD","http://grt.md/"],["Jurnal TV","MD","http://www.jurnaltv.md/"],["Media TV","MD","https://mediatv.md/"],["Mega TV","MD","https://megatv.md/"],["N4","MD","https://n4.md/"],["ONE TV","MD","https://info1.md/"],["Orizont TV","MD","https://orizont.tv/"],["Prima TV Moldova","MD","https://www.primatv.ro/"],["Primul in Moldova","MD","https://primul.online/"],["Star TV","MD","https://tvstar.md/"],["Studio-L","MD","https://www.studio-l.online/"],["TV-Nord","MD","https://tvn.md/"],["TV6","MD","https://tv6.live/"],["TV8","MD","https://tv8.md/live"],["TV9","MD","https://www.tv9.md/"],["Zona M","MD","https://www.zonam.md/"],["Atlas TV","RO","https://vranceaatlastv.ro"],["Cinethronix","RO","https://www.cinethronix.ro/"],["Dobrogea TV","RO","https://www.dobrogea.tv/"],["Erdely TV","RO","http://www.erdely.tv"],["Exclusiv TV","RO","https://www.exclusivtv.ro/"],["Focus TV","RO","https://focustv.ro/"],["Hello Taste","RO","https://hellotaste.ro/"],["Info TV Romania","RO","https://www.infotvromania.ro/"],["LooLoo Kids TV","RO","https://tv.loolookids.com/"],["Maria TV","RO","https://www.radiomaria.ro/"],["Medika TV","RO","https://www.medikatv.ro/"],["MeteoTV.TV","RO","https://meteotv.tv/"],["Moinesti TV","RO","https://moinestifm.ro"],["TeleM Iasi","RO","https://telem.ro/"],["Tezaur TV","RO","http://www.tezaurtv.ro/"],["VP TV","RO","https://vptv.ro/"],["VTV","RO","https://vtv.ro/"]];$('ropl').replaceChildren(...['RO','MD'].flatMap(cc=>[el('h3',{textContent:cName(cc)}),el('ul',{},...P_.filter(x=>x[1]===cc).map(([n,,u])=>el('li',{},el('a',{href:u,target:'_blank',rel:'noopener noreferrer',textContent:n+' ↗'}))))]))};
 $('trb').onclick=()=>trn?trStop():trStart();
 /* lista pentru ⏮ ⏭ când s-a deschis un singur element: posturile țării sau camerele cele mai apropiate */

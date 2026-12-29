@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w/aFYwnxu6fcp1MDBaFJNOP0e08q792JybfPonALmjQ=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="108"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K/PfAjp+GVOELYDQB+6wk19VJVbAbeQyxCa9aoZ5Urw=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="109"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -3779,6 +3779,15 @@ body.calm .grp {
     padding: 0 6px;
   }
 }
+video::cue {
+  background: rgba(8, 8, 8, .75);
+  color: #fff;
+  font-family:
+    Roboto,
+    "YouTube Noto",
+    Arial,
+    sans-serif;
+}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -6621,7 +6630,7 @@ function trStart() {
         if (!live2() || k !== n) return;
         out.mode = "showing";
         clear();
-        out.addCue(new VTTCue(Math.max(0, v.currentTime - 0.5), v.currentTime + 6, x && x !== text ? text + "\n" + x : text));
+        out.addCue(new VTTCue(Math.max(0, v.currentTime - 0.5), v.currentTime + 6, x && x !== text ? autosub_orig() ? text + "\n" + x : x : text));
       } catch (e2) {
       }
     });
@@ -6638,7 +6647,7 @@ function trStart() {
         subsTrack.mode = prev;
       });
       on();
-      return say(tr ? "Afișez subtitrările în ".concat(langName(from), ", cu traducerea în ").concat(langName(target), " dedesubt.") : "Afișez subtitrările în ".concat(langName(from), ".").concat(noTr));
+      return say(tr ? "Traduc subtitrările (".concat(langName(from), " → ").concat(langName(target), ").") : "Afișez subtitrările în ".concat(langName(from), ".").concat(noTr));
     }
     if (!(SR == null ? void 0 : SR.available) || !cap) return fail("Postul nu are subtitrări, iar recunoașterea vocală pe dispozitiv nu există în acest browser. Merge în Chrome sau Edge recent, pe calculator.");
     const opt = { langs: [from === "ro" ? "ro-RO" : from], processLocally: true };
@@ -6693,7 +6702,7 @@ function trStart() {
     } catch (e2) {
       return fail("Recunoașterea vocală nu a putut porni.");
     }
-    say(tr ? "Transcriu în ".concat(langName(from), " și traduc dedesubt în ").concat(langName(target), ". Textul automat poate greși.") : "Transcriu în ".concat(langName(from), ", fără traducere. Transcrierea automată poate greși.").concat(noTr));
+    say(tr ? "Ascult și traduc (".concat(langName(from), " → ").concat(langName(target), "). Textul automat poate greși.") : "Transcriu în ".concat(langName(from), ", fără traducere. Transcrierea automată poate greși.").concat(noTr));
   });
 }
 $("ropg").ontoggle = () => {
@@ -17099,6 +17108,13 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     t = out.join(" ");
     return t.length > 220 ? "…" + t.slice(-200).replace(/^\S*\s/, "") : t;
   }
+  const autosub_orig2 = () => {
+    try {
+      return localStorage.getItem("ubq_cc_orig") === "1";
+    } catch (e) {
+      return false;
+    }
+  };
   function autosub_why2() {
     if (/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent) || document.documentElement.classList.contains("tvmode")) return "Detectarea limbii din sunet nu merge pe televizor (nu are destulă putere pentru model).";
     const p = window.HTMLMediaElement && HTMLMediaElement.prototype;
@@ -17324,7 +17340,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       });
       const dst = target === "-" ? "" : target, dec2 = forced ? null : autosub_decider(hint);
       let lang2 = forced || "", other = "", warn = "", slow = 0, errs = 0, asked = "";
-      const status = () => say((lang2 ? (forced ? "Limba aleasă: " : "Limba detectată: ") + langName(lang2) + ". " + (dst ? dst === lang2 ? "Pentru o a doua linie alege altă limbă la traducere. " : "Dedesubt: traducerea în " + langName(dst) + ". " : "") + "Textul automat poate greși." : "Ascult ca să aflu limba…") + (other ? " Aud și " + langName(other) + "; aștept confirmarea înainte să schimb limba." : "") + (warn ? " " + warn : "") + (slow >= 4 ? " Dispozitivul ține greu pasul: subtitrarea vine cu întârziere." : ""));
+      const status = () => say((lang2 ? (forced ? "Limba aleasă: " : "Limba detectată: ") + langName(lang2) + ". " + (dst ? dst === lang2 ? "" : "Traducere în " + langName(dst) + ". " : "") + "Textul automat poate greși." : "Ascult ca să aflu limba…") + (other ? " Aud și " + langName(other) + "; aștept confirmarea înainte să schimb limba." : "") + (warn ? " " + warn : "") + (slow >= 4 ? " Dispozitivul ține greu pasul: subtitrarea vine cu întârziere." : ""));
       const trs = {};
       off.push(() => Object.values(trs).forEach((s) => s.t && s.t.destroy && s.t.destroy()));
       const translator = (src) => {
@@ -17423,10 +17439,11 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         if (!text) return;
         const second = tr ? yield tr.translate(text).catch(() => "") : "";
         if (!live2()) return;
-        if (o.sink) return o.sink(second && second !== text ? text + "\n" + second : text);
+        const shown2 = second && second !== text ? autosub_orig2() ? text + "\n" + second : second : text;
+        if (o.sink) return o.sink(shown2);
         out.mode = "showing";
         clear();
-        out.addCue(new VTTCue(Math.max(0, v.currentTime - 0.5), v.currentTime + Math.max(7, secs2 + 3), second && second !== text ? text + "\n" + second : text));
+        out.addCue(new VTTCue(Math.max(0, v.currentTime - 0.5), v.currentTime + Math.max(7, secs2 + 3), shown2));
       });
       let busy = false;
       const since = Date.now();
@@ -17486,7 +17503,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     panel2(
       "💬 Subtitrare automată",
       P("Ascultă postul, află ce limbă se vorbește și scrie ce se spune în acea limbă, fără să traducă. Dedesubt pune traducerea (implicit în română), dacă browserul traduce pe dispozitiv (Chrome sau Edge recent)."),
-      P("Peste tot: când se aude ceva, butonul „💬 CC” scrie ce se spune, în limba vorbită (TV, radio, filme, emisiuni). Nu merge pe televizor, pe iPhone, în playerele încorporate sau la posturile al căror server nu permite preluarea sunetului."),
+      P("Peste tot: când se aude ceva, butonul „💬 CC” scrie ce se spune și îl traduce (implicit în română), pe TV, radio, filme și emisiuni. Nu merge pe televizor, pe iPhone, în playerele încorporate sau la posturile al căror server nu permite preluarea sunetului."),
       P("Pentru traducere: pornește un post TV sau un film, apasă „💬 Traducere” și alege la limba vorbită „🎧 Detectare automată (din sunet)”."),
       why2 ? P("⚠ " + why2) : el("label", {}, "Model preferat ", sel2),
       box,
@@ -17528,20 +17545,40 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       sd.set.call(this, u);
     } });
     const st = el("style");
-    st.textContent = "#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#cctext{display:inline-block;background:#000d;color:#fff;font-size:clamp(1.05rem,2.6vw,1.7rem);line-height:1.35;padding:6px 12px;border-radius:8px;white-space:pre-line}#cctext:empty,#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:4px;font-size:.8rem;color:#fff}#ccline,#ccbar select{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}";
+    st.textContent = '#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#cctext{display:block;width:fit-content;max-width:min(100%,32em);margin:0 auto;text-align:left;pointer-events:none;color:#fff;font:400 clamp(1.05rem,2.6vw,1.9rem)/1.5 Roboto,"YouTube Noto",Arial,sans-serif}#cctext span{background:rgba(8,8,8,.75);padding:.06em .25em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}#cctext:empty,#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
     document.head.append(st);
-    const fab = el("button", { id: "ccfab", textContent: "💬 CC", title: "Subtitrări live în limba vorbită", hidden: true }), text = el("div", { id: "cctext" }), line = el("span", { id: "ccline", role: "status" }), sel2 = el("select", { "aria-label": "Limba vorbită" }, el("option", { value: "", textContent: "🎧 Limbă: automat" }), ..."ro en es fr de it pt nl pl hu bg sr el tr ru uk cs sk hr da sv no fi he ar fa hi id vi th zh ja ko am sw".split(" ").map((c) => el("option", { value: c, textContent: langName(c) }))), box = el("div", { id: "ccbox", hidden: true }, text, el("div", { id: "ccbar" }, line, sel2));
+    const fab = el("button", { id: "ccfab", textContent: "💬 CC", title: "Subtitrări live, cu traducere", hidden: true }), text = el("div", { id: "cctext" }), line = el("span", { id: "ccline", role: "status" }), sel2 = el("select", { "aria-label": "Limba vorbită" }, el("option", { value: "", textContent: "🎧 Limbă: automat" }), ..."ro en es fr de it pt nl pl hu bg sr el tr ru uk cs sk hr da sv no fi he ar fa hi id vi th zh ja ko am sw".split(" ").map((c) => el("option", { value: c, textContent: langName(c) }))), tsel = el("select", { "aria-label": "Traducere în" }, el("option", { value: "-", textContent: "Fără traducere" }), ...[...sel2.options].slice(1).map((x) => el("option", { value: x.value, textContent: "Traducere: " + x.textContent }))), orig = el("input", { type: "checkbox", checked: autosub_orig2() }), box = el("div", { id: "ccbox", hidden: true }, text, el("div", { id: "ccbar" }, line, sel2, tsel, el("label", {}, orig, " și originalul")));
+    const wanted = () => {
+      let v = "";
+      try {
+        v = store.get("ubq_trt", "");
+      } catch (e) {
+      }
+      return v || lang || "ro";
+    };
+    tsel.value = wanted();
+    if (tsel.selectedIndex < 0) tsel.value = "ro";
     fab.setAttribute("aria-pressed", "false");
     document.body.append(box, fab);
     const say = (t) => {
       line.textContent = t;
     };
+    let dimT = 0;
     const show2 = (t) => {
-      text.textContent = t;
+      text.replaceChildren(el("span", { textContent: t }));
       clearTimeout(hideT);
       hideT = setTimeout(() => {
         text.textContent = "";
       }, 12e3);
+      if (!dimT) dimT = setTimeout(() => {
+        if (!line.querySelector("button") && !/Nu pot|nu există/.test(line.textContent)) box.classList.add("quiet");
+      }, 6e3);
+    };
+    const place = (m) => {
+      const r = m && m.tagName === "VIDEO" ? m.getBoundingClientRect() : null, ok = r && r.width > 240 && r.bottom > 120 && r.top < innerHeight;
+      box.style.left = ok ? r.left + r.width / 2 + "px" : "";
+      box.style.width = ok ? r.width * 0.94 + "px" : "";
+      box.style.bottom = ok ? Math.max(8, innerHeight - r.bottom + r.height * 0.04) + "px" : "";
     };
     const end = () => {
       const s = ses;
@@ -17594,6 +17631,9 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       end();
       const s = ses = { off: [], m, key: "" }, live2 = () => ses === s && on;
       text.textContent = "";
+      clearTimeout(dimT);
+      dimT = 0;
+      box.classList.remove("quiet");
       box.hidden = false;
       say("Pornesc subtitrările…");
       trStop();
@@ -17609,7 +17649,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         say("Serverul acestui post nu lasă browserul să-i preia sunetul. Poți încerca „Live Caption” din Chrome sau Android.");
         return;
       }
-      autosub_run2({ video: m, forced, hint: "", target: "-", live: live2, off: s.off, host: line, sink: show2, stop: () => {
+      autosub_run2({ video: m, forced, hint: "", target: tsel.value, live: live2, off: s.off, host: line, sink: show2, stop: () => {
         s.off.splice(0).forEach((f) => {
           try {
             f();
@@ -17625,6 +17665,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       const fs2 = document.fullscreenElement, home = fs2 && fs2 !== document.documentElement && !/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs2.tagName) ? fs2 : document.body;
       if (fab.parentNode !== home) home.append(box, fab);
       if (!on) return;
+      place(m);
       if (m) {
         const key2 = m.currentSrc;
         if (ses && ses.m === m && (ses.key === key2 || !ses.key)) return;
@@ -17642,7 +17683,10 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         box.hidden = false;
         text.textContent = "";
         if (/youtube(-nocookie)?\.com\/embed\//.test(f.src)) {
-          if (!/cc_load_policy=1/.test(f.src)) f.src += (f.src.includes("?") ? "&" : "?") + "cc_load_policy=1";
+          if (!/cc_load_policy=1/.test(f.src)) {
+            const to = tsel.value === "-" ? "" : "&cc_lang_pref=" + tsel.value + "&hl=" + tsel.value;
+            f.src += (f.src.includes("?") ? "&" : "?") + "cc_load_policy=1" + to;
+          }
           say("Player YouTube: am cerut subtitrările lui; dacă nu apar, apasă „CC” în player (nu toate emisiunile au).");
         } else say("Player încorporat: aplicația nu are acces la sunet. Folosește subtitrările playerului sau „Live Caption”.");
       }
@@ -17666,6 +17710,21 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       forced = sel2.value;
       const m = current();
       if (on && m) begin(m);
+    };
+    const again = () => {
+      const m = current();
+      if (on && m) begin(m);
+    };
+    tsel.onchange = () => {
+      store.set("ubq_trt", tsel.value);
+      again();
+    };
+    orig.onchange = () => {
+      try {
+        localStorage.setItem("ubq_cc_orig", orig.checked ? "1" : "");
+      } catch (e) {
+      }
+      again();
     };
     window.ccOff = off;
     setInterval(tick, 700);
