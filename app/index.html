@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BqLnQmbAbhqSSqBDYYd0BnbG31pQmVJ3m94655oLj+E=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="111"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L7sSviAWgT5LTPsWcusLWvzrCARkTHhCIhQwlsUtJE0=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="112"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -3675,6 +3675,26 @@ body.simple .grp,
 body.calm .grp {
   display: none;
 }
+body.putin:not(.tvmode):not(.simple):not(.kids) .acc > .sec:not([open]):not(#sec-media):not(#sec-places):not(#sec-map),
+body.putin:not(.tvmode) .acc .grp {
+  display: none;
+}
+#maimulte {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  font-weight: 700;
+}
+.tvmode #maimulte,
+.simple #maimulte,
+.kids #maimulte {
+  display: none;
+}
+.prov {
+  font-size: .75rem;
+  opacity: .7;
+}
 .sec[data-g] {
   --g:#8b8d98;
   --gb:rgba(139,141,152,.2);
@@ -5039,14 +5059,27 @@ function tvList(box, l, btn, q) {
   } })] : [], ...keys.map(group2));
   box.scrollTop = 0;
 }
+let toateTV = false;
 function list() {
   const q = norm($("mq").value), g = $("tc").value;
-  const l = rows.filter((r) => {
+  let l = rows.filter((r) => {
     var _a;
     return (!q || ((_a = r.k) != null ? _a : r.k = norm(r.name + "\n" + land(r.cc) + "\n" + (r.lang || ""))).includes(q)) && (!g || r.cats.includes(g));
   });
+  let doarPag = 0;
+  if (mode === "tv" && !q) {
+    const ok = l.filter((r) => !r.row || tvOk(r.row));
+    if (ok.length && ok.length < l.length) {
+      doarPag = l.length - ok.length;
+      if (!toateTV) l = ok;
+    }
+  }
   shownRows = l;
   $("ms").textContent = cityF && !l.length ? "Niciun post local cu flux public găsit pentru acest oraș." : l.length ? "".concat(l.length, " ").concat(mode === "radio" ? "posturi (📍 = în raza de 80 km)" : "canale TV") : "Niciun post găsit.";
+  if (doarPag) $("ms").append(el("button", { textContent: toateTV ? "Arată numai cele care se redau" : "+ ".concat(doarPag, " doar pe pagina oficială"), onclick: () => {
+    toateTV = !toateTV;
+    list();
+  } }));
   const box = $("list"), tvm = mode === "tv", btn = (r) => {
     const b = el("button", { textContent: [(tvm && r.row && !tvOk(r.row) ? "🌐 " : "") + r.name, land(r.cc), r.lang].filter(Boolean).join(" · "), onclick: () => r.play() });
     epgCards([[b, r]], !tvm);
@@ -5581,6 +5614,22 @@ function npStart(url) {
     }
   });
 }
+function prov(u, of) {
+  try {
+    return "flux: ".concat(new URL(u, location.href).hostname.replace(/^www\./, ""), " · ").concat(of ? "oficial verificat" : "din listă comunitară");
+  } catch (e) {
+    return "";
+  }
+}
+function provRadio(s) {
+  let e = $("rsrc");
+  if (!e) {
+    e = el("span", { id: "rsrc", className: "prov" });
+    $("rnw").append(e);
+  }
+  const h = CAT.radio.find((a) => a[1] === s.url_resolved);
+  e.textContent = prov(s.url_resolved, h && String(h[5]).includes("oficial ✔"));
+}
 function playRadio(k) {
   if (!radios.length) return;
   setTimeout(() => {
@@ -5602,6 +5651,7 @@ function playRadio(k) {
   $("radio").hidden = false;
   $("rf").textContent = rfav.some((x) => x.url_resolved === s.url_resolved) ? "★" : "☆";
   $("rn").textContent = rtl = radioTitle(s);
+  provRadio(s);
   au.volume = $("rvol").value;
   $("rext").onclick = () => extOpen(s.url_resolved, s.name, "audio");
   $("rh").onclick = () => {
@@ -25423,8 +25473,8 @@ const { mod_romania } = ((__S) => {
     });
   }
   const romania_CUR = { EUR: "euro", USD: "dolar american", GBP: "liră sterlină", CHF: "franc elvețian", MDL: "leu moldovenesc", HUF: "forint", BGN: "leva", PLN: "zlot", CZK: "coroană cehească", RSD: "dinar sârbesc", TRY: "liră turcească", UAH: "grivnă", XAU: "aur", RUB: "rublă", JPY: "yen", CNY: "yuan", CAD: "dolar canadian", AUD: "dolar australian", NZD: "dolar neozeelandez", SEK: "coroană suedeză", NOK: "coroană norvegiană", DKK: "coroană daneză", ISK: "coroană islandeză", AED: "dirham (EAU)", BRL: "real brazilian", EGP: "liră egipteană", HKD: "dolar din Hong Kong", IDR: "rupie indoneziană", ILS: "shekel", INR: "rupie indiană", KRW: "won", MXN: "peso mexican", MYR: "ringgit", PHP: "peso filipinez", SGD: "dolar singaporez", THB: "baht", ZAR: "rand", XDR: "drept special de tragere (FMI)", RON: "leu românesc" };
-  function romania_rates(prov, src, href) {
-    const url = (extra) => "https://api.frankfurter.dev/v2/rates?providers=" + prov + "&base=RON" + extra;
+  function romania_rates(prov2, src, href) {
+    const url = (extra) => "https://api.frankfurter.dev/v2/rates?providers=" + prov2 + "&base=RON" + extra;
     return (_0) => __async(null, [_0], function* ({ q }) {
       const rows2 = yield hub_json(url("")), lei = {}, date = rows2.reduce((a, r) => r.date > a ? r.date : a, "");
       for (const r of rows2) if (r.quote !== "RON" && r.rate) lei[r.quote] = 1 / r.rate;
@@ -37495,6 +37545,20 @@ function booted_(failed) {
   if (b == null ? void 0 : b.isConnected) b.click();
   if ($("q").value.trim().length > 1) search();
 }
+function maiMulte() {
+  const b = el("button", { id: "maimulte" }), set = (on) => {
+    document.body.classList.toggle("putin", on);
+    b.textContent = on ? "➕ Mai multe secțiuni" : "➖ Numai esențialul";
+    b.setAttribute("aria-expanded", String(!on));
+  };
+  b.onclick = () => {
+    const on = !document.body.classList.contains("putin");
+    set(on);
+    store.set("ubq_toate", !on);
+  };
+  document.querySelector("main.acc").after(b);
+  set(!store.get("ubq_toate", false));
+}
 function boot() {
   return __async(this, null, function* () {
     $("stat").textContent = "Se deschide catalogul…";
@@ -37568,11 +37632,12 @@ function boot() {
     });
     modWire();
     accordion();
-    $("stat").textContent += " · ".concat(CAT.radio.length, " radiouri · ").concat(CAT.tv.length, " canale TV · catalog din ").concat([catDates.cams, catDates.tv, catDates.radio].sort()[0]);
+    $("stat").textContent += " · ".concat(CAT.radio.length, " radiouri · ").concat(CAT.tv.filter(tvOk).length, " canale TV de redat (din ").concat(CAT.tv.length, ") · catalog din ").concat([catDates.cams, catDates.tv, catDates.radio].sort()[0]);
     skyev_boot();
     alarm_boot();
     autoUpdate();
     openLink();
+    maiMulte();
     $("go_tv").onclick = () => window.openCine("tv");
     $("go_radio").onclick = () => {
       if (!radioGata) return window.openCine("radio");
@@ -38542,6 +38607,7 @@ $("sec-city").addEventListener("toggle", () => {
     return "".concat(nm(cc[mode2]), " · ").concat(o && o.pg ? "🌐 " + (k - p + 1) + " din " + (l.length - p) : k + 1 + " din " + p);
   };
   function play2() {
+    var _a, _b, _c;
     const was = mc.on;
     quiet();
     $("cctry").hidden = !ctyModes(mode2);
@@ -38577,7 +38643,7 @@ $("sec-city").addEventListener("toggle", () => {
       draw2(0);
     }
     $("cname").textContent = o.n;
-    $("cwhere").textContent = where(list2(), ix[mode2], o);
+    $("cwhere").textContent = [where(list2(), ix[mode2], o), ((_a = o.urls) == null ? void 0 : _a[0]) && prov(o.urls[0], (_c = (_b = o.row) == null ? void 0 : _b[2]) == null ? void 0 : _c.includes("oficial ✔"))].filter(Boolean).join(" · ");
     $("cst").textContent = "Se încarcă…";
     if (o.pg) {
       for (const b of $("ctabs").children) b.classList.toggle("on", b.dataset.m === mode2);
