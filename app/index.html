@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K/PfAjp+GVOELYDQB+6wk19VJVbAbeQyxCa9aoZ5Urw=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="109"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8e+zuxGi8Btuj2oDz/I8McimgsTBSB8lYPCjukTdjkM=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="110"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -17253,6 +17253,19 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       c.proc.disconnect();
     } };
   }
+  function autosub_mic(stream, ac, push) {
+    const src = ac.createMediaStreamSource(stream), proc = ac.createScriptProcessor(4096, 2, 1), mute = ac.createGain();
+    mute.gain.value = 0;
+    mute.connect(ac.destination);
+    src.connect(proc);
+    proc.connect(mute);
+    proc.onaudioprocess = (ev) => push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+    return { ok: () => stream.getAudioTracks().some((t) => t.readyState === "live"), stop() {
+      proc.onaudioprocess = null;
+      src.disconnect();
+      proc.disconnect();
+    } };
+  }
   function autosub_consent(dev, o, say) {
     return __async(this, null, function* () {
       const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -17304,7 +17317,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         say(t, []);
         o.stop();
       };
-      const why2 = autosub_why2();
+      const why2 = o.stream ? "" : autosub_why2();
       if (why2) return fail(why2);
       const dev = o.device || (yield autosub_device());
       if (!live2()) return;
@@ -17328,10 +17341,11 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       const ch = autosub_chunker(ac.sampleRate);
       let cap;
       try {
-        cap = autosub_capture(v, ac, (pcm) => ch.push(pcm));
+        cap = o.stream ? autosub_mic(o.stream, ac, (pcm) => ch.push(pcm)) : autosub_capture(v, ac, (pcm) => ch.push(pcm));
       } catch (err) {
         console.error(err);
         autosub_idle();
+        if (o.blocked) return o.blocked();
         return fail("Sunetul acestui post nu poate fi preluat de browser (serverul nu permite).");
       }
       off.push(() => {
@@ -17409,9 +17423,9 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         const r = yield eng.call({ type: "probe", pcm: chunk.pcm, rate: ac.sampleRate }, [chunk.pcm.buffer]);
         if (!live2()) return;
         if (forced) {
-          if (r.noSpeech > 0.8) return;
+          if (r.noSpeech > (o.quiet || 0.8)) return;
         } else {
-          const d = dec2.push(r.probs, r.noSpeech);
+          const d = dec2.push(r.probs, o.quiet && r.noSpeech <= o.quiet ? 0 : r.noSpeech);
           other = d.other || "";
           if (d.skip) return;
           if (d.ask) {
@@ -17517,7 +17531,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     if (!P_ || !document.body) return;
     if (/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent) || document.documentElement.classList.contains("tvmode")) return;
     const seen = /* @__PURE__ */ new Set();
-    let last = null, on = false, ses = null, forced = "", hideT = 0, waitKey = "", waitAt = 0;
+    let last = null, on = false, ses = null, forced = "", hideT = 0, waitKey = "", waitAt = 0, ext2 = null;
     const note = (m) => {
       if (m.srcObject || seen.has(m)) return;
       seen.add(m);
@@ -17594,6 +17608,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     const off = () => {
       on = false;
       end();
+      drop();
       box.hidden = true;
       text.textContent = "";
       line.textContent = "";
@@ -17627,6 +17642,88 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       });
       return true;
     });
+    const hintNow = (m) => {
+      let cc = (/^#(?:live=(?:tv|radio|cam)|post=)\/?([A-Z]{2})\//.exec(location.hash) || /^#post=([A-Z]{2})\//.exec(location.hash) || [])[1] || "";
+      if (!cc && m && m.id === "au") try {
+        cc = radios[ri].cc || "";
+      } catch (e) {
+      }
+      if (!cc) return "";
+      try {
+        return new Intl.Locale("und-" + (cc === "UK" ? "GB" : cc)).maximize().language;
+      } catch (e) {
+        return "";
+      }
+    };
+    const drop = () => {
+      if (ext2) {
+        ext2.getTracks().forEach((t) => t.stop());
+        ext2 = null;
+      }
+    };
+    const listen = (tab) => __async(null, null, function* () {
+      autosub_ac().resume().catch(() => {
+      });
+      try {
+        let st2;
+        if (tab) {
+          st2 = yield navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true, selfBrowserSurface: "include" });
+          st2.getVideoTracks().forEach((t) => t.enabled = false);
+          if (!st2.getAudioTracks().length) {
+            st2.getTracks().forEach((t) => t.stop());
+            return say("Nu am primit sunet: bifează „Distribuie și sunetul filei”.");
+          }
+        } else st2 = yield navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+        if (!on) {
+          st2.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        drop();
+        ext2 = st2;
+        st2.getAudioTracks()[0].onended = () => {
+          if (ext2 === st2) {
+            drop();
+            end();
+            say("Ascultarea s-a oprit.");
+          }
+        };
+        waitKey = "";
+        run(current(), keyNow());
+      } catch (e) {
+        say("Nu am primit acces la sunet.");
+        offer("");
+      }
+    });
+    const offer = (why2) => {
+      const md = navigator.mediaDevices, b = [];
+      if (md && md.getDisplayMedia && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) b.push(B("🖥 Ascultă sunetul filei", () => listen(true)));
+      if (md && md.getUserMedia) b.push(B("🎤 Ascultă prin microfon", () => listen(false)));
+      box.classList.remove("quiet");
+      line.replaceChildren((why2 || line.textContent) + " ", ...b, ...b.length ? [el("small", { textContent: " Cu microfonul: dă volumul pe difuzor, fără căști." })] : []);
+    };
+    const keyNow = () => {
+      const m = current(), f = frameNow();
+      return m ? m.currentSrc : f ? f.src : "";
+    };
+    const run = (m, key2) => {
+      end();
+      const s = ses = { off: [], m, key: key2, ext: true }, live2 = () => ses === s && on;
+      text.textContent = "";
+      clearTimeout(dimT);
+      dimT = 0;
+      box.classList.remove("quiet");
+      box.hidden = false;
+      say("Pornesc subtitrările…");
+      trStop();
+      autosub_run2({ video: null, stream: ext2, forced, hint: hintNow(m), target: tsel.value, quiet: 0.95, live: live2, off: s.off, host: line, sink: show2, stop: () => {
+        s.off.splice(0).forEach((f) => {
+          try {
+            f();
+          } catch (e) {
+          }
+        });
+      } });
+    };
     const begin = (m) => __async(null, null, function* () {
       end();
       const s = ses = { off: [], m, key: "" }, live2 = () => ses === s && on;
@@ -17639,17 +17736,17 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       trStop();
       const why2 = autosub_why2();
       if (why2) {
-        say(why2 + " Poți încerca „Live Caption” din Chrome sau Android.");
+        offer(why2);
         return;
       }
       const ok = yield readable2(m).catch(() => false);
       if (!live2()) return;
       s.key = m.currentSrc;
       if (!ok) {
-        say("Serverul acestui post nu lasă browserul să-i preia sunetul. Poți încerca „Live Caption” din Chrome sau Android.");
+        offer("Serverul acestui post nu lasă browserul să-i preia sunetul direct.");
         return;
       }
-      autosub_run2({ video: m, forced, hint: "", target: tsel.value, live: live2, off: s.off, host: line, sink: show2, stop: () => {
+      autosub_run2({ video: m, forced, hint: hintNow(m), target: tsel.value, quiet: 0.95, blocked: () => offer("Sunetul acestui post nu poate fi preluat direct."), live: live2, off: s.off, host: line, sink: show2, stop: () => {
         s.off.splice(0).forEach((f) => {
           try {
             f();
@@ -17666,6 +17763,18 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       if (fab.parentNode !== home) home.append(box, fab);
       if (!on) return;
       place(m);
+      if (ext2) {
+        const key2 = keyNow();
+        if (!key2 || ses && ses.key === key2) return;
+        if (waitKey !== key2) {
+          waitKey = key2;
+          waitAt = Date.now();
+          text.textContent = "";
+          return;
+        }
+        if (Date.now() - waitAt >= 900) run(m, key2);
+        return;
+      }
       if (m) {
         const key2 = m.currentSrc;
         if (ses && ses.m === m && (ses.key === key2 || !ses.key)) return;
@@ -17679,7 +17788,9 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         return;
       }
       if (f) {
+        if (ses && ses.key === f.src) return;
         end();
+        ses = { off: [], m: null, key: f.src };
         box.hidden = false;
         text.textContent = "";
         if (/youtube(-nocookie)?\.com\/embed\//.test(f.src)) {
@@ -17687,8 +17798,9 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
             const to = tsel.value === "-" ? "" : "&cc_lang_pref=" + tsel.value + "&hl=" + tsel.value;
             f.src += (f.src.includes("?") ? "&" : "?") + "cc_load_policy=1" + to;
           }
-          say("Player YouTube: am cerut subtitrările lui; dacă nu apar, apasă „CC” în player (nu toate emisiunile au).");
-        } else say("Player încorporat: aplicația nu are acces la sunet. Folosește subtitrările playerului sau „Live Caption”.");
+          ses.key = f.src;
+          offer("Player YouTube: am cerut subtitrările lui. Dacă nu apar:");
+        } else offer("Player încorporat: aplicația nu are acces direct la sunet.");
       }
     };
     fab.onclick = () => {
@@ -17706,14 +17818,15 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         tick();
       }
     };
-    sel2.onchange = () => {
-      forced = sel2.value;
-      const m = current();
-      if (on && m) begin(m);
-    };
     const again = () => {
       const m = current();
-      if (on && m) begin(m);
+      if (!on) return;
+      if (ext2) run(m, keyNow());
+      else if (m) begin(m);
+    };
+    sel2.onchange = () => {
+      forced = sel2.value;
+      again();
     };
     tsel.onchange = () => {
       store.set("ubq_trt", tsel.value);
