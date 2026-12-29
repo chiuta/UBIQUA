@@ -174,6 +174,6 @@ function cast_open(v,url){
 
 /* panou propriu (opțional) */
 function mod_share(){start();share_css();
- const link=appUrl()+(/^#(tv|cam)=/.test(location.hash)?location.hash:'');
+ const link=appUrl()+(/^#(tv|cam|live|post|fractal)=/.test(location.hash)?location.hash:'');
  panel('📱 Telefon și TV',P('Deschide UBIQUA pe telefon cu un cod QR sau trimite la televizor video-ul care se redă în player.'),
   el('div',{className:'bar'},B('📱 Pe telefon',()=>qr_show(link,'UBIQUA pe telefon')),el('button',{textContent:'📺 Trimite pe TV',className:'share_tv',onclick:()=>cast_open($('pl').querySelector('video'))})))}

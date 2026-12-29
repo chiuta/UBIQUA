@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VkRURgRZCdebjIPzcXjTUxYhJIoJp8K048Ds1mVniA8=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="106"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uBbrCECzmJlS1iAebdabaHhdorx1joimdMj50O5+RB4=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="107"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -5575,7 +5575,9 @@ function npStart(url) {
 function playRadio(k) {
   if (!radios.length) return;
   setTimeout(() => {
-    const x = radios[ri], r = x && CAT.radio.find((a) => a[8] && a[1] === x.url_resolved);
+    const x = radios[ri], h = x && !game && CAT.radio.find((a) => a[1] === x.url_resolved);
+    if (h && $("cine").hidden) setHash(radioHash({ cc: h[2], name: h[0] }));
+    const r = x && CAT.radio.find((a) => a[8] && a[1] === x.url_resolved);
     $("rvid").hidden = !r;
     $("rvid").onclick = () => {
       stopRadio();
@@ -5654,9 +5656,20 @@ const hashOf = (e) => {
 };
 const setHash = (h) => {
   try {
-    history.replaceState(null, "", h || location.pathname + location.search);
+    history.replaceState(history.state, "", h || location.pathname + location.search);
   } catch (e) {
   }
+};
+const liveHash = (o, mode2, c) => {
+  if (!o) return "#live=" + mode2;
+  let m = o.m || mode2, g = o.cc || c, n = o.n;
+  if (m === "fav") m = "tv";
+  if (o.i) {
+    m = "cam";
+    g = o.i.cc || iso(o.i);
+    n = o.i.n;
+  }
+  return "#live=" + m + "/" + encodeURIComponent(g || "") + "/" + encodeURIComponent(n);
 };
 function shareLink(title2, url, say) {
   return __async(this, null, function* () {
@@ -5779,6 +5792,28 @@ function openSec(id, cat2) {
 }
 const radioHash = (s) => "#post=" + (s.cc || "") + "/" + encodeURIComponent(s.name);
 function openPlaceLink() {
+  const fr = location.hash.match(/^#fractal=(\d+)$/);
+  if (fr) return void fx_open(() => null, { tip: +fr[1] });
+  const lv = location.hash.match(/^#live=([a-z]+)(?:\/([^/]*)\/(.+))?$/);
+  if (lv) {
+    if (!CAT || !window.openCineAt) return;
+    if (lv[1] === "radio" && radioGata) {
+      radioGata.then(() => {
+        if (!radioGata) openPlaceLink();
+      });
+      return;
+    }
+    let g = "", n = "";
+    try {
+      g = decodeURIComponent(lv[2] || "");
+      n = decodeURIComponent(lv[3] || "");
+    } catch (e) {
+      return;
+    }
+    if (!["tv", "radio", "cam", "film", "moon", "show", "photo", "fav"].includes(lv[1])) return;
+    if (!n || !window.openCineAt(lv[1], g, n)) window.openCine(lv[1]);
+    return;
+  }
   if (radioGata && /^#(post=|radio=|tara=)/.test(location.hash)) {
     $("stat").textContent = "Se încarcă radiourile…";
     radioGata.then(() => {
@@ -5843,6 +5878,19 @@ const notFound = () => {
   $("stat").textContent = "Linkul nu mai corespunde niciunui post sau camere din catalog.";
 };
 addEventListener("hashchange", openLink);
+document.addEventListener("click", (e) => {
+  const t = e.target && e.target.closest ? e.target : null;
+  if (!t) return;
+  const sm = t.closest("details.sec>summary"), cat2 = t.closest("details.sec .hub-cats button");
+  if (!sm && !cat2) return;
+  const d = (sm || cat2).closest("details.sec"), id = d.id.slice(4);
+  setTimeout(() => {
+    if (!e.isTrusted) return;
+    if (cat2) setHash("#sec=" + id + (cat2.dataset.c ? "/" + cat2.dataset.c : ""));
+    else if (d.open) setHash("#sec=" + id);
+    else if (location.hash.split("/")[0] === "#sec=" + id) setHash("");
+  }, 0);
+}, true);
 function camEntry(i) {
   const cc = i.cc || iso(i);
   return { cam: i, name: i.n, cc, sub: cc ? "" : i.c, kind: i.yt ? "y" : i.k, urls: [i.yt ? "https://www.youtube-nocookie.com/embed/" + i.yt + "?autoplay=1&mute=1" : i.m], page: i.yt ? "https://www.youtube.com/watch?v=" + i.yt : i.url || i.m, pos: [i.la, i.lo] };
@@ -10599,8 +10647,8 @@ function fx_open(audio, o) {
   ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:#000";
   cv.style.cssText = "width:100%;height:100%;display:block";
   const gl = cv.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
-  const N = fx_T.length;
-  let mod = +store.get("ubq_fx_tip", 0) | 0;
+  const N = fx_T.length, adresa = /^#fractal=/.test(location.hash) ? "" : location.hash;
+  let aratat = -1, mod = +(o.tip || store.get("ubq_fx_tip", 0)) | 0;
   if (!(mod >= 0 && mod <= N)) mod = 0;
   const sel2 = el("select", {}, ...["✨ Automat (" + N + " capitole)", ...fx_T.map((x) => x.n)].map((n, i) => el("option", { value: i, textContent: n }))), nume = el("strong"), motiv = el("div");
   motiv.style.cssText = "width:100%;font-style:italic";
@@ -10775,6 +10823,10 @@ function fx_open(audio, o) {
     }
     const i = mod ? mod - 1 : auto, P2 = program(i);
     nume.textContent = mod ? "" : fx_T[i].n;
+    if (aratat !== i) {
+      aratat = i;
+      setHash("#fractal=" + (i + 1));
+    }
     if (!P2) {
       if (!mod) auto = (auto + 1) % N;
       return;
@@ -10826,6 +10878,7 @@ function fx_open(audio, o) {
   let intrat = false;
   const inchide = () => {
     fx_inchide = null;
+    if (/^#fractal=/.test(location.hash)) setHash(adresa);
     cancelAnimationFrame(raf);
     clearTimeout(ascunde);
     document.removeEventListener("keydown", tasta, true);
@@ -34790,7 +34843,7 @@ const { qr_show, cast_open, share_css, social_open } = ((__S) => {
   function mod_share() {
     start2();
     share_css2();
-    const link2 = appUrl() + (/^#(tv|cam)=/.test(location.hash) ? location.hash : "");
+    const link2 = appUrl() + (/^#(tv|cam|live|post|fractal)=/.test(location.hash) ? location.hash : "");
     panel2(
       "📱 Telefon și TV",
       P("Deschide UBIQUA pe telefon cu un cod QR sau trimite la televizor video-ul care se redă în player."),
@@ -37676,7 +37729,7 @@ $("sec-city").addEventListener("toggle", () => {
     if (!dr.hidden) paint();
     show2();
   }
-  let later = 0, lastStep = 0, msel = 0, mode2 = "tv", data = {}, cc = {}, ix = {}, col = 1, sel2 = 0, csel = 0, hls2 = null, timer = 0, hide = 0, refresh2 = 0, raf = 0, dir = 1, fails = 0, paused = false, prevFocus = null, lock = null;
+  let inainte = "", later = 0, lastStep = 0, msel = 0, mode2 = "tv", data = {}, cc = {}, ix = {}, col = 1, sel2 = 0, csel = 0, hls2 = null, timer = 0, hide = 0, refresh2 = 0, raf = 0, dir = 1, fails = 0, paused = false, prevFocus = null, lock = null;
   const dead2 = /* @__PURE__ */ ((m) => ({ add: (o) => m.set(o, Date.now()), has: (o) => Date.now() - (m.get(o) || 0) < 18e5 }))(/* @__PURE__ */ new Map());
   let picked = false;
   const saved = () => {
@@ -38002,6 +38055,7 @@ $("sec-city").addEventListener("toggle", () => {
     if (!o) {
       root.dataset.mode = mode2;
       root.classList.remove("load");
+      setHash("#live=" + mode2);
       $("cname").textContent = MODES.find((x) => x[0] === mode2)[1];
       $("cwhere").textContent = "";
       $("cst").textContent = mode2 === "photo" || mode2 === "moon" ? "Se încarcă…" : mode2 === "fav" ? "Nu ai încă favorite. Apasă ☆ în player, la postul de radio sau în cinema (butonul galben pe telecomandă)." : "Nimic de redat aici.";
@@ -38010,6 +38064,7 @@ $("sec-city").addEventListener("toggle", () => {
     }
     paused = false;
     save2();
+    setHash(liveHash(o, mode2, cc[mode2]));
     const pm = o.m || mode2;
     root.dataset.mode = pm;
     root.dataset.vid = "";
@@ -38598,6 +38653,7 @@ $("sec-city").addEventListener("toggle", () => {
   function open(m) {
     var _a, _b, _c, _d, _e;
     prevFocus = document.activeElement;
+    if (root.hidden) inainte = /^#(live|fractal)=/.test(location.hash) ? "" : location.hash;
     try {
       stopTV();
       stopRadio();
@@ -38621,6 +38677,7 @@ $("sec-city").addEventListener("toggle", () => {
   }
   function close() {
     var _a;
+    setHash(inainte);
     clearTimeout(autoT);
     cty.hidden = true;
     closeGrid();

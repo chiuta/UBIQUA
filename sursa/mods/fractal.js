@@ -174,7 +174,7 @@ function fx_open(audio,o){o=o||{};if(fx_inchide)fx_inchide();
  ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:#000';cv.style.cssText='width:100%;height:100%;display:block';
  const gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
  /* 0 = automat (le ia pe rând); 1…N = tipul ales */
- const N=fx_T.length;let mod=+store.get('ubq_fx_tip',0)|0;if(!(mod>=0&&mod<=N))mod=0;
+ const N=fx_T.length,adresa=/^#fractal=/.test(location.hash)?'':location.hash;let aratat=-1,mod=+(o.tip||store.get('ubq_fx_tip',0))|0;if(!(mod>=0&&mod<=N))mod=0;
  const sel=el('select',{},...['✨ Automat ('+N+' capitole)',...fx_T.map(x=>x.n)].map((n,i)=>el('option',{value:i,textContent:n}))),nume=el('strong'),motiv=el('div');motiv.style.cssText='width:100%;font-style:italic';sel.value=mod;sel.setAttribute('aria-label','Tipul de fractal');sel.style.maxWidth='100%';
  let auto=0,tAuto=0;const alege=i=>{mod=(i+N+1)%(N+1);sel.value=mod;store.set('ubq_fx_tip',mod);tAuto=0};sel.onchange=()=>alege(+sel.value);
  const bx=B('✕ Închide',()=>inchide());
@@ -213,14 +213,14 @@ function fx_open(audio,o){o=o||{};if(fx_inchide)fx_inchide();
   if(dt>.045){if(++lent>20&&scala>.3){scala-=.1;lent=0}}else lent=0;
   const w=Math.max(1,cv.clientWidth*scala|0),h=Math.max(1,cv.clientHeight*scala|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
   tAuto+=dt;if(tAuto>20){tAuto=0;if(!mod)auto=(auto+1)%N}
-  const i=mod?mod-1:auto,P=program(i);nume.textContent=mod?'':fx_T[i].n;
+  const i=mod?mod-1:auto,P=program(i);nume.textContent=mod?'':fx_T[i].n;if(aratat!==i){aratat=i;setHash('#fractal='+(i+1))}
   if(!P){if(!mod)auto=(auto+1)%N;return}
   const U=P.U;gl.useProgram(P.p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   gl.uniform2f(U.r,w,h);gl.uniform2fv(U.c,P.c);gl.uniform2fv(U.f,P.f);gl.uniform2fv(U.l,P.l);const T=fx_T[i],v=T.ritm;gl.uniform1f(U.t,t*v);gl.uniform1f(U.z,z*v);gl.uniform2fv(U.ef,T.ef);gl.uniform3fv(U.A,T.pal[0]);gl.uniform3fv(U.B,T.pal[1]);gl.uniform3fv(U.C,T.pal[2]);if(motiv.textContent!==T.motiv)motiv.textContent=T.motiv;gl.uniform1f(U.k,kick);gl.uniform1f(U.o,hue);gl.uniformMatrix3fv(U.M3,false,matrice(t*v,T.d3&&!T.tun));gl.drawArrays(gl.TRIANGLES,0,3)};
  let ascunde=0;const arata=()=>{bar.style.opacity=1;clearTimeout(ascunde);ascunde=setTimeout(()=>{if(!bar.contains(document.activeElement))bar.style.opacity=0},4000)};
  const tasta=e=>{arata();if(document.activeElement!==sel&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();alege(mod+(e.key==='ArrowUp'?1:-1))}if(e.key==='Escape'||e.keyCode===10009||e.keyCode===461){e.preventDefault();e.stopPropagation();inchide()}};
  const fs=()=>{if(!document.fullscreenElement&&intrat)inchide()};let intrat=false;
- const inchide=()=>{fx_inchide=null;cancelAnimationFrame(raf);clearTimeout(ascunde);document.removeEventListener('keydown',tasta,true);document.removeEventListener('fullscreenchange',fs);
+ const inchide=()=>{fx_inchide=null;if(/^#fractal=/.test(location.hash))setHash(adresa);cancelAnimationFrame(raf);clearTimeout(ascunde);document.removeEventListener('keydown',tasta,true);document.removeEventListener('fullscreenchange',fs);
   if(sursa)sursa.n.disconnect();if(document.fullscreenElement===ov)document.exitFullscreen();ov.remove();const l=gl&&gl.getExtension('WEBGL_lose_context');l&&l.loseContext()};
  fx_inchide=inchide;ov.onpointermove=ov.onclick=arata;document.addEventListener('keydown',tasta,true);
  (document.fullscreenElement||document.body).append(ov);
