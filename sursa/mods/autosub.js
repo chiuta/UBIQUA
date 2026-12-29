@@ -365,9 +365,32 @@ function mod_autosub(){
    if(!on){st.getTracks().forEach(t=>t.stop());return}
    drop();ext=st;st.getAudioTracks()[0].onended=()=>{if(ext===st){drop();end();say('Ascultarea s-a oprit.')}};waitKey='';run(current(),keyNow())}
   catch{say('Nu am primit acces la sunet.');offer('')}};
+ /* recunoașterea vocală a browserului: pe dispozitiv (din sunetul videoului) unde se poate, altfel prin microfon, cu acord */
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const pref=v=>{try{if(v!==undefined)localStorage.setItem('ubq_cc_engine',v);return localStorage.getItem('ubq_cc_engine')||''}catch{return''}};
+ const spoken=m=>forced||hintNow(m)||lang||'ro';
+ const localSR=async l=>{if(!SR||!SR.available)return false;try{const o={langs:[l],processLocally:true};let a=await SR.available(o);if(a==='downloadable'&&SR.install)a=await SR.install(o)?'available':a;return a==='available'}catch{return false}};
+ const srRun=(m,key,track)=>{
+  end();const s=ses={off:[],m,key,mic:!track},live=()=>ses===s&&on,l=spoken(m),to=tsel.value;let rec=null,tr=null,n=0,errs=0;
+  text.textContent='';clearTimeout(dimT);dimT=0;box.classList.remove('quiet');box.hidden=false;
+  const info=extra=>say('Recunoașterea din browser ('+langName(l)+(track?', pe dispozitiv':', prin microfon: volumul pe difuzor, fără căști')+'). Textul automat poate greși.'+(extra||''));
+  info();
+  if(to!=='-'&&to!==l){if(!window.Translator)info(' Browserul nu poate traduce: textul rămâne în limba vorbită.');
+   else Translator.create({sourceLanguage:l,targetLanguage:to}).then(t=>{if(live())tr=t}).catch(()=>{if(live())info(' Nu pot traduce în '+langName(to)+'.')})}
+  const start=()=>{if(!live())return;rec=new SR();rec.lang=l;rec.continuous=true;rec.interimResults=true;if(track)rec.processLocally=true;
+   rec.onresult=async ev=>{errs=0;const x=ev.results[ev.results.length-1][0].transcript.trim().slice(-160),k=++n;if(!x)return;const y=tr?await tr.translate(x).catch(()=>''):'';if(live()&&k===n)show(y&&y!==x?(orig.checked?x+'\n'+y:y):x)};
+   rec.onerror=ev=>{const c=ev.error;if(c==='no-speech'||c==='aborted')return;errs++;if(c==='not-allowed'||c==='service-not-allowed'||c==='language-not-supported'||errs>=3){errs=9;pref('');offer('Recunoașterea din browser nu merge aici ('+c+').')}};
+   rec.onend=()=>{if(live()&&errs<9)setTimeout(start,400)};
+   try{track&&track.readyState==='live'?rec.start(track):rec.start()}catch{errs=9;offer('Recunoașterea din browser nu a pornit.')}};
+  s.off.push(()=>{if(rec){rec.onend=null;try{rec.abort()}catch{}}if(tr&&tr.destroy)tr.destroy()});
+  start()};
+ const useBrowser=()=>{pref('browser');waitKey='';drop();srRun(current(),keyNow())};
+ const srButton=()=>B('🌐 Subtitrarea din browser (microfon)',useBrowser);
+ const srNote=()=>el('small',{textContent:' La această variantă browserul poate trimite sunetul serverelor producătorului (în Chrome: Google).'});
  const offer=why=>{const md=navigator.mediaDevices,b=[];
+  if(SR)b.push(srButton(),srNote());
   if(md&&md.getDisplayMedia&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))b.push(B('🖥 Ascultă sunetul filei',()=>listen(true)));
-  if(md&&md.getUserMedia)b.push(B('🎤 Ascultă prin microfon',()=>listen(false)));
+  if(md&&md.getUserMedia)b.push(B('🎤 Whisper prin microfon (rămâne pe dispozitiv)',()=>listen(false)));
   box.classList.remove('quiet');line.replaceChildren((why||line.textContent)+' ',...b,...(b.length?[el('small',{textContent:' Cu microfonul: dă volumul pe difuzor, fără căști.'})]:[]))};
  const keyNow=()=>{const m=current(),f=frameNow();return m?m.currentSrc:f?f.src:''};
  const run=(m,key)=>{
@@ -377,6 +400,18 @@ function mod_autosub(){
  const begin=async m=>{
   end();const s=ses={off:[],m,key:''},live=()=>ses===s&&on;text.textContent='';clearTimeout(dimT);dimT=0;box.classList.remove('quiet');box.hidden=false;say('Pornesc subtitrările…');
   trStop();
+  /* 1: subtitrările transmise de post, afișate de browser */
+  const own=[...m.textTracks].find(t=>(t.kind==='subtitles'||t.kind==='captions')&&t.label!=='Traducere'&&t.cues&&t.cues.length);
+  if(own){const prev=own.mode;own.mode='showing';s.key=m.currentSrc;s.off.push(()=>{own.mode=prev});say('Subtitrările postului, afișate de browser.');return}
+  /* 2: la televiziunea live (video), recunoașterea vocală a browserului */
+  if(SR&&m.tagName==='VIDEO'&&pref()!=='whisper'){
+   const l=spoken(m);let track=null;
+   if(await localSR(l)){const ok=await readable(m).catch(()=>false);if(!live())return;if(ok)try{track=(m.captureStream||m.mozCaptureStream).call(m).getAudioTracks()[0]}catch{}}
+   if(!live())return;
+   if(track){srRun(m,m.currentSrc,track);return}
+   if(pref()==='browser'){srRun(m,m.currentSrc);return}
+   s.key=m.currentSrc;offer('Alege cum fac subtitrarea.');
+   if(!autosub_why())line.append(' ',B('Whisper pe dispozitiv',()=>{pref('whisper');begin(m)}));return}
   const why=autosub_why();if(why){offer(why);return}
   const ok=await readable(m).catch(()=>false);if(!live())return;
   s.key=m.currentSrc;
@@ -389,6 +424,9 @@ function mod_autosub(){
   if(fab.parentNode!==home)home.append(box,fab);
   if(!on)return;
   place(m);
+  if(ses&&ses.mic){const key=keyNow();if(!key||ses.key===key)return;
+   if(waitKey!==key){waitKey=key;waitAt=Date.now();text.textContent='';return}
+   if(Date.now()-waitAt>=900)srRun(m,key);return}
   if(ext){const key=keyNow();if(!key||ses&&ses.key===key)return;
    if(waitKey!==key){waitKey=key;waitAt=Date.now();text.textContent='';return}
    if(Date.now()-waitAt>=900)run(m,key);return}
@@ -403,7 +441,7 @@ function mod_autosub(){
    else offer('Player încorporat: aplicația nu are acces direct la sunet.')}};
  fab.onclick=()=>{if(on)return off();on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey='';
   autosub_ac().resume().catch(()=>{});const m=current();if(m)begin(m);else{say('Pornește un post sau un film.');tick()}};
- const again=()=>{const m=current();if(!on)return;if(ext)run(m,keyNow());else if(m)begin(m)};
+ const again=()=>{const m=current();if(!on)return;if(ses&&ses.mic)srRun(m,keyNow());else if(ext)run(m,keyNow());else if(m)begin(m)};
  sel.onchange=()=>{forced=sel.value;again()};
  tsel.onchange=()=>{store.set('ubq_trt',tsel.value);again()};
  orig.onchange=()=>{try{localStorage.setItem('ubq_cc_orig',orig.checked?'1':'')}catch{}again()};
