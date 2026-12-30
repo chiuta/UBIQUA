@@ -321,20 +321,20 @@ function mod_autosub(){
  const sd=Object.getOwnPropertyDescriptor(P_,'src');
  if(sd&&sd.set)Object.defineProperty(P_,'src',{configurable:true,enumerable:sd.enumerable,get:sd.get,set(u){if(this._ccUrl&&u!==this._ccUrl){this._ccUrl='';this.removeAttribute('crossorigin')}sd.set.call(this,u)}});
 
- const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#cctext{display:block;width:fit-content;max-width:min(100%,32em);margin:0 auto;text-align:left;pointer-events:none;color:#fff;font:400 clamp(1.05rem,2.6vw,1.9rem)/1.5 Roboto,"YouTube Noto",Arial,sans-serif}#cctext span{background:rgba(8,8,8,.75);padding:.06em .25em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}#cctext:empty,#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
+ const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
  document.head.append(st);
  const fab=el('button',{id:'ccfab',textContent:'💬 CC',title:'Subtitrări live, cu traducere',hidden:true}),
-  text=el('div',{id:'cctext'}),line=el('span',{id:'ccline',role:'status'}),
+  text={set textContent(v){ubqSub.set(v)}},line=el('span',{id:'ccline',role:'status'}),
   sel=el('select',{'aria-label':'Limba vorbită'},el('option',{value:'',textContent:'🎧 Limbă: automat'}),...'ro en es fr de it pt nl pl hu bg sr el tr ru uk cs sk hr da sv no fi he ar fa hi id vi th zh ja ko am sw'.split(' ').map(c=>el('option',{value:c,textContent:langName(c)}))),
   tsel=el('select',{'aria-label':'Traducere în'},el('option',{value:'-',textContent:'Fără traducere'}),...[...sel.options].slice(1).map(x=>el('option',{value:x.value,textContent:'Traducere: '+x.textContent}))),
   orig=el('input',{type:'checkbox',checked:autosub_orig()}),
-  box=el('div',{id:'ccbox',hidden:true},text,el('div',{id:'ccbar'},line,sel,tsel,el('label',{},orig,' și originalul')));
+  box=el('div',{id:'ccbox',hidden:true},el('div',{id:'ccbar'},line,sel,tsel,el('label',{},orig,' și originalul')));
  const wanted=()=>{let v='';try{v=store.get('ubq_trt','')}catch{}return v||lang||'ro'};
  tsel.value=wanted();if(tsel.selectedIndex<0)tsel.value='ro';
  fab.setAttribute('aria-pressed','false');document.body.append(box,fab);
  const say=t=>{line.textContent=t};
  let dimT=0;
- const show=t=>{text.replaceChildren(el('span',{textContent:t}));clearTimeout(hideT);hideT=setTimeout(()=>{text.textContent=''},12000);
+ const show=(t,live)=>{ubqSub.set(t,live);clearTimeout(hideT);hideT=setTimeout(()=>{text.textContent=''},12000);
   if(!dimT)dimT=setTimeout(()=>{if(!line.querySelector('button')&&!/Nu pot|nu există/.test(line.textContent))box.classList.add('quiet')},6000)};
  /* subtitrările stau peste imagine, în partea de jos a videoului */
  const place=m=>{const r=m&&m.tagName==='VIDEO'?m.getBoundingClientRect():null,ok=r&&r.width>240&&r.bottom>120&&r.top<innerHeight;
@@ -378,7 +378,7 @@ function mod_autosub(){
   if(to!=='-'&&to!==l){if(!window.Translator)info(' Browserul nu poate traduce: textul rămâne în limba vorbită.');
    else Translator.create({sourceLanguage:l,targetLanguage:to}).then(t=>{if(live())tr=t}).catch(()=>{if(live())info(' Nu pot traduce în '+langName(to)+'.')})}
   const start=()=>{if(!live())return;rec=new SR();rec.lang=l;rec.continuous=true;rec.interimResults=true;if(track)rec.processLocally=true;
-   rec.onresult=async ev=>{errs=0;const x=ev.results[ev.results.length-1][0].transcript.trim().slice(-160),k=++n;if(!x)return;const y=tr?await tr.translate(x).catch(()=>''):'';if(live()&&k===n)show(y&&y!==x?(orig.checked?x+'\n'+y:y):x)};
+   rec.onresult=async ev=>{errs=0;const x=ev.results[ev.results.length-1][0].transcript.trim().slice(-160),k=++n;if(!x)return;const y=tr?await tr.translate(x).catch(()=>''):'';if(live()&&k===n)show(y&&y!==x?(orig.checked?x+'\n'+y:y):x,true)};
    rec.onerror=ev=>{const c=ev.error;if(c==='no-speech'||c==='aborted')return;errs++;if(c==='not-allowed'||c==='service-not-allowed'||c==='language-not-supported'||errs>=3){errs=9;pref('');offer('Recunoașterea din browser nu merge aici ('+c+').')}};
    rec.onend=()=>{if(live()&&errs<9)setTimeout(start,400)};
    try{track&&track.readyState==='live'?rec.start(track):rec.start()}catch{errs=9;offer('Recunoașterea din browser nu a pornit.')}};
@@ -447,4 +447,58 @@ function mod_autosub(){
  orig.onchange=()=>{try{localStorage.setItem('ubq_cc_orig',orig.checked?'1':'')}catch{}again()};
  window.ccOff=off;
  setInterval(tick,700);
+})();
+
+/* ---------- subtitrările pe ecran: o singură casetă, mutată unde vrea omul ----------
+   Primește textul de la „💬 CC” și pe cel al pistelor active din video (traducere, fișier, ale postului).
+   În ecranul complet al unui element <video> rămân cele ale browserului, care nu se pot muta. */
+const ubqSub=(()=>{
+ const KEY='ubq_sub_pos';let pos={};try{pos=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+ let size=+pos.s>=.6&&+pos.s<=2.2?+pos.s:1,x=Number.isFinite(pos.x)?pos.x:null,y=Number.isFinite(pos.y)?pos.y:null;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({x,y,s:size}))}catch{}};
+ /* iPhone: playerul de sistem nu arată caseta paginii, deci subtitrările browserului rămân vizibile */
+ const own=!/iPhone|iPad|iPod/.test(navigator.userAgent);
+ const st=el('style');st.textContent='#subov{position:fixed;z-index:2147483001;transform:translateX(-50%);width:max-content;max-width:min(94vw,44ch);text-align:center;pointer-events:none;color:#fff;line-height:1.4;font-family:Roboto,"YouTube Noto",Arial,sans-serif}#subtx{display:inline;background:rgba(8,8,8,.72);padding:.08em .35em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone;pointer-events:auto;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}#subtools{display:flex;gap:6px;justify-content:center;margin-top:8px;pointer-events:auto}#subtools button{min-width:44px;min-height:40px;border-radius:20px;border:2px solid #fff;background:#000d;color:#fff;font:700 15px system-ui}#subov[hidden],#subtools[hidden]{display:none}'+(own?'html video::cue{visibility:hidden}html video:fullscreen::cue{visibility:visible}':'');
+ document.head.append(st);
+ const tx=el('span',{id:'subtx',title:'Trage ca să muți subtitrarea; atinge pentru mărime'}),tools=el('div',{id:'subtools',hidden:true}),box=el('div',{id:'subov',hidden:true},tx,tools);
+ document.body.append(box);
+ let cc='',ccLive=false,cur='',pages=[],at=0,since=0,drag=null,toolT=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const video=()=>[...document.querySelectorAll('video')].find(v=>v.getClientRects().length&&[...v.textTracks].some(t=>t.mode==='showing'&&t.activeCues&&t.activeCues.length));
+ const cues=v=>v?[...v.textTracks].filter(t=>t.mode==='showing'&&(t.kind==='subtitles'||t.kind==='captions')).flatMap(t=>[...(t.activeCues||[])].map(c=>String(c.text||'').replace(/<[^>]*>/g,''))).join('\n').trim():'';
+ /* cel mult două rânduri odată: textul lung se arată pe rând */
+ const split=t=>{if(t.includes('\n')||t.length<=88)return[t];const out=[];let l='';for(const w of t.split(' ')){if(l&&(l+' '+w).length>84){out.push(l);l=w}else l=l?l+' '+w:w;if(l.length>40&&/[.!?…]$/.test(w)){out.push(l);l=''}}if(l)out.push(l);return out};
+ /* implicit: centrat jos, deasupra butoanelor din modul cinema */
+ const auto=v=>{const r=v&&v.getBoundingClientRect(),seen=r&&r.width>240&&r.bottom>120&&r.top<innerHeight;
+  const cx=seen?r.left+r.width/2:innerWidth/2;let low=seen?Math.min(innerHeight,r.bottom)-r.height*.05:innerHeight*.92;
+  const c=document.getElementById('cine'),cb=c&&!c.hidden&&c.querySelector('.cbot');
+  if(cb&&+getComputedStyle(cb).opacity>.1)for(const b of cb.querySelectorAll('button')){const q=b.getBoundingClientRect();if(q.height&&q.top>innerHeight*.45&&q.top-12<low)low=q.top-12}
+  return[cx,low]};
+ /* x = mijlocul, y = marginea de jos, ca fracțiuni din ecran */
+ const put=v=>{box.style.fontSize=clamp(innerWidth*.018,16,28)*size+'px';
+  const[cx,low]=x==null?auto(v):[x*innerWidth,y*innerHeight],w=box.offsetWidth/2,h=box.offsetHeight;
+  box.style.left=clamp(cx,w+4,Math.max(w+4,innerWidth-w-4))+'px';box.style.top=clamp(low-h,4,Math.max(4,innerHeight-h-4))+'px'};
+ const draw=()=>{const v=video(),fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
+  if(box.parentNode!==home||(!box.hidden&&home.lastElementChild!==box&&!drag&&tools.hidden))home.append(box);
+  const t=cues(v)||cc;
+  if(t!==cur){cur=t;pages=t?split(t):[];at=ccLive?pages.length-1:0;since=Date.now()}
+  else if(at<pages.length-1&&Date.now()-since>Math.max(1600,pages[at].length*50)){at++;since=Date.now()}
+  const page=pages[at]||'';if(tx.textContent!==page)tx.textContent=page;
+  box.hidden=!page;if(!page){tools.hidden=true;return}
+  if(!drag)put(v)};
+ const stay=()=>{clearTimeout(toolT);toolT=setTimeout(()=>{tools.hidden=true;draw()},5000)};
+ const btn=(t,label,f)=>{const b=el('button',{type:'button',textContent:t,onclick:()=>{f();save();draw();stay()}});b.setAttribute('aria-label',label);return b};
+ const move=d=>{const r=box.getBoundingClientRect();x=(r.left+r.width/2)/innerWidth;y=clamp((r.bottom+d*innerHeight)/innerHeight,.08,1)};
+ tools.append(btn('A−','Text mai mic',()=>{size=Math.max(.6,size-.15)}),btn('A+','Text mai mare',()=>{size=Math.min(2.2,size+.15)}),btn('▲','Mută mai sus',()=>move(-.08)),btn('▼','Mută mai jos',()=>move(.08)),btn('↺','Poziția și mărimea implicite',()=>{x=y=null;size=1}));
+ /* atingerile pe subtitrare nu trec la player (zapping, meniu) */
+ for(const ev of['click','dblclick','touchstart','touchend','mousedown','mouseup'])box.addEventListener(ev,e=>e.stopPropagation());
+ tx.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=box.getBoundingClientRect();drag={id:e.pointerId,px:e.clientX,py:e.clientY,cx:r.left+r.width/2,low:r.bottom,moved:false};tx.setPointerCapture?.(e.pointerId)});
+ tx.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.stopPropagation();const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
+  if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;
+  const w=box.offsetWidth/2,h=box.offsetHeight,cx=clamp(drag.cx+dx,w+4,Math.max(w+4,innerWidth-w-4)),low=clamp(drag.low+dy,h+4,Math.max(h+4,innerHeight-4));
+  x=cx/innerWidth;y=low/innerHeight;box.style.left=cx+'px';box.style.top=low-h+'px'});
+ const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const moved=drag.moved;drag=null;if(moved)save();else if(e.type==='pointerup'){tools.hidden=!tools.hidden;if(!tools.hidden)stay();draw()}};
+ tx.addEventListener('pointerup',drop);tx.addEventListener('pointercancel',drop);
+ setInterval(draw,250);
+ return window.ubqSub={set(t,live){cc=t||'';ccLive=!!live;draw()}}
 })();
