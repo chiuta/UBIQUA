@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+hFKaSg+MgEl7WKRLpdB6ehih+smrGhUGj2C2q6FRM8=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="113"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+hFKaSg+MgEl7WKRLpdB6ehih+smrGhUGj2C2q6FRM8=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="114"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -3807,6 +3807,155 @@ video::cue {
     "YouTube Noto",
     Arial,
     sans-serif;
+}
+html:not(.tvmode) body:not(.simple) main .bar,
+html:not(.tvmode) body:not(.simple) main .links,
+html:not(.tvmode) body:not(.simple) main .hub-cats,
+html:not(.tvmode) body:not(.simple) main .hub-subs,
+html:not(.tvmode) body:not(.simple) main .tiles {
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-gap: 4px; gap: 4px;
+  align-items: stretch;
+  overflow: visible;
+}
+html:not(.tvmode) body:not(.simple) main .bar > *,
+html:not(.tvmode) body:not(.simple) main .links > *,
+html:not(.tvmode) body:not(.simple) main .hub-cats > *,
+html:not(.tvmode) body:not(.simple) main .hub-subs > *,
+html:not(.tvmode) body:not(.simple) main .tiles > * {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
+}
+html:not(.tvmode) body:not(.simple) main .bar > button,
+html:not(.tvmode) body:not(.simple) main .links > button,
+html:not(.tvmode) body:not(.simple) main .hub-cats > button,
+html:not(.tvmode) body:not(.simple) main .hub-subs > button,
+html:not(.tvmode) body:not(.simple) main .tiles > button,
+html:not(.tvmode) body:not(.simple) main .bar > .btn,
+html:not(.tvmode) body:not(.simple) main .links > .btn,
+html:not(.tvmode) body:not(.simple) main .hub-cats > .btn,
+html:not(.tvmode) body:not(.simple) main .hub-subs > .btn,
+html:not(.tvmode) body:not(.simple) main .tiles > .btn,
+html:not(.tvmode) body:not(.simple) main .bar > a,
+html:not(.tvmode) body:not(.simple) main .links > a,
+html:not(.tvmode) body:not(.simple) main .hub-cats > a,
+html:not(.tvmode) body:not(.simple) main .hub-subs > a,
+html:not(.tvmode) body:not(.simple) main .tiles > a {
+  min-height: 34px;
+  padding: 3px 4px;
+  font-size: .78rem;
+  line-height: 1.15;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+html:not(.tvmode) body:not(.simple) main .bar > select,
+html:not(.tvmode) body:not(.simple) main .links > select,
+html:not(.tvmode) body:not(.simple) main .hub-cats > select,
+html:not(.tvmode) body:not(.simple) main .hub-subs > select,
+html:not(.tvmode) body:not(.simple) main .tiles > select {
+  min-height: 34px;
+  font-size: .8rem;
+  padding: 3px;
+  grid-column: span 2;
+  width: 100%;
+}
+html:not(.tvmode) body:not(.simple) main .bar > label,
+html:not(.tvmode) body:not(.simple) main .links > label,
+html:not(.tvmode) body:not(.simple) main .hub-cats > label,
+html:not(.tvmode) body:not(.simple) main .hub-subs > label,
+html:not(.tvmode) body:not(.simple) main .tiles > label {
+  font-size: .78rem;
+}
+html:not(.tvmode) body:not(.simple) main .bar > input:not([type=range]):not([type=checkbox]),
+html:not(.tvmode) body:not(.simple) main .links > input:not([type=range]):not([type=checkbox]),
+html:not(.tvmode) body:not(.simple) main .hub-cats > input:not([type=range]):not([type=checkbox]),
+html:not(.tvmode) body:not(.simple) main .hub-subs > input:not([type=range]):not([type=checkbox]),
+html:not(.tvmode) body:not(.simple) main .tiles > input:not([type=range]):not([type=checkbox]),
+html:not(.tvmode) body:not(.simple) main .bar > p,
+html:not(.tvmode) body:not(.simple) main .links > p,
+html:not(.tvmode) body:not(.simple) main .hub-cats > p,
+html:not(.tvmode) body:not(.simple) main .hub-subs > p,
+html:not(.tvmode) body:not(.simple) main .tiles > p,
+html:not(.tvmode) body:not(.simple) main .bar > small,
+html:not(.tvmode) body:not(.simple) main .links > small,
+html:not(.tvmode) body:not(.simple) main .hub-cats > small,
+html:not(.tvmode) body:not(.simple) main .hub-subs > small,
+html:not(.tvmode) body:not(.simple) main .tiles > small,
+html:not(.tvmode) body:not(.simple) main .bar > h3,
+html:not(.tvmode) body:not(.simple) main .links > h3,
+html:not(.tvmode) body:not(.simple) main .hub-cats > h3,
+html:not(.tvmode) body:not(.simple) main .hub-subs > h3,
+html:not(.tvmode) body:not(.simple) main .tiles > h3,
+html:not(.tvmode) body:not(.simple) main .bar > div,
+html:not(.tvmode) body:not(.simple) main .links > div,
+html:not(.tvmode) body:not(.simple) main .hub-cats > div,
+html:not(.tvmode) body:not(.simple) main .hub-subs > div,
+html:not(.tvmode) body:not(.simple) main .tiles > div,
+html:not(.tvmode) body:not(.simple) main .bar > details,
+html:not(.tvmode) body:not(.simple) main .links > details,
+html:not(.tvmode) body:not(.simple) main .hub-cats > details,
+html:not(.tvmode) body:not(.simple) main .hub-subs > details,
+html:not(.tvmode) body:not(.simple) main .tiles > details {
+  grid-column: 1/-1;
+  width: 100%;
+}
+html:not(.tvmode) body:not(.simple) main .bar > [hidden],
+html:not(.tvmode) body:not(.simple) main .links > [hidden],
+html:not(.tvmode) body:not(.simple) main .hub-cats > [hidden],
+html:not(.tvmode) body:not(.simple) main .hub-subs > [hidden],
+html:not(.tvmode) body:not(.simple) main .tiles > [hidden] {
+  display: none;
+}
+html:not(.tvmode) .body > .bar > button,
+html:not(.tvmode) .body button {
+  min-height: 34px;
+}
+html:not(.tvmode) main details.sec > button {
+  min-height: 30px;
+  padding: 2px 8px;
+  font-size: .75rem;
+  border-radius: 8px;
+}
+html:not(.tvmode) #list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: 4px; gap: 4px;
+}
+html:not(.tvmode) #list > * {
+  width: auto;
+  margin: 0;
+  min-height: 34px;
+  padding: 3px 6px;
+  font-size: .8rem;
+}
+html:not(.tvmode) #list > details,
+html:not(.tvmode) #list > .tvmore {
+  grid-column: 1/-1;
+}
+html:not(.tvmode) #nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: 3px; gap: 3px;
+  align-content: start;
+}
+html:not(.tvmode) #nav > * {
+  grid-column: 1/-1;
+}
+html:not(.tvmode) #nav > button {
+  grid-column: auto;
+  margin: 0;
+  min-height: 32px;
+  padding: 3px 6px;
+  font-size: .78rem;
 }
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
