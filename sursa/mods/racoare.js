@@ -20,5 +20,5 @@ function mod_racoare(){
    for(const x of l){toate.push([x.la,x.lo]);if(map&&xL)L.circleMarker([x.la,x.lo],{radius:7,color:col,fillOpacity:.8}).bindTooltip(el('span',{textContent:`${ic} ${x.n||titlu}`})).addTo(xL)}}
   if(map&&toate.length)map.fitBounds([[loc.la,loc.lo],...toate],{maxZoom:16});}
  const loc=racoare_loc(st,arata);
- start();panel('🌿 RĂCOAREA · apă și verdeață pe caniculă',loc.unde,st,lista,P('Vreme: Open-Meteo (CC BY 4.0). Apă și parcuri: © colaboratorii OpenStreetMap (ODbL), prin VATRA. Nu avem date despre umbră sau copaci. La semne de insolație sună la 112.'));
+ start();panel('🌿 RĂCOAREA · apă și verdeață pe caniculă',el('div',{className:'bar'},el('a',{href:'https://racoarea.fediverse.ro/',target:'_blank',rel:'noopener',textContent:'↗ RĂCOAREA ca aplicație separată, în 45 de limbi'})),loc.unde,st,lista,P('Vreme: Open-Meteo (CC BY 4.0). Apă și parcuri: © colaboratorii OpenStreetMap (ODbL), prin VATRA. Nu avem date despre umbră sau copaci. La semne de insolație sună la 112.'));
 }

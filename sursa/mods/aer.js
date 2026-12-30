@@ -18,5 +18,5 @@ function mod_aer(){
    lista.replaceChildren(...[['PM2,5',c.pm2_5],['PM10',c.pm10],['Dioxid de azot',c.nitrogen_dioxide],['Ozon',c.ozone]].map(([n,v])=>P(`${n}: ${v??'–'} µg/m³`)));
   }catch{if(my===cerere)st.textContent='Calitatea aerului nu s-a putut încărca.'}}
  const loc=aer_loc(st,arata);
- start();panel('💨 AERUL · calitatea aerului',loc.unde,st,lista,P('Sursa: Open-Meteo, pe baza CAMS ENSEMBLE (CC BY 4.0). Sunt valori de model pe o zonă largă, nu măsurători de pe strada ta.'));
+ start();panel('💨 AERUL · calitatea aerului',el('div',{className:'bar'},el('a',{href:'https://aerul.fediverse.ro/',target:'_blank',rel:'noopener',textContent:'↗ AERUL ca aplicație separată, în 45 de limbi'})),loc.unde,st,lista,P('Sursa: Open-Meteo, pe baza CAMS ENSEMBLE (CC BY 4.0). Sunt valori de model pe o zonă largă, nu măsurători de pe strada ta.'));
 }

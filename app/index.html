@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mOYihyqk3QEzosvxYOSyeOUEB+cYBlxORMDH1bDwKV0=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="117"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F/7NP0MC0V2U+CsbRodIdZ0t8RD2sblwAbWFa5HDCRM=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="118"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -13881,7 +13881,7 @@ const { mod_bulina } = ((__S) => {
     const loc = bulina_loc(st, aproape), f = el("div", { className: "bar" });
     f.append(inp, B("🔎 Caută", cauta));
     start2();
-    panel2("🔴 BULINA · risc seismic în București", f, loc.unde, st, lista, P("Sursa: lista publică AMCCRS a imobilelor expertizate tehnic. Poziții: adrese © colaboratorii OpenStreetMap (ODbL); potrivire automată, pot exista greșeli. Aproximativ trei sferturi dintre imobile au poziție pe hartă. Verifică pe lista oficială înainte de orice decizie."), el("div", { className: "bar" }, bulina_link("↗ Lista oficială AMCCRS", "https://amccrs-pmb.ro/lista-imobile-2/")));
+    panel2("🔴 BULINA · risc seismic în București", el("div", { className: "bar" }, el("a", { href: "https://bulina.fediverse.ro/", target: "_blank", rel: "noopener", textContent: "↗ BULINA ca aplicație separată, în 45 de limbi" })), f, loc.unde, st, lista, P("Sursa: lista publică AMCCRS a imobilelor expertizate tehnic. Poziții: adrese © colaboratorii OpenStreetMap (ODbL); potrivire automată, pot exista greșeli. Aproximativ trei sferturi dintre imobile au poziție pe hartă. Verifică pe lista oficială înainte de orice decizie."), el("div", { className: "bar" }, bulina_link("↗ Lista oficială AMCCRS", "https://amccrs-pmb.ro/lista-imobile-2/")));
   }
   return { mod_bulina: mod_bulina2 };
 })(S_bulina);
@@ -13978,7 +13978,7 @@ const { mod_soseste } = ((__S) => {
     }
     const loc = soseste_loc(st, arata);
     start2();
-    panel2("🚌 SOSEȘTE · plecări din stațiile apropiate", loc.unde, st, lista, P("Data source: TPBI (Transport Public București-Ilfov). Orar planificat, fără întârzieri sau devieri în timp real."), el("div", { className: "bar" }, soseste_link("↗ Timp real pe mo-bi.ro", "https://maps.mo-bi.ro/")));
+    panel2("🚌 SOSEȘTE · plecări din stațiile apropiate", el("div", { className: "bar" }, el("a", { href: "https://soseste.fediverse.ro/", target: "_blank", rel: "noopener", textContent: "↗ SOSEȘTE ca aplicație separată, în 45 de limbi" })), loc.unde, st, lista, P("Data source: TPBI (Transport Public București-Ilfov). Orar planificat, fără întârzieri sau devieri în timp real."), el("div", { className: "bar" }, soseste_link("↗ Timp real pe mo-bi.ro", "https://maps.mo-bi.ro/")));
   }
   return { mod_soseste: mod_soseste2 };
 })(S_soseste);
@@ -14050,7 +14050,7 @@ const { mod_racoare } = ((__S) => {
     }
     const loc = racoare_loc(st, arata);
     start2();
-    panel2("🌿 RĂCOAREA · apă și verdeață pe caniculă", loc.unde, st, lista, P("Vreme: Open-Meteo (CC BY 4.0). Apă și parcuri: © colaboratorii OpenStreetMap (ODbL), prin VATRA. Nu avem date despre umbră sau copaci. La semne de insolație sună la 112."));
+    panel2("🌿 RĂCOAREA · apă și verdeață pe caniculă", el("div", { className: "bar" }, el("a", { href: "https://racoarea.fediverse.ro/", target: "_blank", rel: "noopener", textContent: "↗ RĂCOAREA ca aplicație separată, în 45 de limbi" })), loc.unde, st, lista, P("Vreme: Open-Meteo (CC BY 4.0). Apă și parcuri: © colaboratorii OpenStreetMap (ODbL), prin VATRA. Nu avem date despre umbră sau copaci. La semne de insolație sună la 112."));
   }
   return { mod_racoare: mod_racoare2 };
 })(S_racoare);
@@ -14114,7 +14114,7 @@ const { mod_aer } = ((__S) => {
     }
     const loc = aer_loc(st, arata);
     start2();
-    panel2("💨 AERUL · calitatea aerului", loc.unde, st, lista, P("Sursa: Open-Meteo, pe baza CAMS ENSEMBLE (CC BY 4.0). Sunt valori de model pe o zonă largă, nu măsurători de pe strada ta."));
+    panel2("💨 AERUL · calitatea aerului", el("div", { className: "bar" }, el("a", { href: "https://aerul.fediverse.ro/", target: "_blank", rel: "noopener", textContent: "↗ AERUL ca aplicație separată, în 45 de limbi" })), loc.unde, st, lista, P("Sursa: Open-Meteo, pe baza CAMS ENSEMBLE (CC BY 4.0). Sunt valori de model pe o zonă largă, nu măsurători de pe strada ta."));
   }
   return { mod_aer: mod_aer2 };
 })(S_aer);
@@ -14182,7 +14182,7 @@ const { mod_pericol } = ((__S) => {
     }));
     const a = (t, u) => pericol_link(t, u);
     start2();
-    panel2("⚠️ PERICOL · incendii și inundații", bara, st, el("div", { className: "bar" }, a("↗ EFFIS", "https://forest-fire.emergency.copernicus.eu/"), a("↗ GloFAS", "https://global-flood.emergency.copernicus.eu/"), a("↗ Fii pregătit (DSU)", "https://fiipregatit.ro/")), P("Date: Copernicus Emergency Management Service. Sunt hărți de informare, NU avertizări. În pericol sună la 112 și urmează mesajele RO-Alert."));
+    panel2("⚠️ PERICOL · incendii și inundații", el("div", { className: "bar" }, el("a", { href: "https://pericol.fediverse.ro/", target: "_blank", rel: "noopener", textContent: "↗ PERICOL ca aplicație separată, în 45 de limbi" })), bara, st, el("div", { className: "bar" }, a("↗ EFFIS", "https://forest-fire.emergency.copernicus.eu/"), a("↗ GloFAS", "https://global-flood.emergency.copernicus.eu/"), a("↗ Fii pregătit (DSU)", "https://fiipregatit.ro/")), P("Date: Copernicus Emergency Management Service. Sunt hărți de informare, NU avertizări. În pericol sună la 112 și urmează mesajele RO-Alert."));
   }
   return { mod_pericol: mod_pericol2 };
 })(S_pericol);

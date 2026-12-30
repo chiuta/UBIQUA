@@ -26,5 +26,5 @@ function mod_soseste(){
    if(map&&s.length)map.fitBounds([[loc.la,loc.lo],...s.map(v=>[v.r[0],v.r[1]])],{maxZoom:17});
   }catch{if(my===cerere)st.textContent='Orarul nu este disponibil acum.'}}
  const loc=soseste_loc(st,arata);
- start();panel('🚌 SOSEȘTE · plecări din stațiile apropiate',loc.unde,st,lista,P('Data source: TPBI (Transport Public București-Ilfov). Orar planificat, fără întârzieri sau devieri în timp real.'),el('div',{className:'bar'},soseste_link('↗ Timp real pe mo-bi.ro','https://maps.mo-bi.ro/')));
+ start();panel('🚌 SOSEȘTE · plecări din stațiile apropiate',el('div',{className:'bar'},el('a',{href:'https://soseste.fediverse.ro/',target:'_blank',rel:'noopener',textContent:'↗ SOSEȘTE ca aplicație separată, în 45 de limbi'})),loc.unde,st,lista,P('Data source: TPBI (Transport Public București-Ilfov). Orar planificat, fără întârzieri sau devieri în timp real.'),el('div',{className:'bar'},soseste_link('↗ Timp real pe mo-bi.ro','https://maps.mo-bi.ro/')));
 }
