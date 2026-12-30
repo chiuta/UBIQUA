@@ -17,6 +17,7 @@ function mod_soseste(){
    const x=Math.floor(loc.la*50),y=Math.floor(loc.lo*50),chei=[];for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const k=`${x+i}_${y+j}`;if(index.celule.includes(k))chei.push(k)}
    const s=(await Promise.all(chei.map(k=>soseste_json(`date/soseste/${k}.json`)))).flat().map(r=>({r,d:soseste_km(loc,r[0],r[1])})).filter(v=>v.d<=1).sort((a,b)=>a.d-b.d).slice(0,8);if(my!==cerere)return;
    const n=acum(),ieri=new Date(Date.UTC(+n.zi.slice(0,4),+n.zi.slice(4,6)-1,+n.zi.slice(6))-864e5).toISOString().slice(0,10).replaceAll('-',''),azi=active(n.zi),vechi=active(ieri);
+   if(!azi.size&&!vechi.size){st.textContent='Orarul încărcat nu este valabil azi.';return}
    st.textContent=s.length?`Plecări PLANIFICATE (nu în timp real) în următoarele 90 de minute, lângă ${loc.n}.`:`Nicio stație la 1 km de ${loc.n} în datele TPBI.`;
    for(const {r,d} of s){const pl=[];for(const [linie,spre,serv,delta] of r[3]){let m=0;const t=delta.map(v=>m+=v);const lim=[];if(azi.has(serv))lim.push(...t);if(vechi.has(serv))lim.push(...t.filter(v=>v>=1440).map(v=>v-1440));for(const v of lim)if(v>=n.min&&v<=n.min+90)pl.push([v-n.min,linie,spre])}
     pl.sort((a,b)=>a[0]-b[0]);
