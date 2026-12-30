@@ -166,6 +166,7 @@ MODS=[ # id, icon, titlu, subtitlu, cuvinte de căutare, locul în pagină, fiș
  ('news','📰','Ziare din lume','Titluri, articole libere și ziare pe țări','ziar stiri presa news jurnal','media','news','mod_news',''),
  ('science','🔬','Știință deschisă','Cercetare open-access, explicată simplu','stiinta cercetare articol studiu open access eli5','media','science','mod_science',''),
  ('reader','📖','Cititor','Citește ca pe un e-reader','kindle articole text ebook','media','reader','mod_reader','reader_open,reader_blocks,reader_library,reader_positions,reader_keep,reader_guess'),
+ ('vatra','🔥','VATRA · ce ai în jurul tău','31 de hărți civice, lângă locul ales','vatra apa toalete farmacie spital parcare defibrilator statie harta','traffic','vatra','mod_vatra',''),
  ('transit','🚏','Transport public','Stații și plecări din apropiere','autobuz tramvai metrou tren orar','traffic','transit','mod_transit',''),
  ('parking','🅿️','Parcări și benzinării','Cele mai apropiate, cu traseu','parcare benzinarie incarcare masina','traffic','near','mod_parking',''),
  ('near','🧭','În apropiere','Farmacii, spitale, bancomate, apă','farmacie spital bancomat toaleta magazin posta politie','traffic','near','mod_near',''),

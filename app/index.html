@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+hFKaSg+MgEl7WKRLpdB6ehih+smrGhUGj2C2q6FRM8=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="114"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fCOOtXc2m/poFPdAGcJHaUYHL2WpfuJrscW5ZWdX36Q=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="115"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -3957,6 +3957,33 @@ html:not(.tvmode) #nav > button {
   padding: 3px 6px;
   font-size: .78rem;
 }
+#leg {
+  display: flex;
+  flex-wrap: wrap;
+  grid-gap: 4px; gap: 4px;
+  margin: 6px 0;
+}
+#leg .legb {
+  display: flex;
+  align-items: center;
+  grid-gap: 5px; gap: 5px;
+  padding: 3px 7px;
+  min-height: 30px;
+  font-size: .75rem;
+}
+#leg .legb.off {
+  opacity: .45;
+  text-decoration: line-through;
+}
+#leg i {
+  font-style: normal;
+}
+#leg i.pct {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -3976,6 +4003,7 @@ html:not(.tvmode) #nav > button {
 <div id="xp" hidden><div class="bar"><b id="xt"></b><span style="flex:1"></span><button id="xx" aria-label="Închide">✕</button></div><div id="xb"></div></div>
 <details class="sec" id="sec-moon"><summary><span class="ic" aria-hidden="true">🌕</span><span class="st"><b role="heading" aria-level="2">Luna</b><small>De pe Pământ, din spațiu și arhivă</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body" id="moonhome"></div></details>
 <details class="sec" id="sec-traffic"><summary><span class="ic" aria-hidden="true">✈</span><span class="st"><b role="heading" aria-level="2">Trafic live</b><small>Baloane meteo, avioane, elicoptere, nave</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body" id="trafbox"></div></details>
+<details class="sec" id="sec-vatra"><summary><span class="ic" aria-hidden="true">🔥</span><span class="st"><b role="heading" aria-level="2">VATRA · ce ai în jurul tău</b><small>31 de hărți civice, lângă locul ales</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-vatra"></div></div></details>
 <details class="sec" id="sec-transit"><summary><span class="ic" aria-hidden="true">🚏</span><span class="st"><b role="heading" aria-level="2">Transport public</b><small>Stații și plecări din apropiere</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-transit"></div></div></details>
 <details class="sec" id="sec-parking"><summary><span class="ic" aria-hidden="true">🅿️</span><span class="st"><b role="heading" aria-level="2">Parcări și benzinării</b><small>Cele mai apropiate, cu traseu</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-parking"></div></div></details>
 <details class="sec" id="sec-near"><summary><span class="ic" aria-hidden="true">🧭</span><span class="st"><b role="heading" aria-level="2">În apropiere</b><small>Farmacii, spitale, bancomate, apă</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-near"></div></div></details>
@@ -4039,7 +4067,7 @@ html:not(.tvmode) #nav > button {
 <details class="sec" id="sec-kids"><summary><span class="ic" aria-hidden="true">🧸</span><span class="st"><b role="heading" aria-level="2">Colțul copiilor</b><small>Ecran separat, cu PIN</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="mod-kids"></div></div></details>
 <details class="sec" id="sec-mine"><summary><span class="ic" aria-hidden="true">🧳</span><span class="st"><b role="heading" aria-level="2">Ale mele</b><small>Jurnal, instrumente și setări</small></span><span class="badge" id="n-mine"></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div class="mbox" id="minebox"></div><div id="mineb"></div></div></details>
 <details class="sec" id="sec-ham"><summary><span class="ic" aria-hidden="true">📡</span><span class="st"><b role="heading" aria-level="2">Radioamatori</b><small>Receptoare publice, apeluri și traducere</small></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div id="hamb"></div></div></details>
-<details class="sec" id="sec-map" open><summary><span class="ic" aria-hidden="true">🗺</span><span class="st"><b role="heading" aria-level="2">Hartă</b><small>Camere, radio și TV pe harta lumii</small></span><span class="badge" id="n-map"></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div id="mw"><div class="bar"><button id="mf">⛶ Hartă pe tot ecranul</button><button id="ms2">🛰 Satelit acum</button><button id="me">📍 Unde sunt</button><button id="mz">🔎 Încadrează rezultatele</button></div><div id="map" role="application" aria-label="Harta navigabilă"></div></div><small id="hint">Roșu: camere și locuri · mov: radio · verde: TV pe țări. Straturile se aleg din colțul hărții.</small></div></details>
+<details class="sec" id="sec-map" open><summary><span class="ic" aria-hidden="true">🗺</span><span class="st"><b role="heading" aria-level="2">Hartă</b><small>Camere, radio și TV pe harta lumii</small></span><span class="badge" id="n-map"></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><div id="mw"><div class="bar"><button id="mf">⛶ Hartă pe tot ecranul</button><button id="ms2">🛰 Satelit acum</button><button id="me">📍 Unde sunt</button><button id="mz">🔎 Încadrează rezultatele</button></div><div id="map" role="application" aria-label="Harta navigabilă"></div></div><div id="leg" aria-label="Legenda hărții"></div><small id="hint">Cercurile mari adună mai multe puncte; apasă pentru apropiere. Atinge o etichetă din legendă ca să ascunzi sau să arăți culoarea.</small></div></details>
 </main>
 <footer><nav aria-label="Aplicații"><h3>📲 Aplicații UBIQUA</h3><ul><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua.apk" target="_blank" rel="noopener noreferrer">Android și Android TV (APK)</a> – se instalează manual</li><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-webos.ipk" target="_blank" rel="noopener noreferrer">LG webOS (IPK)</a> – cere modul dezvoltator</li><li><a href="https://github.com/chiuta/UBIQUA/releases/download/aplicatii/ubiqua-tizen-nesemnat.zip" target="_blank" rel="noopener noreferrer">Samsung Tizen (ZIP)</a> – trebuie semnat de tine</li><li><a href="https://github.com/chiuta/UBIQUA/tree/main/tv/appletv" target="_blank" rel="noopener noreferrer">Apple TV (cod sursă)</a> – cere Mac și cont Apple</li><li><a href="https://ubiqua.fediverse.ro/" target="_blank" rel="noopener noreferrer">Web / PWA</a> – din meniul browserului: „Adaugă pe ecranul principal”</li><li><a href="https://github.com/chiuta/UBIQUA/tree/main/tv" target="_blank" rel="noopener noreferrer">Instrucțiuni de instalare TV</a></li></ul></nav><p>Fluxurile aparțin operatorilor lor și pot fi oprite sau mutate oricând. Când un flux integrat nu pornește, folosește „Caută live” sau „Hartă webcam”. Surse: radio – Radio Browser; TV – iptv-org; vreme – Open-Meteo; cutremure – USGS; evenimente – NASA EONET; aurore – NOAA SWPC; articole – Wikipedia (CC BY-SA); elemente orbitale – JPL (vezi „Surse și licențe”); imagini satelit – EUMETSAT și NASA GIBS; ISS – wheretheiss.at; camere – Open Webcam Atlas (MIT), cu date © contribuitorii OpenStreetMap (ODbL) și ale operatorilor rutieri și publici. Aplicația nu colectează date; favoritele rămân în browserul tău, dar serverele pe care le accesezi (hartă, posturi, video) îți văd adresa IP. © 2026 Alexio · Apache-2.0</p></footer>
 <div id="radio" hidden><button id="rb" aria-label="Postul anterior">⏮</button><button id="rp" aria-label="Redă sau oprește">⏸</button><button id="rx" aria-label="Postul următor">⏭</button><span id="rnw"><span id="rn" role="status"></span><span id="rnp" hidden></span></span><div id="repg" hidden></div><button id="rm" aria-label="Sunet radio">🔊</button><button id="rf" aria-label="Favorit">☆</button><button id="rfl">★ Ale mele</button><button id="rm3">⬇ M3U</button><button id="rext" aria-label="Deschide radioul în alt player">📲</button><button id="rh" aria-label="Caută următorul post care merge">🔎</button><button id="rv" aria-label="Vizualizări fractale" title="Vizualizări">🌀</button><button id="rc" aria-label="Copiază linkul">🔗</button><select id="rsl" aria-label="Temporizator radio"><option value="0">⏲</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><input id="rvol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volum"><button id="rvid" hidden>📺 Imagine</button><button id="rs" aria-label="Închide radioul">✕</button><audio id="au"></audio></div>
@@ -4889,6 +4917,9 @@ function initMap() {
   for (const c of CAT.tv) if (c[3].some(usable)) nt[c[1]] = (nt[c[1]] || 0) + 1;
   tpts = Object.entries(nt).filter(([c]) => by[c]).map(([c, n]) => ({ n: "TV ".concat(names.of(c), ": ").concat(n, " canale"), cc: c, tv: 1, la: med(by[c].map((p) => p.la)), lo: med(by[c].map((p) => p.lo)) }));
   map.on("moveend overlayadd", draw);
+  map.on("layeradd layerremove", (e) => {
+    if (e.layer !== map && !(e.layer instanceof L.Tooltip) && !(e.layer instanceof L.Popup)) legenda();
+  });
 }
 function toRadio(s) {
   return { name: s[0], url_resolved: s[1], cc: s[2], hls: s[6], lg: s[7] };
@@ -4999,6 +5030,55 @@ function cluster(group2, list2, color) {
     }
   }
 }
+let legT = 0;
+const leg_off = /* @__PURE__ */ new Set();
+function legenda() {
+  clearTimeout(legT);
+  legT = setTimeout(() => {
+    const box = $("leg");
+    if (!box || !map) return;
+    const semne = (g) => {
+      const s = /* @__PURE__ */ new Map();
+      const mergi = (l) => {
+        var _a;
+        if (s.size > 5) return;
+        if (l.eachLayer) return l.eachLayer(mergi);
+        const o = l.options || {};
+        if (o.icon) {
+          const t = String(((_a = o.icon.options) == null ? void 0 : _a.html) || "").replace(/<[^>]*>/g, "").trim().slice(0, 4);
+          if (t) s.set(t, 0);
+        } else if (o.fillColor || o.color) s.set(o.fillColor || o.color, 1);
+      };
+      g.eachLayer(mergi);
+      return s;
+    };
+    const rand = [...Object.entries(groups).map(([n, g], i) => ({ n, g, c: ["#d00000", "#7b2cbf", "#0a7d33"][i] })), ...typeof MODSEC === "undefined" ? [] : MODSEC.map((m) => ({ n: m.ic + " " + m.t, g: m.S.strat }))];
+    box.replaceChildren(...rand.filter((r) => r.g).map((r) => {
+      const s = r.c ? /* @__PURE__ */ new Map([[r.c, 1]]) : semne(r.g);
+      if (r.n.startsWith("🎞") || r.n.startsWith("🏞")) {
+        s.clear();
+        s.set(r.n.slice(0, 2), 0);
+      }
+      if (!s.size) return null;
+      const ascuns = leg_off.has(r.g);
+      const b = el("button", { type: "button", className: "legb" + (ascuns ? " off" : ""), onclick: () => {
+        if (leg_off.delete(r.g)) map.addLayer(r.g);
+        else {
+          leg_off.add(r.g);
+          map.removeLayer(r.g);
+        }
+        draw();
+        legenda();
+      } }, ...[...s].map(([v, c]) => {
+        const e = el("i", { textContent: c ? "" : v, className: c ? "pct" : "" });
+        if (c) e.style.background = v;
+        return e;
+      }), el("span", { textContent: r.n.replace(/^(📷|📻|📺|🎞|🏞) /, "") }));
+      b.setAttribute("aria-pressed", String(!ascuns));
+      return b;
+    }).filter(Boolean));
+  }, 300);
+}
 function draw() {
   if (!map) return;
   const q = norm($("q").value), [cg, rg, tg] = Object.values(groups);
@@ -5006,6 +5086,7 @@ function draw() {
   if (map.hasLayer(cg)) cluster(cg, shown, "#d00000");
   if (map.hasLayer(rg)) cluster(rg, q ? rpts.filter((p) => norm(p.n).includes(q)) : rpts, "#7b2cbf");
   if (map.hasLayer(tg)) cluster(tg, tpts, "#0a7d33");
+  legenda();
 }
 $("mf").onclick = () => {
   const on = $("mw").classList.toggle("full");
@@ -9903,6 +9984,9 @@ function secCtx(id, title2) {
     get box() {
       return box || (box = $(id === "mine" ? "minebox" : "mod-" + id));
     },
+    get strat() {
+      return layer;
+    },
     stop() {
       S.live = false;
       T2.splice(0).forEach(clearInterval);
@@ -13635,6 +13719,81 @@ const { mod_reader, reader_open, reader_blocks, reader_library, reader_positions
   }
   return { mod_reader: mod_reader2, reader_open: reader_open2, reader_blocks: reader_blocks2, reader_library: reader_library2, reader_positions: reader_positions2, reader_keep: reader_keep2, reader_guess: reader_guess2 };
 })(S_reader);
+const S_vatra = secCtx("vatra", "🔥 VATRA · ce ai în jurul tău");
+const { mod_vatra } = ((__S) => {
+  let xL2 = null;
+  const xT2 = __S.T, xW2 = __S.W, onStop2 = (f) => xW2.push({ destroy: f }), panel2 = __S.panel, start2 = () => {
+    xL2 = __S.start();
+  }, $2 = (i) => i === "xb" ? __S.box : document.getElementById(i);
+  const vatra_APPS = [["cismeaua", "🚰", "Apă"], ["tronul", "🚽", "Toalete"], ["liber", "🅿️", "Parcări"], ["farmacia", "💊", "Farmacii"], ["spitalul", "🏥", "Spitale"], ["defibrilatorul", "❤️", "Defibrilatoare"], ["scutul", "🛡️", "Urgențe"], ["rampa", "♿", "Accesibilitate"], ["statia", "🚏", "Stații"], ["peronul", "🚉", "Gări"], ["saua", "🚲", "Biciclete"], ["priza", "🔌", "Încărcare"], ["pompa", "⛽", "Benzinării"], ["trecerea", "🚸", "Treceri"], ["semnul", "🚦", "Semnale și lifturi"], ["bancomatul", "🏧", "Bancomate"], ["posta", "📮", "Poștă"], ["ghiseul", "🗂️", "Ghișee"], ["piata", "🥕", "Piețe"], ["wifi", "📶", "Wi-Fi"], ["banca", "🪑", "Bănci"], ["plamanul", "🌳", "Parcuri"], ["leaganul", "🛝", "Locuri de joacă"], ["catelul", "🐕", "Câini"], ["tomberonul", "♻️", "Reciclare"], ["popasul", "⛺", "Campare"], ["raftul", "📚", "Cărți"], ["cetatea", "🏰", "Cetăți"], ["zidul", "🧱", "Monumente"], ["bustul", "🗿", "Statui"], ["troita", "✝️", "Troițe"]];
+  const vatra_nume = (id) => ({ catelul: "CĂȚELUL", cismeaua: "CIȘMEAUA", ghiseul: "GHIȘEUL", leaganul: "LEAGĂNUL", piata: "PIAȚA", plamanul: "PLĂMÂNUL", posta: "POȘTA", saua: "ȘAUA", statia: "STAȚIA", troita: "TROIȚA" })[id] || id.toUpperCase();
+  const vatra_app = (id) => "https://".concat(id, ".fediverse.ro/app/"), vatra_baza = (id) => id === "liber" || id === "tronul" ? "https://".concat(id, ".fediverse.ro/app/osm/") : "https://chiuta.ro/vatra-date/".concat(id, "/");
+  function mod_vatra2() {
+    let loc = { la: 44.4268, lo: 26.1025, n: "București" }, ales = null, cerere = 0;
+    const st = P("Alege ce cauți. Implicit caut lângă București."), lista = el("div"), grila = el("div", { className: "bar exp" }), unde = el("div", { className: "bar" });
+    const json = (u) => __async(null, null, function* () {
+      const r = yield fetch(u, { signal: AbortSignal.timeout(2e4) });
+      if (!r.ok) throw Error(r.status);
+      return r.json();
+    });
+    const km2 = (a, b) => {
+      const r = Math.PI / 180;
+      return 12742 * Math.asin(Math.sqrt(Math.sin((a - loc.la) * r / 2) ** 2 + Math.cos(loc.la * r) * Math.cos(a * r) * Math.sin((b - loc.lo) * r / 2) ** 2));
+    };
+    const link2 = (t, u) => el("a", { className: "btn", textContent: t, href: u, target: "_blank", rel: "noopener noreferrer" });
+    function cauta(a) {
+      return __async(this, null, function* () {
+        ales = a;
+        const my = ++cerere, [id, ic, et] = a;
+        for (const b of grila.children) b.classList.toggle("on", b.dataset.v === id);
+        st.textContent = "Caut ".concat(et.toLowerCase(), " lângă ").concat(loc.n, "…");
+        lista.replaceChildren();
+        xL2 == null ? void 0 : xL2.clearLayers();
+        const app = "".concat(vatra_app(id), "?lat=").concat(loc.la.toFixed(5), "&lon=").concat(loc.lo.toFixed(5), "&z=15");
+        try {
+          const index = yield json(vatra_baza(id) + "index.json"), f = Object.entries(index.files || {}).filter(([, x]) => x.b && loc.la >= x.b[0] - 0.15 && loc.la <= x.b[2] + 0.15 && loc.lo >= x.b[1] - 0.2 && loc.lo <= x.b[3] + 0.2).slice(0, 8);
+          const p = (yield Promise.all(f.map(([c]) => json(vatra_baza(id) + c + ".json").then((j) => j.p, () => [])))).flat();
+          if (my !== cerere) return;
+          const l = p.map((r) => ({ la: r[0], lo: r[1], n: String((id === "liber" ? r[2] : r[3]) || et).slice(0, 80), d: km2(r[0], r[1]) })).filter((x) => x.d <= 20).sort((x, y) => x.d - y.d).slice(0, 12);
+          st.textContent = l.length ? "".concat(ic, " Cele mai apropiate ").concat(l.length, " de ").concat(loc.n, " (distanțe în linie dreaptă).") : "Niciun punct în datele VATRA la 20 km de ".concat(loc.n, ". Harta lor poate fi incompletă.");
+          lista.replaceChildren(el("div", { className: "bar" }, link2("↗ Deschide ".concat(vatra_nume(id)), app)), ...l.map((x) => el("article", {}, el("b", { textContent: "".concat(x.n, " · ").concat(x.d < 1 ? Math.round(x.d * 1e3) + " m" : x.d.toFixed(1) + " km") }), el("div", { className: "bar" }, link2("🧭 Traseu", "https://www.openstreetmap.org/directions?to=".concat(x.la, "%2C").concat(x.lo)), link2("↗ În " + vatra_nume(id), "".concat(vatra_app(id), "?lat=").concat(x.la, "&lon=").concat(x.lo, "&z=18"))))));
+          if (map && xL2) {
+            for (const x of l) L.circleMarker([x.la, x.lo], { radius: 8, color: "#ff7a00", fillOpacity: 0.8 }).bindTooltip(el("span", { textContent: ic + " " + x.n })).addTo(xL2);
+            if (l.length) map.fitBounds([[loc.la, loc.lo], ...l.map((x) => [x.la, x.lo])], { maxZoom: 16 });
+          }
+        } catch (e) {
+          if (my !== cerere) return;
+          st.textContent = "Datele pentru ".concat(et.toLowerCase(), " nu s-au putut încărca.");
+          lista.replaceChildren(el("div", { className: "bar" }, link2("↗ Deschide ".concat(vatra_nume(id)), app)));
+        }
+      });
+    }
+    const muta = (la, lo, n) => {
+      loc = { la, lo, n };
+      cauta(ales || vatra_APPS[0]);
+    };
+    unde.append(B("📍 Poziția mea", () => {
+      var _a;
+      st.textContent = "Citesc poziția…";
+      (_a = navigator.geolocation) == null ? void 0 : _a.getCurrentPosition((g) => muta(g.coords.latitude, g.coords.longitude, "tine"), () => {
+        st.textContent = "Nu am primit poziția.";
+      }, { timeout: 15e3 });
+    }), B("🗺 Centrul hărții", () => {
+      if (map) {
+        const c = map.getCenter().wrap();
+        muta(c.lat, c.lng, "centrul hărții");
+      }
+    }), B("🏙 București", () => muta(44.4268, 26.1025, "București")), link2("🔥 VATRA, toate pe o hartă", "https://vatra.fediverse.ro/app/"));
+    grila.append(...vatra_APPS.map((a) => {
+      const b = B("".concat(a[1], " ").concat(a[2]), () => cauta(a));
+      b.dataset.v = a[0];
+      return b;
+    }));
+    start2();
+    panel2("🔥 VATRA · ce ai în jurul tău", unde, grila, st, lista, P("Date: © colaboratorii OpenStreetMap (ODbL), prin VATRA. Poziția ta rămâne în browser; la deschiderea unei aplicații, coordonatele locului ales ajung în adresa ei."));
+  }
+  return { mod_vatra: mod_vatra2 };
+})(S_vatra);
 const S_transit = secCtx("transit", "🚏 Transport public");
 const { mod_transit } = ((__S) => {
   let xL2 = null;
@@ -35549,7 +35708,7 @@ const { qr_show, cast_open, share_css, social_open } = ((__S) => {
   }
   return { qr_show: qr_show2, cast_open: cast_open2, share_css: share_css2, social_open: social_open2 };
 })(S_share);
-const MODSEC = [{ id: "news", ic: "📰", t: "Ziare din lume", kw: "ziar stiri presa news jurnal", fn: mod_news, S: S_news }, { id: "science", ic: "🔬", t: "Știință deschisă", kw: "stiinta cercetare articol studiu open access eli5", fn: mod_science, S: S_science }, { id: "reader", ic: "📖", t: "Cititor", kw: "kindle articole text ebook", fn: mod_reader, S: S_reader }, { id: "transit", ic: "🚏", t: "Transport public", kw: "autobuz tramvai metrou tren orar", fn: mod_transit, S: S_transit }, { id: "parking", ic: "🅿️", t: "Parcări și benzinării", kw: "parcare benzinarie incarcare masina", fn: mod_parking, S: S_parking }, { id: "near", ic: "🧭", t: "În apropiere", kw: "farmacie spital bancomat toaleta magazin posta politie", fn: mod_near, S: S_near }, { id: "sos", ic: "🆘", t: "SOS", kw: "112 911 urgenta ambulanta pompieri politie", fn: mod_sos, S: S_sos }, { id: "ptlive", ic: "📡", t: "Live pe PeerTube", kw: "peertube live fediverse transmisiune direct", fn: mod_ptlive, S: S_ptlive }, { id: "podcasts", ic: "🎙", t: "Podcasturi", kw: "podcast", fn: mod_podcasts, S: S_podcasts }, { id: "books", ic: "📚", t: "Cărți libere", kw: "carte audio librivox gutenberg", fn: mod_books, S: S_books }, { id: "pdomain", ic: "⚖", t: "Domeniu public", kw: "domeniu public cc0 wikisource gutenberg carte film muzica imagine", fn: mod_pdomain, S: S_pdomain }, { id: "arhive", ic: "📼", t: "Arhive TV publice", kw: "arhiva arhive tv publica ard zdf arte nasa open beelden eso documentar", fn: mod_arhive, S: S_arhive }, { id: "autosub", ic: "💬", t: "Subtitrare automată", kw: "subtitrare subtitrari limba vorbita whisper transcriere traducere", fn: mod_autosub, S: S_autosub }, { id: "alarm", ic: "⏰", t: "Radio deșteptător", kw: "alarma ceas desteptator", fn: mod_alarm, S: S_alarm }, { id: "guide", ic: "🧳", t: "Ghidul locului", kw: "wikivoyage ghid turistic", fn: mod_guide, S: S_guide }, { id: "worldclock", ic: "🕰", t: "Ora în lume", kw: "fus orar apel", fn: mod_worldclock, S: S_worldclock }, { id: "sounds", ic: "🔔", t: "Sunetele locului", kw: "sunet sunete audio aporee peisaj sonor field recording", fn: mod_sounds, S: S_sounds }, { id: "themes", ic: "🧭", t: "Hărți tematice", kw: "harta mapcomplete openstreetmap apa toaleta banca comaps", fn: mod_themes, S: S_themes }, { id: "unesco", ic: "🏛", t: "Patrimoniul Mondial UNESCO", kw: "unesco patrimoniu monument", fn: mod_unesco, S: S_unesco }, { id: "nature", ic: "🌿", t: "Natură în jur", kw: "inaturalist animale plante", fn: mod_nature, S: S_nature }, { id: "art", ic: "🖼", t: "Muzee și artă", kw: "muzeu pictura galerie", fn: mod_art, S: S_art }, { id: "air", ic: "💨", t: "Aerul în jur", kw: "aer poluare pm2.5 pm10 sensor community calitate", fn: mod_air, S: S_air }, { id: "radar", ic: "🌧", t: "Radar de precipitații", kw: "radar ploaie ninsoare meteo", fn: mod_radar, S: S_radar }, { id: "alerts", ic: "🚨", t: "Alerte de urgență", kw: "alerta cutremur furtuna inundatie", fn: mod_alerts, S: S_alerts }, { id: "health", ic: "🌼", t: "Polen și UV", kw: "uv polen alergie", fn: mod_health, S: S_health }, { id: "sea", ic: "🌊", t: "Starea mării și maree", kw: "mare valuri maree plaja", fn: mod_sea, S: S_sea }, { id: "skyev", ic: "🔭", t: "Cerul deasupra ta", kw: "iss eclipsa meteori", fn: mod_skyev, S: S_skyev }, { id: "launches", ic: "🚀", t: "Lansări spațiale", kw: "racheta lansare spatiu", fn: mod_launches, S: S_launches }, { id: "kids", ic: "🧸", t: "Colțul copiilor", kw: "copii pin", fn: mod_kids, S: S_kids }, { id: "ecoul", ic: "🎼", t: "Ecoul Stringurilor", kw: "ecoul stringurilor suno muzica playlist nemurirea immortality alexio", fn: mod_ecoul, S: S_ecoul }, { id: "mine", ic: "⭐", t: "Ale mele", kw: "favorite recente export import", fn: mod_mine, S: S_mine }, { id: "atlas", ic: "🗺", t: "Atlasul lumii", kw: "atlas locuri lume natura cascade lacuri munti vulcani pesteri castele cetati temple poduri turnuri faruri muzee biblioteci observatoare gari harta wikidata", fn: mod_atlas, S: S_atlas }, { id: "tari", ic: "🌍", t: "Țările lumii", kw: "tari tara drapel steag capitala populatie limbi moneda sarbatori curs valutar ue eurostat indicatori continente comparatii", fn: mod_tari, S: S_tari }, { id: "romania", ic: "🇷🇴", t: "România deschisă", kw: "romania judet judete monumente cetati castele manastiri biserici arheologie parc natural pesteri muzeu teatru scriitori sarbatori curs date deschise", fn: mod_romania, S: S_romania }, { id: "portaluri", ic: "🗂", t: "Portaluri de date", kw: "date deschise open data data.gov.ro data.europa.eu portal seturi statistici institutii scoli gradinite licee produse traditionale protejate DOP IGP eAmbrosia", fn: mod_portaluri, S: S_portaluri }, { id: "datelive", ic: "📊", t: "Date în direct", kw: "date deschise statistici grafice electricitate energie curent pret gaz co2 clima temperatura gheata fotbal sah darts hochei economie inflatie somaj pib populatie nasteri internet wikipedia openstreetmap eurostat", fn: mod_datelive, S: S_datelive }, { id: "energie", ic: "🔋", t: "Energie și mediu", kw: "energie electricitate curent solar eolian vant inundatii dunare mediu deseuri reciclare clima", fn: mod_energie, S: S_energie }, { id: "pamant", ic: "🌋", t: "Pământul viu", kw: "vulcan vulcani eruptie lava kilauea hawaii japonia camere inundatii rau rauri dunare debit nivel apa maree flux reflux geamanduri ocean tsunami temperatura mare ghetari gheata arctica zapada clima incalzire calitatea apei oxigen ph", fn: mod_pamant, S: S_pamant }, { id: "viata", ic: "🦋", t: "Lumea vie", kw: "specii animale pasari mamifere reptile amfibieni pesti insecte paianjeni plante ciuperci amenintate iucn romania sunete gbif observatii parc national natural rezervatie arie protejata biodiversitate", fn: mod_viata, S: S_viata }, { id: "spatiu", ic: "🚀", t: "Spațiul", kw: "spatiu cosmos univers nasa planete sistem solar marte luna soare galaxie nebuloasa gaura neagra apollo artemis iss astronaut cosmonaut exoplanete asteroizi comete meteoriti sonde misiuni telescop webb hubble stiri pamant", fn: mod_spatiu, S: S_spatiu }, { id: "straturi", ic: "🧭", t: "Straturi de hartă", kw: "harta straturi strat topografic topografie trasee drumetie munte ciclism bicicleta cai ferate tren nautic marin mare relief batimetrie adancime satelit aerofoto harti vechi istorice usgs nasa emodnet gebco opentopomap incendii zapada", fn: mod_straturi, S: S_straturi }, { id: "timp", ic: "⏳", t: "Mașina timpului", kw: "masina timpului fotografii vechi istorie ziare discuri arhiva trecut", fn: mod_timp, S: S_timp }, { id: "videoteca", ic: "🎞", t: "Videoteca liberă", kw: "video videoteca clip filme documentare natura animale stiinta animatie blender nasa spatiu istorie calatorii tehnica", fn: mod_videoteca, S: S_videoteca }, { id: "dj", ic: "🎧", t: "DJ · muzică la cerere", kw: "dj muzica la cerere playlist mix petrecere relaxare concentrare jazz rock electronica asculta radio personal", fn: mod_dj, S: S_dj }, { id: "muzica", ic: "🎼", t: "Muzică liberă", kw: "muzica clasica folclor jazz blues ambient electronica netlabel instrumente relaxare bach mozart colinde", fn: mod_muzica, S: S_muzica }, { id: "enciclo", ic: "📚", t: "Enciclopedia", kw: "enciclopedie istorie azi nobel inventii descoperiri personalitati dictionar wiktionary wikisource poezie basme carte open library", fn: mod_enciclo, S: S_enciclo }, { id: "invata", ic: "🎓", t: "Învață gratuit · cursuri video", kw: "cursuri video gratuite harvard mit yale khan invata curs cursuri lectii manuale carti scoala universitate video wikibooks wikiversity", fn: mod_invata, S: S_invata }, { id: "gusturi", ic: "🍲", t: "Gusturile lumii", kw: "mancare bucate retete branza paine desert prajitura supa cafea ceai bautura piata magazin produse bere berarie ingrediente alergeni traditional igp dop", fn: mod_gusturi, S: S_gusturi }, { id: "sport", ic: "🏅", t: "Sport", kw: "sport stadion arena fotbal handbal tenis gimnastica olimpiada medalii campioni cluburi fitness piscina", fn: mod_sport, S: S_sport }, { id: "joaca", ic: "🧩", t: "Joacă și învață", kw: "joc jocuri quiz chestionar trivia sah puzzle drapel steag capitala tara camera monument animale socoteli matematica copii invata ghiceste", fn: mod_joaca, S: S_joaca }, { id: "mobil", ic: "🚲", t: "Mobilitate în direct", kw: "bicicleta biciclete trotineta trotinete tren trenuri gara plecari vapor nava nave mobilitate statie gbfs ais", fn: mod_mobil, S: S_mobil }, { id: "pano", ic: "🌐", t: "Panorame 360°", kw: "panorama 360 tur virtual vizita virtuala vr echirectangular strada oras muzeu castel pestera", fn: mod_panorame, S: S_pano }, { id: "biblio", ic: "📖", t: "Biblioteca liberă", kw: "biblioteca carti libere domeniu public wikisource wikibooks manuale poezii basme povesti harti vechi ziare istorice benzi desenate ilustratii", fn: mod_biblioteca, S: S_biblio }];
+const MODSEC = [{ id: "news", ic: "📰", t: "Ziare din lume", kw: "ziar stiri presa news jurnal", fn: mod_news, S: S_news }, { id: "science", ic: "🔬", t: "Știință deschisă", kw: "stiinta cercetare articol studiu open access eli5", fn: mod_science, S: S_science }, { id: "reader", ic: "📖", t: "Cititor", kw: "kindle articole text ebook", fn: mod_reader, S: S_reader }, { id: "vatra", ic: "🔥", t: "VATRA · ce ai în jurul tău", kw: "vatra apa toalete farmacie spital parcare defibrilator statie harta", fn: mod_vatra, S: S_vatra }, { id: "transit", ic: "🚏", t: "Transport public", kw: "autobuz tramvai metrou tren orar", fn: mod_transit, S: S_transit }, { id: "parking", ic: "🅿️", t: "Parcări și benzinării", kw: "parcare benzinarie incarcare masina", fn: mod_parking, S: S_parking }, { id: "near", ic: "🧭", t: "În apropiere", kw: "farmacie spital bancomat toaleta magazin posta politie", fn: mod_near, S: S_near }, { id: "sos", ic: "🆘", t: "SOS", kw: "112 911 urgenta ambulanta pompieri politie", fn: mod_sos, S: S_sos }, { id: "ptlive", ic: "📡", t: "Live pe PeerTube", kw: "peertube live fediverse transmisiune direct", fn: mod_ptlive, S: S_ptlive }, { id: "podcasts", ic: "🎙", t: "Podcasturi", kw: "podcast", fn: mod_podcasts, S: S_podcasts }, { id: "books", ic: "📚", t: "Cărți libere", kw: "carte audio librivox gutenberg", fn: mod_books, S: S_books }, { id: "pdomain", ic: "⚖", t: "Domeniu public", kw: "domeniu public cc0 wikisource gutenberg carte film muzica imagine", fn: mod_pdomain, S: S_pdomain }, { id: "arhive", ic: "📼", t: "Arhive TV publice", kw: "arhiva arhive tv publica ard zdf arte nasa open beelden eso documentar", fn: mod_arhive, S: S_arhive }, { id: "autosub", ic: "💬", t: "Subtitrare automată", kw: "subtitrare subtitrari limba vorbita whisper transcriere traducere", fn: mod_autosub, S: S_autosub }, { id: "alarm", ic: "⏰", t: "Radio deșteptător", kw: "alarma ceas desteptator", fn: mod_alarm, S: S_alarm }, { id: "guide", ic: "🧳", t: "Ghidul locului", kw: "wikivoyage ghid turistic", fn: mod_guide, S: S_guide }, { id: "worldclock", ic: "🕰", t: "Ora în lume", kw: "fus orar apel", fn: mod_worldclock, S: S_worldclock }, { id: "sounds", ic: "🔔", t: "Sunetele locului", kw: "sunet sunete audio aporee peisaj sonor field recording", fn: mod_sounds, S: S_sounds }, { id: "themes", ic: "🧭", t: "Hărți tematice", kw: "harta mapcomplete openstreetmap apa toaleta banca comaps", fn: mod_themes, S: S_themes }, { id: "unesco", ic: "🏛", t: "Patrimoniul Mondial UNESCO", kw: "unesco patrimoniu monument", fn: mod_unesco, S: S_unesco }, { id: "nature", ic: "🌿", t: "Natură în jur", kw: "inaturalist animale plante", fn: mod_nature, S: S_nature }, { id: "art", ic: "🖼", t: "Muzee și artă", kw: "muzeu pictura galerie", fn: mod_art, S: S_art }, { id: "air", ic: "💨", t: "Aerul în jur", kw: "aer poluare pm2.5 pm10 sensor community calitate", fn: mod_air, S: S_air }, { id: "radar", ic: "🌧", t: "Radar de precipitații", kw: "radar ploaie ninsoare meteo", fn: mod_radar, S: S_radar }, { id: "alerts", ic: "🚨", t: "Alerte de urgență", kw: "alerta cutremur furtuna inundatie", fn: mod_alerts, S: S_alerts }, { id: "health", ic: "🌼", t: "Polen și UV", kw: "uv polen alergie", fn: mod_health, S: S_health }, { id: "sea", ic: "🌊", t: "Starea mării și maree", kw: "mare valuri maree plaja", fn: mod_sea, S: S_sea }, { id: "skyev", ic: "🔭", t: "Cerul deasupra ta", kw: "iss eclipsa meteori", fn: mod_skyev, S: S_skyev }, { id: "launches", ic: "🚀", t: "Lansări spațiale", kw: "racheta lansare spatiu", fn: mod_launches, S: S_launches }, { id: "kids", ic: "🧸", t: "Colțul copiilor", kw: "copii pin", fn: mod_kids, S: S_kids }, { id: "ecoul", ic: "🎼", t: "Ecoul Stringurilor", kw: "ecoul stringurilor suno muzica playlist nemurirea immortality alexio", fn: mod_ecoul, S: S_ecoul }, { id: "mine", ic: "⭐", t: "Ale mele", kw: "favorite recente export import", fn: mod_mine, S: S_mine }, { id: "atlas", ic: "🗺", t: "Atlasul lumii", kw: "atlas locuri lume natura cascade lacuri munti vulcani pesteri castele cetati temple poduri turnuri faruri muzee biblioteci observatoare gari harta wikidata", fn: mod_atlas, S: S_atlas }, { id: "tari", ic: "🌍", t: "Țările lumii", kw: "tari tara drapel steag capitala populatie limbi moneda sarbatori curs valutar ue eurostat indicatori continente comparatii", fn: mod_tari, S: S_tari }, { id: "romania", ic: "🇷🇴", t: "România deschisă", kw: "romania judet judete monumente cetati castele manastiri biserici arheologie parc natural pesteri muzeu teatru scriitori sarbatori curs date deschise", fn: mod_romania, S: S_romania }, { id: "portaluri", ic: "🗂", t: "Portaluri de date", kw: "date deschise open data data.gov.ro data.europa.eu portal seturi statistici institutii scoli gradinite licee produse traditionale protejate DOP IGP eAmbrosia", fn: mod_portaluri, S: S_portaluri }, { id: "datelive", ic: "📊", t: "Date în direct", kw: "date deschise statistici grafice electricitate energie curent pret gaz co2 clima temperatura gheata fotbal sah darts hochei economie inflatie somaj pib populatie nasteri internet wikipedia openstreetmap eurostat", fn: mod_datelive, S: S_datelive }, { id: "energie", ic: "🔋", t: "Energie și mediu", kw: "energie electricitate curent solar eolian vant inundatii dunare mediu deseuri reciclare clima", fn: mod_energie, S: S_energie }, { id: "pamant", ic: "🌋", t: "Pământul viu", kw: "vulcan vulcani eruptie lava kilauea hawaii japonia camere inundatii rau rauri dunare debit nivel apa maree flux reflux geamanduri ocean tsunami temperatura mare ghetari gheata arctica zapada clima incalzire calitatea apei oxigen ph", fn: mod_pamant, S: S_pamant }, { id: "viata", ic: "🦋", t: "Lumea vie", kw: "specii animale pasari mamifere reptile amfibieni pesti insecte paianjeni plante ciuperci amenintate iucn romania sunete gbif observatii parc national natural rezervatie arie protejata biodiversitate", fn: mod_viata, S: S_viata }, { id: "spatiu", ic: "🚀", t: "Spațiul", kw: "spatiu cosmos univers nasa planete sistem solar marte luna soare galaxie nebuloasa gaura neagra apollo artemis iss astronaut cosmonaut exoplanete asteroizi comete meteoriti sonde misiuni telescop webb hubble stiri pamant", fn: mod_spatiu, S: S_spatiu }, { id: "straturi", ic: "🧭", t: "Straturi de hartă", kw: "harta straturi strat topografic topografie trasee drumetie munte ciclism bicicleta cai ferate tren nautic marin mare relief batimetrie adancime satelit aerofoto harti vechi istorice usgs nasa emodnet gebco opentopomap incendii zapada", fn: mod_straturi, S: S_straturi }, { id: "timp", ic: "⏳", t: "Mașina timpului", kw: "masina timpului fotografii vechi istorie ziare discuri arhiva trecut", fn: mod_timp, S: S_timp }, { id: "videoteca", ic: "🎞", t: "Videoteca liberă", kw: "video videoteca clip filme documentare natura animale stiinta animatie blender nasa spatiu istorie calatorii tehnica", fn: mod_videoteca, S: S_videoteca }, { id: "dj", ic: "🎧", t: "DJ · muzică la cerere", kw: "dj muzica la cerere playlist mix petrecere relaxare concentrare jazz rock electronica asculta radio personal", fn: mod_dj, S: S_dj }, { id: "muzica", ic: "🎼", t: "Muzică liberă", kw: "muzica clasica folclor jazz blues ambient electronica netlabel instrumente relaxare bach mozart colinde", fn: mod_muzica, S: S_muzica }, { id: "enciclo", ic: "📚", t: "Enciclopedia", kw: "enciclopedie istorie azi nobel inventii descoperiri personalitati dictionar wiktionary wikisource poezie basme carte open library", fn: mod_enciclo, S: S_enciclo }, { id: "invata", ic: "🎓", t: "Învață gratuit · cursuri video", kw: "cursuri video gratuite harvard mit yale khan invata curs cursuri lectii manuale carti scoala universitate video wikibooks wikiversity", fn: mod_invata, S: S_invata }, { id: "gusturi", ic: "🍲", t: "Gusturile lumii", kw: "mancare bucate retete branza paine desert prajitura supa cafea ceai bautura piata magazin produse bere berarie ingrediente alergeni traditional igp dop", fn: mod_gusturi, S: S_gusturi }, { id: "sport", ic: "🏅", t: "Sport", kw: "sport stadion arena fotbal handbal tenis gimnastica olimpiada medalii campioni cluburi fitness piscina", fn: mod_sport, S: S_sport }, { id: "joaca", ic: "🧩", t: "Joacă și învață", kw: "joc jocuri quiz chestionar trivia sah puzzle drapel steag capitala tara camera monument animale socoteli matematica copii invata ghiceste", fn: mod_joaca, S: S_joaca }, { id: "mobil", ic: "🚲", t: "Mobilitate în direct", kw: "bicicleta biciclete trotineta trotinete tren trenuri gara plecari vapor nava nave mobilitate statie gbfs ais", fn: mod_mobil, S: S_mobil }, { id: "pano", ic: "🌐", t: "Panorame 360°", kw: "panorama 360 tur virtual vizita virtuala vr echirectangular strada oras muzeu castel pestera", fn: mod_panorame, S: S_pano }, { id: "biblio", ic: "📖", t: "Biblioteca liberă", kw: "biblioteca carti libere domeniu public wikisource wikibooks manuale poezii basme povesti harti vechi ziare istorice benzi desenate ilustratii", fn: mod_biblioteca, S: S_biblio }];
 function experiences() {
   start();
   panel("✨ Experiențe", el("div", { className: "bar exp" }, ...[["📰 Azi în acest loc", dailyPaper], ["🌐 Antipodul", antipode], ["👯 Geamănul locului", twin], ["🌅 Ștafeta răsăritului", relay], ["🎧 Planeta sonoră", soundMix], ["💓 Pulsul Pământului", pulse], ["🛡 Santinela", sentinel], ["💊 Capsula", capsules], ["🔎 Jurnalul observatorului", observer], ["🔭 Cer pe telefon", skyView]].map(([n, f]) => B(n, f))));
