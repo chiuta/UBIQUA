@@ -1,4 +1,5 @@
 // Construiește catalogul zilnic în public/catalog/ și arhiva în archive/.
+import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync} from 'node:fs';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
@@ -219,6 +220,8 @@ cpSync('archive', 'public/catalog/archive', {recursive: true});
 // adresa veche /app/ trimite la pagina principală
 mkdirSync('public/app', {recursive: true}); writeFileSync('public/app/index.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><a href="../">UBIQUA</a>');
 if (existsSync('app')) cpSync('app', 'public', {recursive: true});
+// orarul TPBI (SOSEȘTE) se reface zilnic; dacă sursa nu răspunde, secțiunea spune că orarul lipsește
+try { execFileSync('python3', ['-I', 'sursa/soseste.py', 'public/date/soseste'], {stdio: 'inherit', timeout: 180000}); } catch (e) { console.warn('orarul TPBI indisponibil:', e.message); }
 // pe site, radiourile stau într-un fișier separat: pagina pornește fără să le aștepte; ubiqua-complet.html le are înăuntru (pentru folosire offline)
 try {
   const html = readFileSync('public/index.html', 'utf8'), m = html.match(/<script id="gz" type="text\/plain">([^<]*)<\/script>/);
