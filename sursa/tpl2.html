@@ -170,7 +170,7 @@ header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,mi
 .mqbox{display:block;overflow:hidden;white-space:nowrap;min-width:0;text-overflow:clip!important}.mq{display:inline-block;white-space:nowrap}.mq.run::after{content:attr(data-t);padding-left:3em}
 #player .bar>#dt{flex:1 1 0;min-width:0}#player .bar>#dt+span{flex:0 0 0!important}#radio>#rnw{grid-column:1/-1}
 #autobtn{display:block;width:calc(100% - 16px);margin:8px;padding:10px}.tvmode #autobtn{display:none}[aria-busy=true]{opacity:.6;cursor:progress}[aria-busy=true]::after{content:' ⏳'}#cinebtn{display:block;width:calc(100% - 16px);margin:8px;padding:14px;font-weight:700;background:linear-gradient(100deg,#3a1c71,#05668d,#0b8a6f);color:#fff;border:0}.tvmode #cinebtn{display:none}.tvmode article{cursor:pointer}.tvmode .sec,.tvmode article,.tvmode figure{content-visibility:auto;contain-intrinsic-size:auto 300px}.tvmode #sec-map{content-visibility:visible}.tvmode *{box-shadow:none!important}
-#cgr{position:absolute;top:0;left:0;right:0;bottom:0;background:#04070f;display:flex;flex-direction:column;padding:2vh 2vw}#cgt{padding:1vh 0 1vh}#cgc{flex:1;position:relative;overflow-y:auto;overflow-x:hidden;min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y;overflow-anchor:none}.cgh{display:flex;align-items:center}.cgh b{flex:1;min-width:0}
+#cgr{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(4,7,15,var(--ov,.3));display:flex;flex-direction:column;padding:2vh 2vw}#cgt{padding:1vh 0 1vh}#cgc{flex:1;position:relative;overflow-y:auto;overflow-x:hidden;min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y;overflow-anchor:none}.cgh{display:flex;align-items:center}.cgh b{flex:1;min-width:0}
 #cine #cgc button{position:absolute;margin:4px .3%;padding:0;border-radius:12px;border:3px solid transparent;overflow:hidden;background:#111a2e}#cine #cgc button.sel{border-color:#ffb703;z-index:1}
 #cgc img{width:100%;height:100%;object-fit:cover}#cgc i{font-size:3rem;font-style:normal}#cgc span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(0,0,0,.75);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}#cine #cdr .pg{text-align:center}#updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:10001;background:#ffb703;color:#111;font-weight:700;padding:10px 18px;border-radius:999px;border:0}.fsbtn{margin:4px 0}.sec:fullscreen{overflow:auto;background:var(--bg);padding:2vh 3vw}.sec:fullscreen .body{max-width:none}
 #ubnav{position:fixed;top:8px;top:8px;top:max(8px,env(safe-area-inset-top));right:8px;z-index:2147483000;display:flex}#ubnav button{width:2.8em;height:2.8em;min-width:0;margin:0 0 0 6px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,13,30,.7);color:#fff;font-size:16px;line-height:1}#ubnav.off{visibility:hidden}#ubnav#ubnav button{display:flex;align-items:center;justify-content:center;padding:0!important}#ubnav#ubnav button[hidden]{display:none}#ubnav#ubnav svg{width:22px;height:22px;flex:none;display:block;pointer-events:none}@media(min-width:1600px){#ubnav#ubnav svg{width:30px;height:30px}}#ubnav button[hidden]{display:none}#ubnav button:focus{outline:3px solid #ffb703}
@@ -192,7 +192,11 @@ header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,mi
 #cine #cdr button.cur{background:rgba(255,255,255,.14)}#cine #cdr button.sel{background:#ffb703;color:#111;font-weight:700}
 #cine.load .cinfo b{opacity:.7}
 #cine #cplay{margin-top:8px;padding:.7em 1.6em;font-size:1.15em;font-weight:700;background:#ffb703!important;color:#111!important;border:0;border-radius:999px;text-shadow:none}
-#calt{position:absolute;left:8px;right:8px;bottom:calc(var(--cb,140px) + 8px);display:flex;flex-wrap:wrap;justify-content:center;z-index:4}#calt[hidden]{display:none}#cine #cdr{z-index:5}#cine #calt button{background:#1b2a52;border-color:rgba(255,255,255,.45);font-weight:600}#cine #calt button:first-child{background:#ffb703;color:#111;border-color:#ffb703}
+#calt{position:absolute;left:8px;right:8px;bottom:calc(var(--cb,140px) + 8px);display:flex;flex-wrap:wrap;justify-content:center;z-index:4}#calt[hidden]{display:none}
+#cine .inchide{background:#d62839!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px;font-weight:700;font-size:1rem;padding:.6em 1.2em;min-height:44px;white-space:nowrap;flex:none;text-shadow:none}
+#cdrx{position:absolute;left:12px;bottom:12px;z-index:7}
+#cine.meniu .ctop,#cine.meniu .cbot,#cine.meniu #chud{visibility:hidden}
+body:has(#cine #cty:not([hidden])) #ccfab{display:none}#cine #cdr{z-index:5}#cine #calt button{background:#1b2a52;border-color:rgba(255,255,255,.45);font-weight:600}#cine #calt button:first-child{background:#ffb703;color:#111;border-color:#ffb703}
 @media(orientation:portrait){#calt{top:calc(var(--ct,96px) + 56.25vw + 4px);bottom:auto}#cine.hasalt .cbot{padding-top:60px}}
 @media(orientation:landscape){#cine.emb #cfr{top:var(--ct,80px);height:calc(100% - var(--ct,80px) - var(--cb,200px))}#cine.emb.hasalt #cfr{height:calc(100% - var(--ct,80px) - var(--cb,200px) - 64px)}#cine.emb.idle #cfr{top:0;height:100%}#cine.emb.idle #calt{display:none}}
 #cine.emb.cov #cfr{visibility:hidden}
@@ -205,10 +209,10 @@ header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,mi
 @media(orientation:portrait){#cine .cbtn{display:block}#cine .cud{margin:0 0 6px}#cine .cud button{width:100%;margin-left:0;margin-right:0}}
 @media(max-width:480px){.ctyh,.ubqov #cine .ctyh{padding-right:0}.ctyh b{flex-basis:100%;padding:6px 0 14px}}
 #pl>.tcard.solo{position:relative;height:auto}
-#cty{position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;background:rgba(4,7,18,.96);display:flex;flex-direction:column;padding:12px}#cty[hidden]{display:none}
+#cty{position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;text-shadow:0 1px 3px #000;background:rgba(4,7,18,var(--ov,.3));display:flex;flex-direction:column;padding:12px}#cty[hidden]{display:none}
 .ctyh{display:flex;flex-wrap:wrap;align-items:center;padding-right:112px}.ctyh b{font-size:1.3rem;margin-right:10px}#cine #ctyq{flex:1;min-width:140px;margin:4px;padding:.55em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#111a2e;color:#fff;font:inherit}
 #ctyl{flex:1;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;margin-top:8px;-webkit-overflow-scrolling:touch}
-#cine #ctyl button{display:flex;align-items:center;width:calc(25% - 8px);border-radius:12px;background:#111a2e;text-align:left}#ctyl button .f{font-size:1.4rem;margin-right:8px}#ctyl button .n{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#ctyl button small{opacity:.6;margin-left:6px}#cine #ctyl button.on{border-color:#ffb703}#cine #ctyl button:focus{background:#ffb703;color:#111;outline:none}
+#cine #ctyl button{display:flex;align-items:center;width:calc(25% - 8px);border-radius:12px;background:rgba(17,27,52,var(--ov,.3));text-align:left}#ctyl button .f{font-size:1.4rem;margin-right:8px}#ctyl button .n{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#ctyl button small{opacity:.6;margin-left:6px}#cine #ctyl button.on{border-color:#ffb703}#cine #ctyl button:focus{background:#ffb703;color:#111;outline:none}
 @media(max-width:1100px){#cine #ctyl button{width:calc(33.33% - 8px)}}@media(max-width:700px){#cine #ctyl button{width:calc(50% - 8px)}}@media(max-width:480px){#cine #ctyl button{width:100%}}
 /* rânduri care defilează lateral: rotița pe desktop și tabletă, swipe pe telefon */
 body.shelves #grid,body.shelves #phg,body.shelves .wall:not(.clock24),body.shelves .shelf{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:250px;grid-auto-columns:min(80%,250px);justify-content:start;align-items:start;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px}
@@ -304,7 +308,7 @@ html:not(.tvmode) #nav{display:grid;grid-template-columns:repeat(auto-fill,minma
 <div id="tvg" hidden aria-label="Ghid TV"></div>
 <div id="cine" hidden aria-label="Mod cinema"><video id="cvid" playsinline hidden></video><img id="cimg" alt="" referrerpolicy="no-referrer" hidden><iframe id="cfr" tabindex="-1" title="Cameră live" allow="autoplay; encrypted-media" hidden></iframe><canvas id="cviz" width="640" height="360"></canvas><audio id="cau"></audio>
 <div id="chud"><div class="ctop"><div id="ctabs"></div><time id="cclk"></time><button id="cexit" tabindex="-1">✕</button></div><div class="cbot"><div class="cinfo"><b id="cname"></b><span id="cwhere"></span><span id="cepg" hidden><b></b><i><u></u></i><small></small></span><span id="cst" role="status"></span><button id="cplay" tabindex="-1" hidden>▶ Pornește</button></div><div class="cbtn"><div class="cud"><button id="cprev" tabindex="-1">▲ Anterior</button><button id="cnext" tabindex="-1">▼ Următor</button></div><div class="cmore"><button id="cpp" tabindex="-1">⏯</button><button id="clist" tabindex="-1">☰ Listă</button><button id="cctry" tabindex="-1" hidden>🌍 Țara</button><button id="cfav" tabindex="-1" hidden>☆ Favorit</button><button id="cauto" tabindex="-1">⏱ Auto</button><button id="cgb" tabindex="-1">▦ Mozaic</button><button id="cguide" tabindex="-1">🗓 Ghid</button><button id="cvt" tabindex="-1" hidden></button></div></div><p class="chint">▲▼ schimbă · ◀▶ TV, Radio, Camere, Filme, Luna, Emisiuni, Foto, Favorite · OK listă și categorii · 1–8 categorie · galben ★ · verde auto · roșu țara următoare · albastru alternativă · Înapoi iese</p></div></div>
-<div id="calt" hidden></div><div id="cty" hidden role="dialog" aria-label="Alege țara"><div class="ctyh"><b>🌍 Alege țara</b><input id="ctyq" type="search" placeholder="Caută țara…" aria-label="Caută țara…"><button id="ctym3u" tabindex="-1">📋 Lista .m3u (VLC)</button><button id="ctyx" tabindex="-1" aria-label="Închide">✕</button></div><div id="ctyl"></div></div><div id="cgr" hidden><div class="cgh"><b id="cgt"></b><button id="cgauto" tabindex="-1"></button><button id="cgx" tabindex="-1">✕</button></div><div id="cgc"></div></div><div id="cdr" hidden><div id="ccm"></div><div id="ccc"></div><div id="cch"></div></div></div>
+<div id="calt" hidden></div><div id="cty" hidden role="dialog" aria-label="Alege țara"><div class="ctyh"><b>🌍 Alege țara</b><input id="ctyq" type="search" placeholder="Caută țara…" aria-label="Caută țara…"><button id="ctym3u" tabindex="-1">📋 Lista .m3u (VLC)</button><button id="ctyx" class="inchide" tabindex="-1" aria-label="Închide lista">✕ Închide</button></div><div id="ctyl"></div></div><div id="cgr" hidden><div class="cgh"><b id="cgt"></b><button id="cgauto" tabindex="-1"></button><button id="cgx" class="inchide" tabindex="-1">✕ Închide</button></div><div id="cgc"></div></div><div id="cdr" hidden><div id="ccm"></div><div id="ccc"></div><div id="cch"></div><button id="cdrx" class="inchide" tabindex="-1">✕ Închide meniul</button></div></div>
 <header><div class="brand"><h1>🌍 UBIQUA</h1><p class="tag">fii oriunde pe Pământ</p></div>
 <div class="tools"><select id="lg" aria-label="Language"></select><button id="fm" aria-label="A− micșorează textul">A−</button><button id="fp" aria-label="A+ mărește textul">A+</button><button id="th" aria-label="Temă">◐</button></div>
 <div class="search"><input id="q" type="search" placeholder="Caută loc sau țară…" aria-label="Caută"><button id="rnd">🎲 Surprinde-mă</button><button id="favbtn">★ Favorite<b class="favn"></b></button></div>
@@ -786,7 +790,7 @@ function npStart(url){npStop();const n=npN;let u;try{u=new URL(secure_(url))}cat
  if(rhls&&window.Hls)rhls.on(Hls.Events.FRAG_PARSING_METADATA,(_,d)=>{if(n!==npN)return;for(const s of d.samples){const txt=new TextDecoder().decode(s.data),m=/TIT2[\s\S]{4}[\s\S]{2}[\x00-\x03]?([^\x00]+)/.exec(txt);if(m)npSet(m[1])}})}
 function prov(u,of){try{return`flux: ${new URL(u,location.href).hostname.replace(/^www\./,'')} · ${of?'oficial verificat':'din listă comunitară'}`}catch{return''}}
 function provRadio(s){let e=$('rsrc');if(!e){e=el('span',{id:'rsrc',className:'prov'});$('rnw').append(e)}const h=CAT.radio.find(a=>a[1]===s.url_resolved);e.textContent=prov(s.url_resolved,h&&String(h[5]).includes('oficial ✔'))}
-function playRadio(k){if(!radios.length)return;setTimeout(()=>{const x=radios[ri],h=x&&!game&&CAT.radio.find(a=>a[1]===x.url_resolved);if(h&&$('cine').hidden)setHash(radioHash({cc:h[2],name:h[0]}));const r=x&&CAT.radio.find(a=>a[8]&&a[1]===x.url_resolved);$('rvid').hidden=!r;$('rvid').onclick=()=>{stopRadio();$('radio').hidden=true;store.set('ubq_rvid',true);window.openRadioVideo(r)}},0);stopTV();stopRadio();ri=(k+radios.length)%radios.length;const s=radios[ri];$('radio').hidden=false;$('rf').textContent=rfav.some(x=>x.url_resolved===s.url_resolved)?'★':'☆';$('rn').textContent=rtl=radioTitle(s);provRadio(s);au.volume=$('rvol').value;
+function playRadio(k){if(!radios.length)return;setTimeout(()=>{const x=radios[ri],h=x&&!game&&CAT.radio.find(a=>a[1]===x.url_resolved);if(h&&$('cine').hidden)setHash(radioHash({cc:h[2],name:h[0]}));const r=x&&CAT.radio.find(a=>a[8]&&a[1]===x.url_resolved);$('rvid').hidden=!r;$('rvid').onclick=()=>{stopRadio();$('radio').hidden=true;store.set('ubq_rvid',true);window.openRadioVideo(r)}},0);stopTV();stopRadio();ri=(k+radios.length)%radios.length;const s=radios[ri];urmareste(s);$('radio').hidden=false;$('rf').textContent=rfav.some(x=>x.url_resolved===s.url_resolved)?'★':'☆';$('rn').textContent=rtl=radioTitle(s);provRadio(s);au.volume=$('rvol').value;
  $('rext').onclick=()=>extOpen(s.url_resolved,s.name,'audio');$('rh').onclick=()=>{rhunt=25;rdir=1;playRadio(ri+1)};au.onplaying=()=>{rhunt=0;mine_note({k:'radio',n:s.name,cc:s.cc,h:s.url_resolved})};
  const fail=()=>{if(rhunt>0&&radios.length>1){rhunt--;const k=ri,list_=radios;$('rn').textContent='🔎 '+s.name+' nu merge, încerc următorul…';return void setTimeout(()=>{if(ri===k&&radios===list_&&!$('radio').hidden)playRadio(k+rdir)},600)}$('rn').textContent='⚠ '+s.name+' nu răspunde. Încearcă 🔎, 📲 sau ⏭.'};rhls=attach(au,s.url_resolved,+s.hls,fail);npStart(s.url_resolved);epgRadio(s);
  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:s.cc||''});navigator.mediaSession.setActionHandler('nexttrack',()=>{rhunt=10;rdir=1;playRadio(ri+1)});navigator.mediaSession.setActionHandler('previoustrack',()=>{rhunt=10;rdir=-1;playRadio(ri-1)})}}
@@ -816,11 +820,16 @@ const CADRE=Object.fromEntries('AC:-8.7,-14.9,-6.6,-13.3 AD:42.4,1.4,42.7,1.8 AE
 /* o alegere mai nouă anulează reîncadrările rămase în așteptare */
 let hartaN=0;
 function hartaMut(la,lo,z){if(!map)return;hartaN++;map.invalidateSize();map.setView([la,lo],z,{animate:false})}
-function taraMap(cc,n=0){if(!map){if(n<20)setTimeout(taraMap,500,cc,n+1);return}
+/* harta urmează în timp real ce rulează: locul camerei sau țara postului */
+let hartaUlt='';
+function urmareste(o){if(!map||!o)return;const p=o.pos||(o.i&&o.i.la!=null?[o.i.la,o.i.lo]:o.la!=null?[o.la,o.lo]:null),cc=p?'':o.cc||o.row?.[4]||'';
+ if(!p&&!/^[A-Z]{2}$/.test(cc))return;const k=p?p.join():cc;if(hartaUlt===k+'|'+hartaN)return;
+ if(p)hartaMut(p[0],p[1],11);else{hartaN++;taraMap(cc,0,1)}hartaUlt=k+'|'+hartaN}
+function taraMap(cc,n=0,lin){if(!map){if(n<20)setTimeout(taraMap,500,cc,n+1,lin);return}
  let b=CADRE[cc]&&CADRE[cc].split(',').map(Number);
  if(!b){const p=ccPos(cc);if(!p)return;b=[p.la-2,p.lo-2,p.la+2,p.lo+2]}
  const k=hartaN,pune=()=>{if(k!==hartaN)return;map.invalidateSize();map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:[20,20],maxZoom:8,animate:false})};
- reveal($('map'));pune();setTimeout(pune,800)}
+ if(!lin)reveal($('map'));pune();setTimeout(pune,800)}
 function tara(cc){const name=land(cc),pos=ccPos(cc),media=m=>openMedia({n:'📍 '+name,cc,c:'',la:pos?pos.la:0,lo:pos?pos.lo:0},m),
   nR=CAT.radio.filter(x=>x[2]===cc&&usable(x[1])).length,nT=CAT.tv.filter(c=>c[1]===cc&&(c[5]||c[3].some(usable))).length,
   cams=items.filter(i=>iso(i)===cc).length,out=el('div',{},P('Caut restaurante…')),
@@ -883,7 +892,7 @@ async function inreg(e,me){const feed=feedUrl();if(!feed)return;
  info.textContent='📼 Postul nu are flux în direct aici: rulează emisiuni înregistrate publicate de el.';
  $('pl').replaceChildren(v);$('pm').replaceChildren(info,lista,...(e.page?[B('🌐 Pagina oficială',()=>openPage(e.page,e.name))]:[]));if(!au.paused)au.pause();pune(0)}
 function show(k,alt=0){const was=!!document.querySelector('#pl>.tcard:not([hidden])');stopTV();if(!vlist.length)return;const me=shw;let crd=null,crdT=0;
- const cardKeys=()=>$('player').classList.contains('zap')?'▲ ▼  ·  OK ☰':'',cardOff=()=>{clearTimeout(crdT);crd?.hide()};vi=(k+vlist.length)%vlist.length;const e=vlist[vi],u=e.urls[alt],kind=e.yt?'y':e.kind;
+ const cardKeys=()=>$('player').classList.contains('zap')?'▲ ▼  ·  OK ☰':'',cardOff=()=>{clearTimeout(crdT);crd?.hide()};vi=(k+vlist.length)%vlist.length;const e=vlist[vi],u=e.urls[alt],kind=e.yt?'y':e.kind;urmareste(e);
  $('player').hidden=false;epgShow(e);$('dt').textContent=title(e);const fd=favOfEntry(e);$('pfav').hidden=!fd;$('pfav').textContent=favHas(fd)?'★':'☆';$('pfav').onclick=()=>favToggle(fd);const hl=hashOf(e);setHash(hl);$('psh').hidden=!hl;$('pgeo').hidden=!e.pos;$('pgeo').onclick=()=>mapApp(e.pos[0],e.pos[1],e.name);$('dy').href=e.page||u;$('pm').textContent='';
  for(const id of['ql','au2','tx'])$(id).hidden=true;
  $('vxp').hidden=true;$('vxb').hidden=true;$('trb').hidden=true;$('trl').hidden=true;$('trl').value='';$('trt').hidden=true;
@@ -1115,7 +1124,7 @@ function stopX(){xT.forEach(clearInterval);xT=[];xW.forEach(h=>h?.destroy());xW=
 function start(){stopX();if(map&&!xL)xL=L.layerGroup().addTo(map)}
 function nearRadios(la,lo,cc){const all=CAT.radio.filter(s=>usable(s[1])),geo=all.filter(s=>s[3]!=null&&km([la,lo],[s[3],s[4]])<150).sort((a,b)=>km([la,lo],[a[3],a[4]])-km([la,lo],[b[3],b[4]]));
  return(geo.length?geo:all.filter(s=>s[2]===cc)).slice(0,100).map(toRadio)}
-function tune(i){const l=nearRadios(i.la,i.lo,iso(i)).filter(r=>!deadSet.has(r.url_resolved));if(l.length){radios=l;playRadio(Math.random()*Math.min(l.length,10)|0)}return l.length}
+function tune(i){const l=nearRadios(i.la,i.lo,iso(i)).filter(r=>!deadSet.has(r.url_resolved));if(l.length){radios=l;playRadio(Math.random()*Math.min(l.length,10)|0);urmareste({la:i.la,lo:i.lo})}return l.length}
 /* 1 */
 function teleport(){start();const i=pick1(items.filter(playable));map?.setView([i.la,i.lo],9);const n=tune(i);play(i);panel('🌀 Teleportare',P(`Ești la: ${i.n} · ${i.c}`),P(n?'Camera și un radio din zonă (sau din țară) au pornit.':'Nu am găsit radio pentru acest loc.'),B('Din nou',teleport),B('🪪 Fișa locului',()=>card2(i)))}
 /* 2 */
@@ -2069,6 +2078,7 @@ function windowWorld(back){start();if(!winPool){const by=new Map();for(const c o
  if(!winPool.length)for(const c of imgCams()){winPool.push([c])}
  let c;if(back&&winHist.length>1){winHist.pop();c=winHist[winHist.length-1]}else{const sn=sun();for(let t=0;t<60;t++){const g=winPool[Math.random()*winPool.length|0];c=g&&g[Math.random()*g.length|0];if(!c||elev(c,sn).e>3)break}if(c){winHist.push(c);if(winHist.length>30)winHist.shift()}}
  if(!c){panel('🪟 Fereastră în lume',P('Nicio cameră cu imagine disponibilă.'));return}
+ if($('cine').hidden)urmareste(c);
  const info=P(`${c.c||''} · circa ${localHour(c.lo)} (oră solară)`),im=camImg(c),box=el('div',{className:'winw'},im),note=P('');let tries=0;
  im.onerror=()=>{if(box.isConnected&&++tries<2){winPool.forEach(g=>{const i=g.indexOf(c);if(i>=0)g.splice(i,1)});winHist.pop();winPool=winPool.filter(g=>g.length);windowWorld()}else im.alt='Camera nu răspunde acum'};
  const listen=()=>{if(!tune({n:c.n,la:c.la,lo:c.lo,cc:c.cc,c:c.c}))note.textContent='Niciun post de radio găsit în apropiere.'};
@@ -2367,6 +2377,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitTop());for(const c 
 /* „3 din 45”; posturile numai cu pagină sunt la sfârșit și se numără separat */
 const where=(l,k,o)=>{if(mode==='fav')return`${nm(cc[mode])} · ${k+1} din ${l.length}`;const p=l.filter(x=>!x.pg).length;return`${nm(cc[mode])} · ${o&&o.pg?'🌐 '+(k-p+1)+' din '+(l.length-p):(k+1)+' din '+p}`};
 function play(){const was=mc.on;quiet();$('cctry').hidden=!ctyModes(mode);setTimeout(cinEpg,0);setTimeout(fitTop,0);ensure();const o=list()[ix[mode]];favBtn();if(!o){root.dataset.mode=mode;root.classList.remove('load');setHash('#live='+mode);$('cname').textContent=MODES.find(x=>x[0]===mode)[1];$('cwhere').textContent='';$('cst').textContent=mode==='photo'||mode==='moon'?'Se încarcă…':mode==='fav'?'Nu ai încă favorite. Apasă ☆ în player, la postul de radio sau în cinema (butonul galben pe telecomandă).':'Nimic de redat aici.';for(const b of $('ctabs').children)b.classList.toggle('on',b.dataset.m===mode);return}paused=false;save();setHash(liveHash(o,mode,cc[mode]));
+ if(!/^(moon|photo)$/.test(o.m||mode))urmareste(o.i||o.pos?o:{cc:o.cc||cc[mode]});
  const pm=o.m||mode;root.dataset.mode=pm;root.dataset.vid='';$('cvt').hidden=true;root.classList.add('load');arm();setTimeout(()=>{if(!root.hidden&&!o.pg&&list()[ix[mode]]===o&&!root.classList.contains('load')&&/^(tv|radio|cam|film|show)$/.test(pm))mine_cine(pm,o.cc||cc[mode],o)},5000);if(pm==='radio'&&mode!=='radio'){cancelAnimationFrame(raf);draw(0)}$('cname').textContent=o.n;$('cwhere').textContent=[where(list(),ix[mode],o),o.urls?.[0]&&prov(o.urls[0],o.row?.[2]?.includes('oficial ✔'))].filter(Boolean).join(' · ');$('cst').textContent='Se încarcă…';
  if(o.pg){for(const b of $('ctabs').children)b.classList.toggle('on',b.dataset.m===mode);root.classList.remove('load');$('cst').textContent='';mc.show(o.n,'fail',KEYS,'Se vede doar pe pagina oficială a postului.');alt(o);show();return}
  if(was)card(o.n);else if(pm!=='photo')card(o.n,1200);
@@ -2462,15 +2473,15 @@ function draw(t){if(root.hidden||root.dataset.mode!=='radio')return;raf=requestA
 function open(m){prevFocus=document.activeElement;if(root.hidden)inainte=/^#(live|fractal)=/.test(location.hash)?'':location.hash;try{stopTV();stopRadio();au.pause();$('dx').click()}catch{}
  const s=saved();cc=s.cc||{};ix=s.ix||{};auto=m==='auto'?15:s.auto||0;if(m==='auto')m=null;$('cauto').textContent='⏱ Auto: '+autoName();mode=m||s.mode||'tv';root.hidden=false;document.body.style.overflow='hidden';document.activeElement?.blur?.();
  if(!document.fullscreenElement)root.requestFullscreen?.()?.catch?.(()=>{});setMode(mode)}
-function close(){setHash(inainte);clearTimeout(autoT);cty.hidden=true;closeGrid();quiet();cancelAnimationFrame(raf);clearTimeout(hide);dr.hidden=true;root.hidden=true;document.body.style.overflow='';/* cât e încă pe tot ecranul, focusul nu se poate muta: se reface și după ieșire */if(document.fullscreenElement)document.exitFullscreen().then(()=>prevFocus?.focus?.()).catch(()=>{});prevFocus?.focus?.()}
+function close(){setHash(inainte);clearTimeout(autoT);cty.hidden=true;root.classList.remove('meniu');closeGrid();quiet();cancelAnimationFrame(raf);clearTimeout(hide);dr.hidden=true;root.hidden=true;document.body.style.overflow='';/* cât e încă pe tot ecranul, focusul nu se poate muta: se reface și după ieșire */if(document.fullscreenElement)document.exitFullscreen().then(()=>prevFocus?.focus?.()).catch(()=>{});prevFocus?.focus?.()}
 /* selectorul de țară: toate țările din categoria curentă, cu numărul de posturi */
 const cty=$('cty'),flag=c=>/^[A-Z]{2}$/.test(c)?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'🌐',ctyModes=m=>/^(tv|radio|cam|film|show)$/.test(m);
 function ctyList(q){const d=load(mode),nq=norm(q);$('ctyl').replaceChildren(...d.keys.filter(k=>!nq||norm(nm(k)+' '+k).includes(nq)).map(k=>{const l=d.g[k],p=l.filter(x=>!x.pg).length;
  const b=el('button',{onclick:()=>{picked=false;fails=0;fromGrid=false;cc[mode]=k;ix[mode]=0;closeCty();if(still())openGrid();else play()}},el('span',{className:'f',textContent:flag(k)}),el('span',{className:'n',textContent:nm(k)}),el('small',{textContent:p===l.length?String(p):p+' + 🌐 '+(l.length-p)}));
  b.dataset.c=k;if(k===cc[mode])b.className='cur';return b}))}
-function openCty(){if(!ctyModes(mode))return;ensure();closeList();clearTimeout(autoT);$('ctyq').value='';ctyList('');$('ctym3u').hidden=document.documentElement.classList.contains('tvmode');cty.hidden=false;
+function openCty(){if(!ctyModes(mode))return;ensure();closeList();clearTimeout(autoT);$('ctyq').value='';ctyList('');$('ctym3u').hidden=document.documentElement.classList.contains('tvmode');cty.hidden=false;root.classList.add('meniu');
  const cur=$('ctyl').querySelector('[data-c="'+cc[mode]+'"]')||$('ctyl').firstChild;cur?.scrollIntoView?.({block:'center'});cur?.focus()}
-function closeCty(){cty.hidden=true;document.activeElement?.blur?.();arm();show()}
+function closeCty(){cty.hidden=true;root.classList.remove('meniu');document.activeElement?.blur?.();arm();show()}
 /* toate posturile țării într-o listă pentru VLC sau alt player */
 function ctyM3u(){const l=load(mode).g[cc[mode]]||[],rows=l.map(o=>[o.n,o.u&&o.u[0]||o.i&&o.i.m]).filter(x=>x[1]&&/^https?:\/\//.test(x[1]));if(!rows.length)return;
  const a=el('a',{href:URL.createObjectURL(new Blob(['#EXTM3U\n'+rows.map(x=>'#EXTINF:-1,'+String(x[0]).replace(/[\r\n]/g,' ')+'\n'+x[1]).join('\n')+'\n'],{type:'audio/x-mpegurl'})),download:'ubiqua-'+mode+'-'+cc[mode]+'.m3u'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -2483,7 +2494,7 @@ function ctyKey(k){const q=$('ctyq'),all=[...$('ctyl').children],a=document.acti
  if((k===37||k===39)&&!inQ){go(i+(k===39?1:-1));return true}
  if(k===427||k===34){go(i+cols*4);return true}if(k===428||k===33){go(i-cols*4);return true}
  return false}
-$('cctry').onclick=openCty;$('ctyx').onclick=closeCty;$('ctym3u').onclick=ctyM3u;$('ctyq').oninput=()=>ctyList($('ctyq').value);
+$('cdrx').onclick=()=>closeList();dr.addEventListener('click',e=>{if(e.target===dr)closeList()});$('cctry').onclick=openCty;$('ctyx').onclick=closeCty;$('ctym3u').onclick=ctyM3u;$('ctyq').oninput=()=>ctyList($('ctyq').value);
 function key(k){if(!cty.hidden)return ctyKey(k);show();if(!gr().hidden)return gridKey(k);const list_=!dr.hidden;
  if(k===406){const b=!$('calt').hidden&&$('calt').querySelector('button');if(b){b.click();return true}}
  if(k===67){openCty();return true}
