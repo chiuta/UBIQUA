@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mOibjk5gRGn4IK4wYy3DqoD5b6esA0AAnTnOdlvUahc=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="121"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oW3LH2yG3L+i60iMdsdKRjkG+mZ6bieJp0dflPyx0JM=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="122"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -2807,6 +2807,15 @@ header {
 }
 #calt[hidden] {
   display: none;
+}
+#cine.meniu .tcard,
+#cine.meniu #calt,
+#cine.meniu #cst {
+  visibility: hidden;
+}
+#cty {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 #cine .inchide {
   background: #d62839 !important;
@@ -18366,7 +18375,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     if (!P_ || !document.body) return;
     if (/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent) || document.documentElement.classList.contains("tvmode")) return;
     const seen = /* @__PURE__ */ new Set();
-    let last = null, on = false, ses = null, forced = "", hideT = 0, waitKey = "", waitAt = 0, ext2 = null;
+    let held = false, last = null, on = false, ses = null, forced = "", hideT = 0, waitKey = "", waitAt = 0, ext2 = null;
     const note = (m) => {
       if (m.srcObject || seen.has(m)) return;
       seen.add(m);
@@ -18443,6 +18452,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       });
     };
     const off = () => {
+      held = true;
       on = false;
       end();
       drop();
@@ -18565,11 +18575,28 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       info();
       if (to !== "-" && to !== l) {
         if (!window.Translator) info(" Browserul nu poate traduce: textul rămâne în limba vorbită.");
-        else Translator.create({ sourceLanguage: l, targetLanguage: to }).then((t) => {
-          if (live2()) tr = t;
-        }).catch(() => {
-          if (live2()) info(" Nu pot traduce în " + langName(to) + ".");
-        });
+        else {
+          const make = () => Translator.create({ sourceLanguage: l, targetLanguage: to }).then((t) => {
+            var _a;
+            if (live2()) {
+              tr = t;
+              info();
+            } else (_a = t.destroy) == null ? void 0 : _a.call(t);
+          });
+          const no = () => {
+            if (live2()) info(" Nu pot traduce în " + langName(to) + ".");
+          };
+          make().catch((e) => {
+            if (!live2()) return;
+            if (e.name !== "NotAllowedError") return no();
+            info(" Atinge ecranul o dată ca să pornesc traducerea în " + langName(to) + ".");
+            const go = () => {
+              make().catch(no);
+            };
+            addEventListener("pointerdown", go, { once: true, capture: true });
+            s.off.push(() => removeEventListener("pointerdown", go, { capture: true }));
+          });
+        }
       }
       const start3 = () => {
         if (!live2()) return;
@@ -18677,7 +18704,7 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         say("Subtitrările postului, afișate de browser.");
         return;
       }
-      if (SR && m.tagName === "VIDEO" && pref() !== "whisper") {
+      if (SR && pref() !== "whisper") {
         const l = spoken(m);
         let track = null;
         if (yield localSR(l)) {
@@ -18726,8 +18753,23 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
         });
       } });
     });
+    const auto = (v) => {
+      try {
+        if (v !== void 0) localStorage.setItem("ubq_cc_auto", v);
+        return localStorage.getItem("ubq_cc_auto") !== "0";
+      } catch (e) {
+        return true;
+      }
+    };
+    const tvRadio = (m) => !!m && (m.id === "au" || m.id === "au2" || !!m.closest("#pl,#tvg,#radio") || !!m.closest("#cine") && /^(tv|radio)$/.test($2("cine").dataset.mode));
     const tick = () => {
       const cine = $2("cine"), m = current(), f = m ? null : frameNow();
+      if (!on && !held && auto() && tvRadio(m)) {
+        on = true;
+        fab.setAttribute("aria-pressed", "true");
+        box.hidden = false;
+        waitKey = "";
+      }
       fab.hidden = !(on || m || f);
       fab.classList.toggle("incine", !!cine && !cine.hidden);
       const fs2 = document.fullscreenElement, home = fs2 && fs2 !== document.documentElement && !/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs2.tagName) ? fs2 : document.body;
@@ -18787,7 +18829,12 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       }
     };
     fab.onclick = () => {
-      if (on) return off();
+      if (on) {
+        auto("0");
+        return off();
+      }
+      auto("1");
+      held = false;
       on = true;
       fab.setAttribute("aria-pressed", "true");
       box.hidden = false;

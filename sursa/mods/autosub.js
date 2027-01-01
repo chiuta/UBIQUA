@@ -313,7 +313,7 @@ function mod_autosub(){
 (()=>{
  const P_=window.HTMLMediaElement&&HTMLMediaElement.prototype;if(!P_||!document.body)return;
  if(/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent)||document.documentElement.classList.contains('tvmode'))return;
- const seen=new Set();let last=null,on=false,ses=null,forced='',hideT=0,waitKey='',waitAt=0,ext=null;
+ const seen=new Set();let held=false,last=null,on=false,ses=null,forced='',hideT=0,waitKey='',waitAt=0,ext=null;
  const note=m=>{if(m.srcObject||seen.has(m))return;seen.add(m);m.addEventListener('playing',()=>{last=m})};
  const play=P_.play;P_.play=function(){note(this);return play.apply(this,arguments)};
  document.addEventListener('playing',e=>{if(e.target instanceof HTMLMediaElement){note(e.target);last=e.target}},true);
@@ -340,7 +340,7 @@ function mod_autosub(){
  const place=m=>{const r=m&&m.tagName==='VIDEO'?m.getBoundingClientRect():null,ok=r&&r.width>240&&r.bottom>120&&r.top<innerHeight;
   box.style.left=ok?r.left+r.width/2+'px':'';box.style.width=ok?r.width*.94+'px':'';box.style.bottom=ok?Math.max(8,innerHeight-r.bottom+r.height*.04)+'px':''};
  const end=()=>{const s=ses;if(!s)return;ses=null;s.off.forEach(f=>{try{f()}catch{}})};
- const off=()=>{on=false;end();drop();box.hidden=true;text.textContent='';line.textContent='';fab.setAttribute('aria-pressed','false')};
+ const off=()=>{held=true;on=false;end();drop();box.hidden=true;text.textContent='';line.textContent='';fab.setAttribute('aria-pressed','false')};
  const audible=m=>!m.paused&&!m.ended&&!m.muted&&m.volume>0;
  const current=()=>{if(last&&audible(last))return last;for(const m of seen)if(audible(m))return m;return null};
  const frameNow=()=>[...document.querySelectorAll('#cfr,#pl iframe')].find(f=>f.getClientRects().length&&/^https?:/.test(f.src));
@@ -376,7 +376,11 @@ function mod_autosub(){
   const info=extra=>say('Recunoașterea din browser ('+langName(l)+(track?', pe dispozitiv':', prin microfon: volumul pe difuzor, fără căști')+'). Textul automat poate greși.'+(extra||''));
   info();
   if(to!=='-'&&to!==l){if(!window.Translator)info(' Browserul nu poate traduce: textul rămâne în limba vorbită.');
-   else Translator.create({sourceLanguage:l,targetLanguage:to}).then(t=>{if(live())tr=t}).catch(()=>{if(live())info(' Nu pot traduce în '+langName(to)+'.')})}
+   else{const make=()=>Translator.create({sourceLanguage:l,targetLanguage:to}).then(t=>{if(live()){tr=t;info()}else t.destroy?.()});
+    const no=()=>{if(live())info(' Nu pot traduce în '+langName(to)+'.')};
+    make().catch(e=>{if(!live())return;if(e.name!=='NotAllowedError')return no();
+     info(' Atinge ecranul o dată ca să pornesc traducerea în '+langName(to)+'.');
+     const go=()=>{make().catch(no)};addEventListener('pointerdown',go,{once:true,capture:true});s.off.push(()=>removeEventListener('pointerdown',go,{capture:true}))})}}
   const start=()=>{if(!live())return;rec=new SR();rec.lang=l;rec.continuous=true;rec.interimResults=true;if(track)rec.processLocally=true;
    rec.onresult=async ev=>{errs=0;const x=ev.results[ev.results.length-1][0].transcript.trim().slice(-160),k=++n;if(!x)return;const y=tr?await tr.translate(x).catch(()=>''):'';if(live()&&k===n)show(y&&y!==x?(orig.checked?x+'\n'+y:y):x,true)};
    rec.onerror=ev=>{const c=ev.error;if(c==='no-speech'||c==='aborted')return;errs++;if(c==='not-allowed'||c==='service-not-allowed'||c==='language-not-supported'||errs>=3){errs=9;pref('');offer('Recunoașterea din browser nu merge aici ('+c+').')}};
@@ -403,8 +407,8 @@ function mod_autosub(){
   /* 1: subtitrările transmise de post, afișate de browser */
   const own=[...m.textTracks].find(t=>(t.kind==='subtitles'||t.kind==='captions')&&t.label!=='Traducere'&&t.cues&&t.cues.length);
   if(own){const prev=own.mode;own.mode='showing';s.key=m.currentSrc;s.off.push(()=>{own.mode=prev});say('Subtitrările postului, afișate de browser.');return}
-  /* 2: la televiziunea live (video), recunoașterea vocală a browserului */
-  if(SR&&m.tagName==='VIDEO'&&pref()!=='whisper'){
+  /* 2: recunoașterea vocală a browserului, la TV și radio */
+  if(SR&&pref()!=='whisper'){
    const l=spoken(m);let track=null;
    if(await localSR(l)){const ok=await readable(m).catch(()=>false);if(!live())return;if(ok)try{track=(m.captureStream||m.mozCaptureStream).call(m).getAudioTracks()[0]}catch{}}
    if(!live())return;
@@ -417,8 +421,12 @@ function mod_autosub(){
   s.key=m.currentSrc;
   if(!ok){offer('Serverul acestui post nu lasă browserul să-i preia sunetul direct.');return}
   autosub_run({video:m,forced,hint:hintNow(m),target:tsel.value,quiet:.95,blocked:()=>offer('Sunetul acestui post nu poate fi preluat direct.'),live,off:s.off,host:line,sink:show,stop:()=>{s.off.splice(0).forEach(f=>{try{f()}catch{}})}})};
+ /* pornește singură la TV și radio; dacă omul o închide, rămâne închisă */
+ const auto=v=>{try{if(v!==undefined)localStorage.setItem('ubq_cc_auto',v);return localStorage.getItem('ubq_cc_auto')!=='0'}catch{return true}};
+ const tvRadio=m=>!!m&&(m.id==='au'||m.id==='au2'||!!m.closest('#pl,#tvg,#radio')||!!m.closest('#cine')&&/^(tv|radio)$/.test($('cine').dataset.mode));
  const tick=()=>{
   const cine=$('cine'),m=current(),f=m?null:frameNow();
+  if(!on&&!held&&auto()&&tvRadio(m)){on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey=''}
   fab.hidden=!(on||m||f);fab.classList.toggle('incine',!!cine&&!cine.hidden);
   const fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
   if(fab.parentNode!==home)home.append(box,fab);
@@ -439,7 +447,7 @@ function mod_autosub(){
   if(f){if(ses&&ses.key===f.src)return;end();ses={off:[],m:null,key:f.src};box.hidden=false;text.textContent='';
    if(/youtube(-nocookie)?\.com\/embed\//.test(f.src)){if(!/cc_load_policy=1/.test(f.src)){const to=tsel.value==='-'?'':'&cc_lang_pref='+tsel.value+'&hl='+tsel.value;f.src+=(f.src.includes('?')?'&':'?')+'cc_load_policy=1'+to}ses.key=f.src;offer('Player YouTube: am cerut subtitrările lui. Dacă nu apar:')}
    else offer('Player încorporat: aplicația nu are acces direct la sunet.')}};
- fab.onclick=()=>{if(on)return off();on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey='';
+ fab.onclick=()=>{if(on){auto('0');return off()}auto('1');held=false;on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey='';
   autosub_ac().resume().catch(()=>{});const m=current();if(m)begin(m);else{say('Pornește un post sau un film.');tick()}};
  const again=()=>{const m=current();if(!on)return;if(ses&&ses.mic)srRun(m,keyNow());else if(ext)run(m,keyNow());else if(m)begin(m)};
  sel.onchange=()=>{forced=sel.value;again()};
