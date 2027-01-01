@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q/K2AHF3cGB1IYLQErs9nYPXTQOlV3Oe4WFtNcr5A0I=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="123"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Vsmm87Osj5ehDBTAdm+iPASv3LHAlHEh5Tyf1ygyGo=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="124"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -18944,24 +18944,43 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
       if (l) out.push(l);
       return out;
     };
+    const bar = () => {
+      const c = document.getElementById("cine"), cb = c && !c.hidden && !c.classList.contains("idle") && c.querySelector(".cbot");
+      let top = 0;
+      if (cb && +getComputedStyle(cb).opacity > 0.1) for (const b of cb.querySelectorAll("button")) {
+        const q = b.getBoundingClientRect();
+        if (q.height && q.top > innerHeight * 0.45 && (!top || q.top < top)) top = q.top;
+      }
+      return top;
+    };
+    const lift = (t) => {
+      const v = document.getElementById("cvid");
+      if (!v) return;
+      const h = t && innerWidth > innerHeight && t > innerHeight * 0.6 ? Math.round(t - 6) + "px" : "";
+      if (v.style.maxHeight !== h) {
+        v.style.transition = "max-height .25s";
+        v.style.maxHeight = h;
+      }
+    };
     const auto = (v) => {
       const r = v && v.getBoundingClientRect(), seen = r && r.width > 240 && r.bottom > 120 && r.top < innerHeight;
       const cx = seen ? r.left + r.width / 2 : innerWidth / 2;
       let low = seen ? Math.min(innerHeight, r.bottom) - r.height * 0.05 : innerHeight * 0.92;
-      const c = document.getElementById("cine"), cb = c && !c.hidden && c.querySelector(".cbot");
-      if (cb && +getComputedStyle(cb).opacity > 0.1) for (const b of cb.querySelectorAll("button")) {
-        const q = b.getBoundingClientRect();
-        if (q.height && q.top > innerHeight * 0.45 && q.top - 12 < low) low = q.top - 12;
-      }
+      const t = bar();
+      if (t && t - 12 < low) low = t - 12;
       return [cx, low];
     };
     const put = (v) => {
       box.style.fontSize = clamp(innerWidth * 0.018, 16, 28) * size2 + "px";
-      const [cx, low] = x == null ? auto(v) : [x * innerWidth, y * innerHeight], w = box.offsetWidth / 2, h = box.offsetHeight;
+      let [cx, low] = x == null ? auto(v) : [x * innerWidth, y * innerHeight];
+      const t = bar();
+      if (t && low > t - 8) low = t - 12;
+      const w = box.offsetWidth / 2, h = box.offsetHeight;
       box.style.left = clamp(cx, w + 4, Math.max(w + 4, innerWidth - w - 4)) + "px";
       box.style.top = clamp(low - h, 4, Math.max(4, innerHeight - h - 4)) + "px";
     };
     const draw2 = () => {
+      lift(bar());
       const v = video(), fs2 = document.fullscreenElement, home = fs2 && fs2 !== document.documentElement && !/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs2.tagName) ? fs2 : document.body;
       if (box.parentNode !== home || !box.hidden && home.lastElementChild !== box && !drag && tools.hidden) home.append(box);
       const t = cues(v) || cc;

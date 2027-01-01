@@ -484,17 +484,21 @@ const ubqSub=(()=>{
  const cues=v=>v?[...v.textTracks].filter(t=>t.mode==='showing'&&(t.kind==='subtitles'||t.kind==='captions')).flatMap(t=>[...(t.activeCues||[])].map(c=>String(c.text||'').replace(/<[^>]*>/g,''))).join('\n').trim():'';
  /* cel mult două rânduri odată: textul lung se arată pe rând */
  const split=t=>{if(t.includes('\n')||t.length<=88)return[t];const out=[];let l='';for(const w of t.split(' ')){if(l&&(l+' '+w).length>84){out.push(l);l=w}else l=l?l+' '+w:w;if(l.length>40&&/[.!?…]$/.test(w)){out.push(l);l=''}}if(l)out.push(l);return out};
+ const bar=()=>{const c=document.getElementById('cine'),cb=c&&!c.hidden&&!c.classList.contains('idle')&&c.querySelector('.cbot');let top=0;
+  if(cb&&+getComputedStyle(cb).opacity>.1)for(const b of cb.querySelectorAll('button')){const q=b.getBoundingClientRect();if(q.height&&q.top>innerHeight*.45&&(!top||q.top<top))top=q.top}
+  return top};
+ /* cu meniul deschis, imaginea (și subtitrările din ea) urcă deasupra butoanelor; pe ecran lat */
+ const lift=t=>{const v=document.getElementById('cvid');if(!v)return;const h=t&&innerWidth>innerHeight&&t>innerHeight*.6?Math.round(t-6)+'px':'';if(v.style.maxHeight!==h){v.style.transition='max-height .25s';v.style.maxHeight=h}};
  /* implicit: centrat jos, deasupra butoanelor din modul cinema */
  const auto=v=>{const r=v&&v.getBoundingClientRect(),seen=r&&r.width>240&&r.bottom>120&&r.top<innerHeight;
   const cx=seen?r.left+r.width/2:innerWidth/2;let low=seen?Math.min(innerHeight,r.bottom)-r.height*.05:innerHeight*.92;
-  const c=document.getElementById('cine'),cb=c&&!c.hidden&&c.querySelector('.cbot');
-  if(cb&&+getComputedStyle(cb).opacity>.1)for(const b of cb.querySelectorAll('button')){const q=b.getBoundingClientRect();if(q.height&&q.top>innerHeight*.45&&q.top-12<low)low=q.top-12}
+  const t=bar();if(t&&t-12<low)low=t-12;
   return[cx,low]};
  /* x = mijlocul, y = marginea de jos, ca fracțiuni din ecran */
  const put=v=>{box.style.fontSize=clamp(innerWidth*.018,16,28)*size+'px';
-  const[cx,low]=x==null?auto(v):[x*innerWidth,y*innerHeight],w=box.offsetWidth/2,h=box.offsetHeight;
+  let[cx,low]=x==null?auto(v):[x*innerWidth,y*innerHeight];const t=bar();if(t&&low>t-8)low=t-12;const w=box.offsetWidth/2,h=box.offsetHeight;
   box.style.left=clamp(cx,w+4,Math.max(w+4,innerWidth-w-4))+'px';box.style.top=clamp(low-h,4,Math.max(4,innerHeight-h-4))+'px'};
- const draw=()=>{const v=video(),fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
+ const draw=()=>{lift(bar());const v=video(),fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
   if(box.parentNode!==home||(!box.hidden&&home.lastElementChild!==box&&!drag&&tools.hidden))home.append(box);
   const t=cues(v)||cc;
   if(t!==cur){cur=t;pages=t?split(t):[];at=ccLive?pages.length-1:0;since=Date.now()}
