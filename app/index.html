@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Vsmm87Osj5ehDBTAdm+iPASv3LHAlHEh5Tyf1ygyGo=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="125"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q74NZnpGzzm28PpSiJwo0QFK9/KvWDdFvUMj032l27g=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="126"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -18787,10 +18787,15 @@ const { mod_autosub, autosub_run, autosub_why } = ((__S) => {
     const tvRadio = (m) => !!m && (m.id === "au" || m.id === "au2" || !!m.closest("#pl,#tvg,#radio") || !!m.closest("#cine") && /^(tv|radio)$/.test($2("cine").dataset.mode));
     let act2 = 0;
     for (const ev of ["pointermove", "pointerdown", "keydown"]) addEventListener(ev, () => {
+      if (Date.now() < window.ubqMut) return;
       const was = Date.now() - act2 < 4e3;
       act2 = Date.now();
       if (!was) tick();
     }, { capture: true, passive: true });
+    addEventListener("ubqhide", () => {
+      act2 = 0;
+      tick();
+    });
     const tick = () => {
       const cine = $2("cine"), m = current(), f = m ? null : frameNow(), busy = Date.now() - act2 < 4e3 || box.contains(document.activeElement);
       box.classList.toggle("idle", !busy);
@@ -40076,6 +40081,7 @@ $("sec-city").addEventListener("toggle", () => {
     return true;
   }
   function show2() {
+    if (Date.now() < window.ubqMut) return;
     root.classList.remove("idle");
     clearTimeout(hide);
     hide = setTimeout(() => {
@@ -40533,6 +40539,20 @@ $("sec-city").addEventListener("toggle", () => {
   for (const ev of ["mousemove", "mousedown", "touchstart"]) root.addEventListener(ev, () => {
     if (!root.hidden) show2();
   }, { passive: true });
+  let dT = 0, dX = 0, dY = 0;
+  root.addEventListener("click", (e) => {
+    if (!cty.hidden || e.target.closest("button,a,input,select,label,#cgr,#ctabs,#cty,#calt,#ccm,#ccc,#cch")) return;
+    const near = Date.now() - dT < 400 && Math.hypot(e.clientX - dX, e.clientY - dY) < 60;
+    dT = near ? 0 : Date.now();
+    dX = e.clientX;
+    dY = e.clientY;
+    if (!near) return;
+    window.ubqMut = Date.now() + 800;
+    dr.hidden = true;
+    clearTimeout(hide);
+    root.classList.add("idle");
+    dispatchEvent(new Event("ubqhide"));
+  }, true);
   let tx = 0, ty = 0;
   root.addEventListener("touchstart", (e) => {
     tx = e.touches[0].clientX;
@@ -40670,10 +40690,15 @@ setInterval(() => {
   esc.setAttribute("aria-label", "Închide (Esc)");
   let seen = Date.now();
   const wake = () => {
+    if (Date.now() < window.ubqMut) return;
     seen = Date.now();
     if (!nav2.dataset.over && nav2.classList.contains("off")) nav2.classList.remove("off");
   };
   for (const ev of ["keydown", "keyup", "mousemove", "mousedown", "pointerdown", "touchstart", "wheel"]) addEventListener(ev, wake, { capture: true, passive: true });
+  addEventListener("ubqhide", () => {
+    seen = 0;
+    nav2.classList.add("off");
+  });
   sync2();
   setInterval(sync2, 300);
   for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) addEventListener(ev, sync2);

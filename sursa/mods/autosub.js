@@ -430,7 +430,8 @@ function mod_autosub(){
  const auto=v=>{try{if(v!==undefined)localStorage.setItem('ubq_cc_auto',v);return localStorage.getItem('ubq_cc_auto')!=='0'}catch{return true}};
  const tvRadio=m=>!!m&&(m.id==='au'||m.id==='au2'||!!m.closest('#pl,#tvg,#radio')||!!m.closest('#cine')&&/^(tv|radio)$/.test($('cine').dataset.mode));
  let act=0;
- for(const ev of['pointermove','pointerdown','keydown'])addEventListener(ev,()=>{const was=Date.now()-act<4000;act=Date.now();if(!was)tick()},{capture:true,passive:true});
+ for(const ev of['pointermove','pointerdown','keydown'])addEventListener(ev,()=>{if(Date.now()<window.ubqMut)return;const was=Date.now()-act<4000;act=Date.now();if(!was)tick()},{capture:true,passive:true});
+ addEventListener('ubqhide',()=>{act=0;tick()});
  const tick=()=>{
   const cine=$('cine'),m=current(),f=m?null:frameNow(),busy=Date.now()-act<4000||box.contains(document.activeElement);
   box.classList.toggle('idle',!busy);
