@@ -134,7 +134,7 @@ function autosub_clean(t){
  return t.length>220?'…'+t.slice(-200).replace(/^\S*\s/,''):t}
 
 /* „și originalul” lângă traducere */
-const autosub_orig=()=>{try{return localStorage.getItem('ubq_cc_orig')==='1'}catch{return false}};
+const autosub_orig=()=>{try{return localStorage.getItem('ubq_cc_orig')!=='0'}catch{return true}};
 
 /* ---------- ce poate dispozitivul ---------- */
 function autosub_why(){
@@ -321,7 +321,7 @@ function mod_autosub(){
  const sd=Object.getOwnPropertyDescriptor(P_,'src');
  if(sd&&sd.set)Object.defineProperty(P_,'src',{configurable:true,enumerable:sd.enumerable,get:sd.get,set(u){if(this._ccUrl&&u!==this._ccUrl){this._ccUrl='';this.removeAttribute('crossorigin')}sd.set.call(this,u)}});
 
- const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox[hidden],#ccfab[hidden]{display:none}';
+ const st=el('style');st.textContent='#ccfab{position:fixed;left:10px;bottom:14px;z-index:2147483000;min-width:52px;min-height:44px;border-radius:22px;border:2px solid #fff;background:#000c;color:#fff;font-weight:700;padding:6px 12px}#ccfab[aria-pressed=true]{background:#ffd400;color:#000;border-color:#000}#ccfab.incine{top:66px;bottom:auto;left:auto;right:8px}#ccbox{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:2147483000;width:min(94vw,860px);text-align:center;pointer-events:none}#ccbox>*{pointer-events:auto}#ccline:empty{display:none}#ccbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-size:.8rem;color:#fff;transition:opacity .4s}#ccbox.quiet #ccline:not(:has(button)){display:none}#ccbox.quiet #ccbar{opacity:.25}#ccbox.quiet #ccbar:hover,#ccbox.quiet #ccbar:focus-within{opacity:1}#ccline,#ccbar select,#ccbar label{background:#000c;color:#fff;border-radius:8px;padding:3px 8px}#ccline button{margin:2px 4px}#ccbox.idle #ccbar:not(:has(button)){display:none}#ccline .cc-on{background:#ffd400;color:#000;border:2px solid #000;border-radius:22px;font-weight:700;min-height:44px;padding:8px 16px}#ccbox[hidden],#ccfab[hidden]{display:none}';
  document.head.append(st);
  const fab=el('button',{id:'ccfab',textContent:'💬 CC',title:'Subtitrări live, cu traducere',hidden:true}),
   text={set textContent(v){ubqSub.set(v)}},line=el('span',{id:'ccline',role:'status'}),
@@ -329,7 +329,7 @@ function mod_autosub(){
   tsel=el('select',{'aria-label':'Traducere în'},el('option',{value:'-',textContent:'Fără traducere'}),...[...sel.options].slice(1).map(x=>el('option',{value:x.value,textContent:'Traducere: '+x.textContent}))),
   orig=el('input',{type:'checkbox',checked:autosub_orig()}),
   box=el('div',{id:'ccbox',hidden:true},el('div',{id:'ccbar'},line,sel,tsel,el('label',{},orig,' și originalul')));
- const wanted=()=>{let v='';try{v=store.get('ubq_trt','')}catch{}return v||lang||'ro'};
+ const wanted=()=>{let v='';try{v=store.get('ubq_trt','')}catch{}return v||'ro'};
  tsel.value=wanted();if(tsel.selectedIndex<0)tsel.value='ro';
  fab.setAttribute('aria-pressed','false');document.body.append(box,fab);
  const say=t=>{line.textContent=t};
@@ -396,6 +396,12 @@ function mod_autosub(){
   if(md&&md.getDisplayMedia&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))b.push(B('🖥 Ascultă sunetul filei',()=>listen(true)));
   if(md&&md.getUserMedia)b.push(B('🎤 Whisper prin microfon (rămâne pe dispozitiv)',()=>listen(false)));
   box.classList.remove('quiet');line.replaceChildren((why||line.textContent)+' ',...b,...(b.length?[el('small',{textContent:' Cu microfonul: dă volumul pe difuzor, fără căști.'})]:[]))};
+ /* prima dată browserul cere un clic (microfon sau descărcarea limbii): un singur buton */
+ const activate=async()=>{const m=current();if(!m)return;const l=spoken(m);
+  if(await localSR(l)){const ok=await readable(m).catch(()=>false);if(ok&&on){pref('');begin(m);return}}
+  if(on)useBrowser()};
+ const need=()=>{const a=B('💬 Activează subtitrarea',activate);a.className='cc-on';box.classList.remove('quiet');
+  line.replaceChildren(a,srNote(),' ',B('Alte variante',()=>{offer('Alege cum fac subtitrarea.');if(!autosub_why())line.append(' ',B('Whisper pe dispozitiv',()=>{pref('whisper');const m=current();if(m)begin(m)}))}))};
  const keyNow=()=>{const m=current(),f=frameNow();return m?m.currentSrc:f?f.src:''};
  const run=(m,key)=>{
   end();const s=ses={off:[],m,key,ext:true},live=()=>ses===s&&on;text.textContent='';clearTimeout(dimT);dimT=0;box.classList.remove('quiet');box.hidden=false;say('Pornesc subtitrările…');
@@ -414,8 +420,7 @@ function mod_autosub(){
    if(!live())return;
    if(track){srRun(m,m.currentSrc,track);return}
    if(pref()==='browser'){srRun(m,m.currentSrc);return}
-   s.key=m.currentSrc;offer('Alege cum fac subtitrarea.');
-   if(!autosub_why())line.append(' ',B('Whisper pe dispozitiv',()=>{pref('whisper');begin(m)}));return}
+   s.key=m.currentSrc;need();return}
   const why=autosub_why();if(why){offer(why);return}
   const ok=await readable(m).catch(()=>false);if(!live())return;
   s.key=m.currentSrc;
@@ -424,10 +429,13 @@ function mod_autosub(){
  /* pornește singură la TV și radio; dacă omul o închide, rămâne închisă */
  const auto=v=>{try{if(v!==undefined)localStorage.setItem('ubq_cc_auto',v);return localStorage.getItem('ubq_cc_auto')!=='0'}catch{return true}};
  const tvRadio=m=>!!m&&(m.id==='au'||m.id==='au2'||!!m.closest('#pl,#tvg,#radio')||!!m.closest('#cine')&&/^(tv|radio)$/.test($('cine').dataset.mode));
+ let act=0;
+ for(const ev of['pointermove','pointerdown','keydown'])addEventListener(ev,()=>{const was=Date.now()-act<4000;act=Date.now();if(!was)tick()},{capture:true,passive:true});
  const tick=()=>{
-  const cine=$('cine'),m=current(),f=m?null:frameNow();
+  const cine=$('cine'),m=current(),f=m?null:frameNow(),busy=Date.now()-act<4000||box.contains(document.activeElement);
+  box.classList.toggle('idle',!busy);
   if(!on&&!held&&auto()&&tvRadio(m)){on=true;fab.setAttribute('aria-pressed','true');box.hidden=false;waitKey=''}
-  fab.hidden=!(on||m||f);fab.classList.toggle('incine',!!cine&&!cine.hidden);
+  fab.hidden=!(on||m||f)||!busy&&document.activeElement!==fab;fab.classList.toggle('incine',!!cine&&!cine.hidden);
   const fs=document.fullscreenElement,home=fs&&fs!==document.documentElement&&!/^(VIDEO|AUDIO|IFRAME|CANVAS|IMG)$/.test(fs.tagName)?fs:document.body;
   if(fab.parentNode!==home)home.append(box,fab);
   if(!on)return;
@@ -452,7 +460,7 @@ function mod_autosub(){
  const again=()=>{const m=current();if(!on)return;if(ses&&ses.mic)srRun(m,keyNow());else if(ext)run(m,keyNow());else if(m)begin(m)};
  sel.onchange=()=>{forced=sel.value;again()};
  tsel.onchange=()=>{store.set('ubq_trt',tsel.value);again()};
- orig.onchange=()=>{try{localStorage.setItem('ubq_cc_orig',orig.checked?'1':'')}catch{}again()};
+ orig.onchange=()=>{try{localStorage.setItem('ubq_cc_orig',orig.checked?'1':'0')}catch{}again()};
  window.ccOff=off;
  setInterval(tick,700);
 })();
