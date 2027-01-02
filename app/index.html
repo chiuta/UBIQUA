@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UBIQUA — SPDX-License-Identifier: Apache-2.0 — © 2026 Alexio -->
-<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KVW0yQgZ/6vFmMyITF1uGn5pcXiO0PgXn3RbJvKE1AQ=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="129"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V89SKj7RoMDkJgmy5etV+SWBZ4sjMXFAL7y7A0zoL0Y=' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/dashjs@4.7.4/ https://cdn.jsdelivr.net/npm/fflate@0.8.3/ https://cdn.jsdelivr.net/npm/hls.js@1.5.17/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/ https://cdn.jsdelivr.net/npm/webtorrent@1.9.7/ 'wasm-unsafe-eval'; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' http: https: data: blob:; media-src http: https: data: blob: mediastream:; connect-src http: https: data: blob: wss:; frame-src https://suno.com https://www.youtube-nocookie.com https://www.youtube.com https://videos.trom.tf https://garr.tv https://video.blender.org https://framatube.org https://peertube.debian.social https://video.linux.it https://media.fsfe.org https://tube-institutionnel.apps.education.fr https://peertube.heise.de https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://archive.org https://player.twitch.tv https://globe.adsbexchange.com https://www.vesselfinder.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="ubq-v" content="130"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>UBIQUA – fii oriunde pe Pământ</title>
 <meta name="description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:type" content="website"><meta property="og:site_name" content="UBIQUA"><meta property="og:title" content="UBIQUA – fii oriunde pe Pământ"><meta property="og:description" content="Camere web, radio, TV, hartă și mult mai mult, gratuit, direct în browser."><meta property="og:url" content="https://ubiqua.fediverse.ro/"><meta property="og:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ubiqua.fediverse.ro/og/acasa.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1220">
@@ -2347,7 +2347,33 @@ header > #go3 {
   border: 0;
 }
 .tvmode #cinebtn {
-  display: none;
+  display: block;
+  padding: 28px 14px;
+  font-size: 1.3em;
+  border-radius: 14px;
+}
+#appmenu {
+  margin: 8px;
+}
+#appmenu > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  padding: 10px 18px;
+  font-weight: 700;
+  min-height: 24px;
+}
+#appmenu > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 8px;
+}
+#appmenu button {
+  margin: 0 8px 8px 0;
+  min-height: 44px;
 }
 .tvmode article {
   cursor: pointer;
@@ -2835,6 +2861,13 @@ header {
   left: 12px;
   bottom: 12px;
   z-index: 7;
+}
+#cine #cupd {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 7;
+  background: #14306b !important;
 }
 #cine.meniu .ctop,
 #cine.meniu .cbot,
@@ -4021,6 +4054,149 @@ html:not(.tvmode) #nav > button {
   border-radius: 50%;
   display: inline-block;
 }
+html.tvmode {
+  font-size: 100%;
+}
+html.tvmode header,
+html.tvmode .acc,
+html.tvmode footer {
+  max-width: none;
+  padding: 4px 0;
+}
+html.tvmode header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  grid-gap: 6px; gap: 6px;
+  padding-right: 80px;
+}
+html.tvmode header .tag,
+html.tvmode header > #stat {
+  display: none;
+}
+html.tvmode header .brand {
+  flex: 0 0 auto;
+  padding: 0;
+  grid-column: auto;
+}
+html.tvmode header h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+html.tvmode header > .search {
+  display: flex;
+  flex: 1 1 30%;
+  margin: 0;
+}
+html.tvmode header > .tools {
+  display: flex;
+  flex: 0 0 auto;
+  margin: 0;
+}
+html.tvmode header > #home {
+  flex: 0 0 auto;
+  margin: 0;
+}
+html.tvmode header button,
+html.tvmode header select,
+html.tvmode header input {
+  min-height: 2.4em;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+html.tvmode #tvbar {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-gap: 4px; gap: 4px;
+  padding: 4px 0;
+  margin: 0;
+}
+html.tvmode #tvbar > *,
+html.tvmode #tvbar > button {
+  width: auto;
+  margin: 0;
+  min-height: 2.6em;
+  padding: 2px 4px;
+  font-size: .85rem;
+  line-height: 1.15;
+  text-align: center;
+}
+html.tvmode #appmenu {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 8px 2px 0;
+  width: 12%;
+}
+html.tvmode #appmenu[open] {
+  width: 100%;
+}
+html.tvmode #cinebtn {
+  display: inline-block;
+  vertical-align: middle;
+  width: 86%;
+  margin: 2px 0;
+  padding: 10px;
+  font-size: 1.15em;
+}
+html.tvmode .acc {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-gap: 4px; gap: 4px;
+  align-items: stretch;
+}
+html.tvmode .acc > * {
+  grid-column: 1/-1;
+  margin: 0;
+}
+html.tvmode .acc > .sec[data-g]:not([open]),
+html.tvmode .acc > #sec-map:not([open]) {
+  grid-column: auto;
+  grid-row: auto;
+  position: static;
+}
+html.tvmode .acc > #sec-map[open] {
+  grid-column: 1/-1;
+  grid-row: auto;
+  position: static;
+}
+html.tvmode .sec > summary {
+  display: flex;
+  min-height: 2.6em;
+  padding: 2px 6px;
+  grid-gap: 6px; gap: 6px;
+  font-size: .9rem;
+}
+html.tvmode .acc > .grp {
+  margin: 0;
+}
+html.tvmode .sec > summary .ic {
+  width: 1.8em;
+  height: 1.8em;
+  flex: none;
+}
+@media (max-width: 900px) {
+  html.tvmode .acc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html.tvmode #tvbar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+html.tvmode .sec > summary small,
+html.tvmode .sec > summary .chev {
+  display: none;
+}
+html.tvmode .sec > summary > span {
+  margin-right: 0;
+}
+html.tvmode .sec {
+  contain-intrinsic-size: auto 3em;
+}
+html.tvmode .sec[open] {
+  contain-intrinsic-size: auto 300px;
+}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -4033,6 +4209,7 @@ html:not(.tvmode) #nav > button {
 <nav id="go3" aria-label="Ce vrei să faci"><button id="go_tv"><span aria-hidden="true">📺</span>Privește<small>televiziune în direct</small></button><button id="go_radio"><span aria-hidden="true">📻</span>Ascultă<small>radio din toată lumea</small></button><button id="go_world"><span aria-hidden="true">🌍</span>Explorează<small>o fereastră în lume</small></button></nav>
 <p id="stat" role="status"></p><div id="home" hidden></div></header>
 <nav id="tvbar" aria-label="Meniu televizor"><button id="tvfav">★ Favorite<b class="favn"></b></button><button id="tvcine" data-cine="">🎬 Cinema</button><button data-tvg>🗓 Ghid TV</button><button id="tvtv">📺 Televiziune</button><button id="tvrad">📻 Radio</button><button id="tvcam">📷 Camere</button><button id="tvmoon">🌕 Luna</button><button id="tvfind">🔎 Căutare</button><button id="tvhou">🏙 Orașe</button><button id="tvshow">📼 Emisiuni</button><button id="tvtraf">✈ Trafic</button></nav>
+<details id="appmenu"><summary>☰ Meniu</summary><div><button type="button" id="updnow">⟳ Actualizează la ultima versiune</button><span id="updmsg" role="status"></span></div></details>
 <button id="cinebtn" data-cine="">🎬 Mod cinema: TV, Radio, Camere, Filme, Luna pe tot ecranul</button>
 <button id="autobtn" data-cine="auto">⏱ Zapping automat prin toate categoriile</button>
 <div id="sres" hidden></div>
@@ -37617,7 +37794,7 @@ play = function(i) {
   stamp(i);
   return _play(i);
 };
-const CAT_DATE = "2027-01-01";
+const CAT_DATE = "2027-01-02";
 let catDates = { cams: CAT_DATE, tv: CAT_DATE, radio: CAT_DATE };
 const idb = (mode2, fn) => new Promise((ok, no) => {
   const o = indexedDB.open("ubiqua", 1);
@@ -39101,6 +39278,9 @@ const zap = (() => {
 (() => {
   if (!/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent) && !/[?&]tv=1\b/.test(location.search)) return;
   document.documentElement.classList.add("tvmode");
+  setTimeout(() => {
+    if (!/sec=map/.test(location.hash)) $("sec-map").open = false;
+  }, 300);
   try {
     for (const k of ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "ChannelUp", "ChannelDown", "ColorF1Green", "ColorF0Red", "1", "2", "3", "4", "5", "6", "7"]) tizen.tvinputdevice.registerKey(k);
   } catch (e) {
@@ -39226,7 +39406,7 @@ const zap = (() => {
     (_a = s.querySelector(SEL2.replace("summary,", ""))) == null ? void 0 : _a.focus();
   };
   setTimeout(() => {
-    $("tvcine").focus({ preventScroll: true });
+    $("cinebtn").focus({ preventScroll: true });
     scrollTo(0, 0);
   }, 1500);
 })();
@@ -40762,6 +40942,44 @@ for (const s of document.querySelectorAll("details.sec")) {
     if (document.hidden) apply();
     else check();
   });
+})();
+(() => {
+  const mine = +(document.querySelector("meta[name=ubq-v]") || {}).content || 0, msg = $("updmsg");
+  if (mine) msg.textContent = "Versiunea instalată: " + mine;
+  const update = (b) => __async(null, null, function* () {
+    const say = (t) => {
+      msg.textContent = t;
+      b.textContent = t;
+    };
+    if (!location.protocol.startsWith("http")) return say("Fișier local: descarcă din nou aplicația.");
+    say("Se actualizează…");
+    try {
+      const r = yield fetch("sw.js?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw 0;
+    } catch (e) {
+      return say("Fără legătură la server. Încearcă din nou.");
+    }
+    try {
+      const regs = yield navigator.serviceWorker.getRegistrations();
+      for (const g of regs) if (location.href.indexOf(g.scope) === 0) yield g.unregister();
+    } catch (e) {
+    }
+    try {
+      for (const k of yield caches.keys()) if (k.indexOf("ubiqua-") === 0) yield caches.delete(k);
+    } catch (e) {
+    }
+    try {
+      yield fetch(location.pathname, { cache: "reload" });
+    } catch (e) {
+    }
+    const q = location.search.replace(/([?&])u=\d+&?/, "$1").replace(/[?&]$/, "");
+    location.replace(location.pathname + q + (q ? "&" : "?") + "u=" + Date.now() + location.hash);
+  });
+  $("updnow").onclick = () => update($("updnow"));
+  const c = el("button", { type: "button", id: "cupd", className: "inchide", textContent: "⟳ Actualizează aplicația" });
+  c.tabIndex = -1;
+  c.onclick = () => update(c);
+  $("cdr").appendChild(c);
 })();
 try {
   if (sessionStorage.getItem("ubq_reopen")) {

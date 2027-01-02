@@ -169,7 +169,7 @@ header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,mi
 #zosd,#zlist{position:absolute;z-index:2;color:#fff;background:rgba(0,0,0,.8);border-radius:12px;padding:10px 16px}#zosd{left:4%;right:4%;bottom:6%;font-size:2.6vw;font-size:clamp(16px,2.6vw,34px)}#zosd>*{display:block}#zlist{left:4%;top:5%;width:640px;width:min(92%,640px)}#zlist button{display:block;width:100%;text-align:left;background:none;color:#fff;border:0;padding:6px 10px;font-size:2.2vw;font-size:clamp(15px,2.2vw,30px)}#zlist button.auto{border-bottom:1px solid #888;font-weight:700}#zlist button.sel{background:#fff;color:#000;border-radius:8px}#player:not(.zap)>#zosd,#player:not(.zap)>#zlist{display:none}
 .mqbox{display:block;overflow:hidden;white-space:nowrap;min-width:0;text-overflow:clip!important}.mq{display:inline-block;white-space:nowrap}.mq.run::after{content:attr(data-t);padding-left:3em}
 #player .bar>#dt{flex:1 1 0;min-width:0}#player .bar>#dt+span{flex:0 0 0!important}#radio>#rnw{grid-column:1/-1}
-#autobtn{display:block;width:calc(100% - 16px);margin:8px;padding:10px}.tvmode #autobtn{display:none}[aria-busy=true]{opacity:.6;cursor:progress}[aria-busy=true]::after{content:' ⏳'}#cinebtn{display:block;width:calc(100% - 16px);margin:8px;padding:14px;font-weight:700;background:linear-gradient(100deg,#3a1c71,#05668d,#0b8a6f);color:#fff;border:0}.tvmode #cinebtn{display:none}.tvmode article{cursor:pointer}.tvmode .sec,.tvmode article,.tvmode figure{content-visibility:auto;contain-intrinsic-size:auto 300px}.tvmode #sec-map{content-visibility:visible}.tvmode *{box-shadow:none!important}
+#autobtn{display:block;width:calc(100% - 16px);margin:8px;padding:10px}.tvmode #autobtn{display:none}[aria-busy=true]{opacity:.6;cursor:progress}[aria-busy=true]::after{content:' ⏳'}#cinebtn{display:block;width:calc(100% - 16px);margin:8px;padding:14px;font-weight:700;background:linear-gradient(100deg,#3a1c71,#05668d,#0b8a6f);color:#fff;border:0}.tvmode #cinebtn{display:block;padding:28px 14px;font-size:1.3em;border-radius:14px}#appmenu{margin:8px}#appmenu>summary{display:inline-block;list-style:none;cursor:pointer;border:1px solid currentColor;border-radius:22px;padding:10px 18px;font-weight:700;min-height:24px}#appmenu>div{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px}#appmenu button{margin:0 8px 8px 0;min-height:44px}.tvmode article{cursor:pointer}.tvmode .sec,.tvmode article,.tvmode figure{content-visibility:auto;contain-intrinsic-size:auto 300px}.tvmode #sec-map{content-visibility:visible}.tvmode *{box-shadow:none!important}
 #cgr{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(4,7,15,var(--ov,.3));display:flex;flex-direction:column;padding:2vh 2vw}#cgt{padding:1vh 0 1vh}#cgc{flex:1;position:relative;overflow-y:auto;overflow-x:hidden;min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y;overflow-anchor:none}.cgh{display:flex;align-items:center}.cgh b{flex:1;min-width:0}
 #cine #cgc button{position:absolute;margin:4px .3%;padding:0;border-radius:12px;border:3px solid transparent;overflow:hidden;background:#111a2e}#cine #cgc button.sel{border-color:#ffb703;z-index:1}
 #cgc img{width:100%;height:100%;object-fit:cover}#cgc i{font-size:3rem;font-style:normal}#cgc span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(0,0,0,.75);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}#cine #cdr .pg{text-align:center}#updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:10001;background:#ffb703;color:#111;font-weight:700;padding:10px 18px;border-radius:999px;border:0}.fsbtn{margin:4px 0}.sec:fullscreen{overflow:auto;background:var(--bg);padding:2vh 3vw}.sec:fullscreen .body{max-width:none}
@@ -197,7 +197,7 @@ header>#go3{grid-column:1/-1}#go3{display:grid;grid-template-columns:repeat(3,mi
 #cty{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 #cine .inchide{background:#d62839!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px;font-weight:700;font-size:1rem;padding:.6em 1.2em;min-height:44px;white-space:nowrap;flex:none;text-shadow:none}
-#cdrx{position:absolute;left:12px;bottom:12px;z-index:7}
+#cdrx{position:absolute;left:12px;bottom:12px;z-index:7}#cine #cupd{position:absolute;right:12px;bottom:12px;z-index:7;background:#14306b!important}
 #cine.meniu .ctop,#cine.meniu .cbot,#cine.meniu #chud{visibility:hidden}
 body:has(#cine #cty:not([hidden])) #ccfab{display:none}#cine #cdr{z-index:5}#cine #calt button{background:#1b2a52;border-color:rgba(255,255,255,.45);font-weight:600}#cine #calt button:first-child{background:#ffb703;color:#111;border-color:#ffb703}
 @media(orientation:portrait){#calt{top:calc(var(--ct,96px) + 56.25vw + 4px);bottom:auto}#cine.hasalt .cbot{padding-top:60px}}
@@ -306,6 +306,35 @@ html:not(.tvmode) main details.sec>button{min-height:30px;padding:2px 8px;font-s
 html:not(.tvmode) #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}html:not(.tvmode) #list>*{width:auto;margin:0;min-height:34px;padding:3px 6px;font-size:.8rem}html:not(.tvmode) #list>details,html:not(.tvmode) #list>.tvmore{grid-column:1/-1}
 html:not(.tvmode) #nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:3px;align-content:start}html:not(.tvmode) #nav>*{grid-column:1/-1}html:not(.tvmode) #nav>button{grid-column:auto;margin:0;min-height:32px;padding:3px 6px;font-size:.78rem}
 #leg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}#leg .legb{display:flex;align-items:center;gap:5px;padding:3px 7px;min-height:30px;font-size:.75rem}#leg .legb.off{opacity:.45;text-decoration:line-through}#leg i{font-style:normal}#leg i.pct{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+/* televizor: totul compact, cât mai puțină derulare */
+html.tvmode{font-size:100%}
+html.tvmode header,html.tvmode .acc,html.tvmode footer{max-width:none;padding:4px 0}
+html.tvmode header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-right:80px}
+html.tvmode header .tag,html.tvmode header>#stat{display:none}
+html.tvmode header .brand{flex:0 0 auto;padding:0;grid-column:auto}
+html.tvmode header h1{font-size:1.3rem;margin:0}
+html.tvmode header>.search{display:flex;flex:1 1 30%;margin:0}
+html.tvmode header>.tools{display:flex;flex:0 0 auto;margin:0}
+html.tvmode header>#home{flex:0 0 auto;margin:0}
+html.tvmode header button,html.tvmode header select,html.tvmode header input{min-height:2.4em;padding-top:4px;padding-bottom:4px;margin-top:0;margin-bottom:0}
+html.tvmode #tvbar{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;padding:4px 0;margin:0}
+html.tvmode #tvbar>*,html.tvmode #tvbar>button{width:auto;margin:0;min-height:2.6em;padding:2px 4px;font-size:.85rem;line-height:1.15;text-align:center}
+html.tvmode #appmenu{display:inline-block;vertical-align:middle;margin:2px 8px 2px 0;width:12%}
+html.tvmode #appmenu[open]{width:100%}
+html.tvmode #cinebtn{display:inline-block;vertical-align:middle;width:86%;margin:2px 0;padding:10px;font-size:1.15em}
+html.tvmode .acc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:stretch}
+html.tvmode .acc>*{grid-column:1/-1;margin:0}
+html.tvmode .acc>.sec[data-g]:not([open]),html.tvmode .acc>#sec-map:not([open]){grid-column:auto;grid-row:auto;position:static}
+html.tvmode .acc>#sec-map[open]{grid-column:1/-1;grid-row:auto;position:static}
+html.tvmode .sec>summary{display:flex;min-height:2.6em;padding:2px 6px;gap:6px;font-size:.9rem}
+html.tvmode .acc>.grp{margin:0}
+html.tvmode .sec>summary .ic{width:1.8em;height:1.8em;flex:none}
+@media(max-width:900px){html.tvmode .acc{grid-template-columns:repeat(3,minmax(0,1fr))}html.tvmode #tvbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+html.tvmode .sec>summary small,html.tvmode .sec>summary .chev{display:none}
+html.tvmode .sec>summary>span{margin-right:0}
+html.tvmode .sec{contain-intrinsic-size:auto 3em}
+html.tvmode .sec[open]{contain-intrinsic-size:auto 300px}
 </style></head><body>
 <div id="ubold" role="alert"><p><b>🌍 UBIQUA nu a pornit.</b><br>Cel mai probabil televizorul sau browserul este prea vechi. Reîncarcă pagina sau deschide <b>ubiqua.fediverse.ro</b> pe telefon, tabletă sau calculator.</p><p lang="en"><b>UBIQUA did not start.</b><br>This TV or browser is probably too old. Reload the page, or open <b>ubiqua.fediverse.ro</b> on a phone, tablet or computer.</p></div>
 <div id="tvg" hidden aria-label="Ghid TV"></div>
@@ -318,6 +347,7 @@ html:not(.tvmode) #nav{display:grid;grid-template-columns:repeat(auto-fill,minma
 <nav id="go3" aria-label="Ce vrei să faci"><button id="go_tv"><span aria-hidden="true">📺</span>Privește<small>televiziune în direct</small></button><button id="go_radio"><span aria-hidden="true">📻</span>Ascultă<small>radio din toată lumea</small></button><button id="go_world"><span aria-hidden="true">🌍</span>Explorează<small>o fereastră în lume</small></button></nav>
 <p id="stat" role="status"></p><div id="home" hidden></div></header>
 <nav id="tvbar" aria-label="Meniu televizor"><button id="tvfav">★ Favorite<b class="favn"></b></button><button id="tvcine" data-cine="">🎬 Cinema</button><button data-tvg>🗓 Ghid TV</button><button id="tvtv">📺 Televiziune</button><button id="tvrad">📻 Radio</button><button id="tvcam">📷 Camere</button><button id="tvmoon">🌕 Luna</button><button id="tvfind">🔎 Căutare</button><button id="tvhou">🏙 Orașe</button><button id="tvshow">📼 Emisiuni</button><button id="tvtraf">✈ Trafic</button></nav>
+<details id="appmenu"><summary>☰ Meniu</summary><div><button type="button" id="updnow">⟳ Actualizează la ultima versiune</button><span id="updmsg" role="status"></span></div></details>
 <button id="cinebtn" data-cine="">🎬 Mod cinema: TV, Radio, Camere, Filme, Luna pe tot ecranul</button>
 <button id="autobtn" data-cine="auto">⏱ Zapping automat prin toate categoriile</button>
 <div id="sres" hidden></div>
@@ -2257,6 +2287,7 @@ const zap=(()=>{let on=false,dir=1,skips=0,pend,osdT,okT,num='',numT,back=-1,lis
  const d=document.createElement('details');d.style.cssText='position:absolute;left:-999px;top:0';d.open=false;d.innerHTML='<summary style="display:flex;list-style:none"><span>a</span><span>b</span></summary>';document.body.appendChild(d);const t=d.firstChild.children;if(t[1].offsetTop>t[0].offsetTop)document.documentElement.classList.add('nosumflex');d.remove()}
 (()=>{if(!/Tizen|Web0S|webOS|SMART-?TV|HbbTV|BRAVIA|\bAFT[A-Z]|UbiquaTV|NetCast|Viera|VIDAA/i.test(navigator.userAgent)&&!/[?&]tv=1\b/.test(location.search))return;
  document.documentElement.classList.add('tvmode');
+ setTimeout(()=>{if(!/sec=map/.test(location.hash))$('sec-map').open=false},300);
  try{for(const k of['MediaPlayPause','MediaPlay','MediaPause','MediaStop','ChannelUp','ChannelDown','ColorF1Green','ColorF0Red','1','2','3','4','5','6','7'])tizen.tvinputdevice.registerKey(k)}catch{}
  const SEL='button,a[href],select,input:not([type=hidden]),summary,textarea';
  const scope=()=>!$('viz').hidden?$('viz'):document.querySelector('dialog[open]')||document.fullscreenElement||document;
@@ -2285,7 +2316,7 @@ const zap=(()=>{let on=false,dir=1,skips=0,pend,osdT,okT,num='',numT,back=-1,lis
  if(!(window.CSS&&CSS.supports('aspect-ratio','1')))document.documentElement.classList.add('oldtv');
  const first=()=>{let n=0;const id=setInterval(()=>{const b=document.querySelector('#list summary,#list button');if(b||++n>40){clearInterval(id);b?.focus();b?.scrollIntoView({block:'center'})}},250)};
  $('tvtv').onclick=()=>{$('at').click();first()};$('tvrad').onclick=()=>{$('ar').click();first()};$('tvcam').onclick=()=>window.openCine('cam');$('tvfind').onclick=()=>{$('q').focus();$('q').scrollIntoView({block:'center'})};$('tvmoon').onclick=()=>{const s=$('sec-moon');s.open=true;moonHome();s.scrollIntoView();s.querySelector(SEL.replace('summary,',''))?.focus()};
- setTimeout(()=>{$('tvcine').focus({preventScroll:true});scrollTo(0,0)},1500)})();
+ setTimeout(()=>{$('cinebtn').focus({preventScroll:true});scrollTo(0,0)},1500)})();
 /* posturi locale pe orașe: după orașul declarat al postului, numele lui sau (la radio) distanță */
 const CITIES=__CITIES__;
 let cityF=null;
@@ -2569,6 +2600,20 @@ for(const s of document.querySelectorAll('details.sec')){if(!s.requestFullscreen
   if(!bar){bar=el('button',{id:'updbar',textContent:'⟳ Versiune nouă — actualizează acum',onclick:go});($('cine').hidden?document.body:$('cine')).append(bar)}};
  const check=async()=>{try{const t=await(await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text(),v=+(t.match(/ubiqua-v(\d+)/)||[])[1];if(v>mine){next=v;navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});apply()}}catch{}};
  setTimeout(check,8000);setInterval(check,300000);setInterval(apply,30000);addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(document.hidden)apply();else check()})})();
+/* actualizare manuală: golește copia păstrată și încarcă din nou ce e publicat acum */
+(()=>{const mine=+(document.querySelector('meta[name=ubq-v]')||{}).content||0,msg=$('updmsg');if(mine)msg.textContent='Versiunea instalată: '+mine;
+ const update=async b=>{const say=t=>{msg.textContent=t;b.textContent=t};
+  if(!location.protocol.startsWith('http'))return say('Fișier local: descarcă din nou aplicația.');
+  say('Se actualizează…');
+  try{const r=await fetch('sw.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0}catch(e){return say('Fără legătură la server. Încearcă din nou.')}
+  try{const regs=await navigator.serviceWorker.getRegistrations();for(const g of regs)if(location.href.indexOf(g.scope)===0)await g.unregister()}catch(e){}
+  try{for(const k of await caches.keys())if(k.indexOf('ubiqua-')===0)await caches.delete(k)}catch(e){}
+  try{await fetch(location.pathname,{cache:'reload'})}catch(e){}
+  const q=location.search.replace(/([?&])u=\d+&?/,'$1').replace(/[?&]$/,'');
+  location.replace(location.pathname+q+(q?'&':'?')+'u='+Date.now()+location.hash)};
+ $('updnow').onclick=()=>update($('updnow'));
+ const c=el('button',{type:'button',id:'cupd',className:'inchide',textContent:'⟳ Actualizează aplicația'});c.tabIndex=-1;c.onclick=()=>update(c);
+ $('cdr').appendChild(c)})();
 try{if(sessionStorage.getItem('ubq_reopen')){sessionStorage.removeItem('ubq_reopen');const again=()=>booted?$('cinebtn').click():setTimeout(again,500);setTimeout(again,2500)}}catch{}
 /* ===== Trafic live: baloane, avioane, elicoptere, nave ===== */
 (()=>{const sec=$('sec-traffic'),box=$('trafbox');
